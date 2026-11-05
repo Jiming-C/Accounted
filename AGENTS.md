@@ -83,7 +83,7 @@ Once CI is set up, it runs the tests and the scoreboard on every PR and posts th
 
 - A PR can't increase wrong merges compared to `eval/baseline_score.json`.
 - If a PR improves the scoreboard, update `eval/baseline_score.json` in the same PR and say so in the description.
-- Never edit the answer key or the scoreboard to make a number look better. Any change to `generator/` or `eval/` that moves the score needs the matching-and-evaluation owner's review.
+- Never edit the answer key or the scoreboard to make a number look better. The generator lives in Sida's private repo and only datasets come here. The blind test set's answer key stays out of this repo until Dec 5. @color19 reviews generator changes, not the matching owner. @sidalicharles reviews every change to eval/.
 
 ## 7. Product rules every agent follows
 
