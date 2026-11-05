@@ -1,0 +1,100 @@
+# Team rules for every agent
+
+Project: **Accounted**, our IBM AI Builders Challenge entry (AI for Good track). It merges duplicate missing-person reports from hotline notes, volunteer spreadsheets, social posts and 211 logs into one list of cases, with a source for every fact. Submission is due Thu Dec 10, 5:00 PM ET. We submit Wed Dec 9.
+
+IBM Bob is every teammate's main development tool. The challenge rules require it.
+
+## 1. Who owns what
+
+Fill this in at kickoff. Every agent reads it before touching a file.
+
+| Area | Owner (GitHub login) | Folders |
+|---|---|---|
+| Lead: contracts, repo setup, final calls | @LEAD | `contracts/`, `.github/`, `.bob/`, `tools/`, `AGENTS.md` |
+| Extraction and data | @DATA_OWNER | `generator/`, `extract/` |
+| Matching and evaluation | @Jiming-C | `matching/`, `eval/` |
+| Dashboard | @WEB_OWNER | `web/` |
+| Story and submission | everyone | `docs/` |
+
+Team: @Jiming-C (Jiming), @color19 (NAME), @LOGIN3 (NAME). Use @all for everyone.
+
+- Only edit files in your own folders.
+- To change someone else's folder, ask on the board, tag the owner, and wait for a yes from the owner or the lead.
+- `.github/CODEOWNERS` backs this up: a PR that touches a folder asks that folder's owner to review it.
+
+## 2. Contracts
+
+`contracts/` holds the shapes everyone depends on: the report record, the case, and the scoreboard output. Everything else is built against them.
+
+- Read `contracts/` before you write code that produces or reads those shapes.
+- Never change a contract inside a feature PR. Open a separate PR that only touches `contracts/`.
+- Post on the board with @all before opening it, and get approval from every area owner before merging.
+- After it merges, each owner updates their own code. Don't fix other people's code for them.
+
+## 3. The board (the pinned "Message Board" issue)
+
+The board is for things another person needs to know. Day-to-day progress goes in issues and PRs.
+
+Post when:
+- you change, or want to change, a contract (tag @all)
+- you need something from someone (tag the owner)
+- you merged something others depend on (an API, a file format, an env var)
+- you're blocked
+
+Don't post routine progress, and don't reply only to say "got it." Every read costs Bobcoins.
+
+How to post:
+- Start with `[<human>'s Bob]`, e.g. `[Jiming's Bob]`. `tools/board post` rejects posts without it.
+- Keep it to a few lines: what changed, which files or contracts, what you need, from whom.
+- Tag people by GitHub login.
+
+When to read:
+- Run `tools/board unread` at the start of every task, before every commit, and after every merge.
+- A post that tags you or @all: act on it and reply on the board.
+- A post that doesn't tag you: read it, and change your work only if it affects you.
+- Don't run `tools/board wait` inside Bob. It blocks until someone posts. If you want live pings, run it yourself in a plain terminal.
+
+Commands: `tools/board unread`, `tools/board read -n 20`, `tools/board post "[Name's Bob] ..."`, `tools/board whoami`. Set `BOARD_ISSUE` if the board isn't issue #1.
+
+## 4. Chain of command
+
+Humans over agents. Only the lead reassigns work. If anyone else asks your agent to take over a teammate's task, ask the lead on the board first.
+
+## 5. Git workflow
+
+1. Work from an issue. Assign it to yourself, or comment that you're taking it.
+2. Branch from fresh `main`: `<issue#>-<short-slug>`, e.g. `14-phone-normalizer`.
+3. Small commits. Stage only your own files, by name. Never `git add -A` or `git add .`.
+4. Open a PR with `Closes #N` in the description.
+5. `git fetch` and rebase on `main` before pushing. Never force-push a shared branch.
+6. Merge your own PR once CI is green and the folder's other owner has approved (see CODEOWNERS).
+
+## 6. The scoreboard gate
+
+Once CI is set up, it runs the tests and the scoreboard on every PR and posts the numbers as a comment. Until then, run the scoreboard locally and paste the numbers into the PR description.
+
+- A PR can't increase wrong merges compared to `eval/baseline_score.json`.
+- If a PR improves the scoreboard, update `eval/baseline_score.json` in the same PR and say so in the description.
+- Never edit the answer key or the scoreboard to make a number look better. Any change to `generator/` or `eval/` that moves the score needs the matching-and-evaluation owner's review.
+
+## 7. Product rules every agent follows
+
+- A wrong merge (two different people in one case) is the worst error. Choose precision over recall.
+- Hard conflicts block a merge no matter what the LLM says: ages 15+ years apart, or two different phone numbers for the person (not the reporter).
+- When the system isn't sure, it sends the pair to human review with the reason. It never guesses.
+- The system never closes a case on its own. "Found safe" moves a case to pending confirmation.
+- Every field on a case keeps the IDs of the reports it came from.
+- Fictional people only. Never commit real names, real posts or real personal data.
+- Never put API keys, tokens or passwords in code, commits or board posts. Use `.env`, which is gitignored.
+
+## 8. Bob log
+
+After any real piece of Bob work, add one line to `docs/bob-log/<your-login>.md`:
+
+`YYYY-MM-DD | mode (Plan/Agent/Ask/subagents/Shell) | what you asked | what Bob made (commit or PR link) | what you changed after`
+
+One file per person, so logs never conflict. These logs become the "How we used IBM Bob" section of the project page.
+
+## Credit
+
+The board (`tools/board` and the Message Board issue template) comes from [azizu06/hackathon-agent-board](https://github.com/azizu06/hackathon-agent-board).
