@@ -13,10 +13,10 @@ Fill this in at kickoff. Every agent reads it before touching a file.
 | Lead: contracts, repo setup, final calls | @Jiming-C | `contracts/`, `.github/`, `.bob/`, `tools/`, `AGENTS.md` |
 | Extraction and data | @sidalicharles | `generator/`, `extract/` |
 | Matching and evaluation | @Jiming-C | `matching/`, `eval/` |
-| Dashboard | @WEB_OWNER | `web/` |
+| Dashboard | @color19 | `web/` |
 | Story and submission | everyone | `docs/` |
 
-Team: @Jiming-C (Jiming), @color19 (NAME), @sidalicharles (Sida Li), @LOGIN3 (NAME). Use @all for everyone.
+Team: @Jiming-C (Jiming), @color19 (Yan He), @sidalicharles (Sida Li), @LOGIN3 (NAME). Use @all for everyone.
 
 - Only edit files in your own folders.
 - To change someone else's folder, ask on the board, tag the owner, and wait for a yes from the owner or the lead.
