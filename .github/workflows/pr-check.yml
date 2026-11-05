@@ -14,6 +14,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 concurrency:
   group: pr-check-${{ github.event.pull_request.number }}
@@ -58,4 +59,10 @@ jobs:
         if: steps.rules.outputs.decision == 'merge'
         env:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: gh pr merge "$PR_NUMBER" --merge --match-head-commit "$HEAD_SHA"
+        run: |
+          gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --merge --delete-branch --match-head-commit "$HEAD_SHA"
+          # Merges made with this workflow's token don't close the issues in
+          # "Closes #N" or auto-delete the branch, so the bot does both itself.
+          for n in $(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json closingIssuesReferences --jq '.closingIssuesReferences[].number'); do
+            gh issue close "$n" --repo "$GITHUB_REPOSITORY" --reason completed --comment "Closed by #$PR_NUMBER."
+          done
