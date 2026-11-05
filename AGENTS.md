@@ -67,7 +67,10 @@ Humans over agents. Only the lead reassigns work. If anyone else asks your agent
 3. Small commits. Stage only your own files, by name. Never `git add -A` or `git add .`.
 4. Open a PR with `Closes #N` in the description.
 5. `git fetch` and rebase on `main` before pushing. Never force-push a shared branch.
-6. Merge your own PR once CI is green and the folder's other owner has approved (see CODEOWNERS).
+6. Merge your own PR once CI is green and the folder's other owner has approved (see CODEOWNERS). If a folder has no second owner yet, the lead approves. For the lead's own folders, the lead can merge until a backup is named.
+7. No tool-attribution footers or co-author trailers in commits or PR descriptions. If your agent adds them by default, turn that off in its settings.
+
+The repo is private on a free plan, so GitHub can't block a merge. These rules run on trust, so follow them anyway.
 
 ## 6. The scoreboard gate
 
