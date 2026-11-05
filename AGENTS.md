@@ -10,7 +10,7 @@ Fill this in at kickoff. Every agent reads it before touching a file.
 
 | Area | Owner (GitHub login) | Folders |
 |---|---|---|
-| Lead: contracts, repo setup, final calls | @LEAD | `contracts/`, `.github/`, `.bob/`, `tools/`, `AGENTS.md` |
+| Lead: contracts, repo setup, final calls | @Jiming-C | `contracts/`, `.github/`, `.bob/`, `tools/`, `AGENTS.md` |
 | Extraction and data | @sidalicharles | `generator/`, `extract/` |
 | Matching and evaluation | @Jiming-C | `matching/`, `eval/` |
 | Dashboard | @WEB_OWNER | `web/` |

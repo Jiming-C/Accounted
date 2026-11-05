@@ -4,7 +4,7 @@ One trustworthy list of who's still missing after a disaster.
 
 Accounted reads missing-person reports from hotline notes, volunteer spreadsheets, social posts and 211 callback logs, works out which ones are about the same person, and keeps one list of cases with a source for every fact. When it isn't sure two reports match, it asks a person instead of guessing.
 
-Built for the IBM AI Builders Challenge (North America, AI for Good track) with IBM Bob. Team plan: https://claude.ai/artifact/TrCkrAjkqR9iteMLbLhxUb
+Built for the IBM AI Builders Challenge (North America, AI for Good track) with IBM Bob.
 
 All people in this repo's data are fictional.
 

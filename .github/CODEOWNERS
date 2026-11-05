@@ -4,27 +4,28 @@
 # you approve your own PR, so with only one owner your own PRs would be stuck
 # once "Require review from Code Owners" is on. Either listed person can approve.
 #
-# Replace the placeholders (@LEAD, @WEB_OWNER, @BACKUP) with real
-# GitHub logins. Everyone listed needs write access to the repo.
+# Lead: @Jiming-C. Replace the placeholders (@WEB_OWNER, @BACKUP) with real
+# GitHub logins. @BACKUP reviews the lead's own folders, so it has to be
+# someone other than the lead. Everyone listed needs write access to the repo.
 
 # Default: anything not listed below
-*               @LEAD @BACKUP
+*               @Jiming-C @BACKUP
 
 # Repo setup and team rules
-/.github/       @LEAD @BACKUP
-/.bob/          @LEAD @BACKUP
-/tools/         @LEAD @BACKUP
-/AGENTS.md      @LEAD @BACKUP
+/.github/       @Jiming-C @BACKUP
+/.bob/          @Jiming-C @BACKUP
+/tools/         @Jiming-C @BACKUP
+/AGENTS.md      @Jiming-C @BACKUP
 
 # Shared contracts: every area owner gets a review request
-/contracts/     @LEAD @sidalicharles @Jiming-C @WEB_OWNER
+/contracts/     @Jiming-C @sidalicharles @WEB_OWNER
 
 # Areas
-/generator/     @sidalicharles @LEAD
-/extract/       @sidalicharles @LEAD
-/matching/      @Jiming-C @LEAD
-/eval/          @Jiming-C @LEAD
-/web/           @WEB_OWNER @LEAD
+/generator/     @sidalicharles @Jiming-C
+/extract/       @sidalicharles @Jiming-C
+/matching/      @Jiming-C @BACKUP
+/eval/          @Jiming-C @BACKUP
+/web/           @WEB_OWNER @Jiming-C
 
 # Shared writing and per-person Bob logs: no required reviewer
 /docs/
