@@ -4,7 +4,7 @@
 # you approve your own PR, so with only one owner your own PRs would be stuck
 # once "Require review from Code Owners" is on. Either listed person can approve.
 #
-# Replace the placeholders (@LEAD, @DATA_OWNER, @WEB_OWNER, @BACKUP) with real
+# Replace the placeholders (@LEAD, @WEB_OWNER, @BACKUP) with real
 # GitHub logins. Everyone listed needs write access to the repo.
 
 # Default: anything not listed below
@@ -17,11 +17,11 @@
 /AGENTS.md      @LEAD @BACKUP
 
 # Shared contracts: every area owner gets a review request
-/contracts/     @LEAD @DATA_OWNER @Jiming-C @WEB_OWNER
+/contracts/     @LEAD @sidalicharles @Jiming-C @WEB_OWNER
 
 # Areas
-/generator/     @DATA_OWNER @LEAD
-/extract/       @DATA_OWNER @LEAD
+/generator/     @sidalicharles @LEAD
+/extract/       @sidalicharles @LEAD
 /matching/      @Jiming-C @LEAD
 /eval/          @Jiming-C @LEAD
 /web/           @WEB_OWNER @LEAD
