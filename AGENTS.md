@@ -67,7 +67,15 @@ Humans over agents. Only the lead reassigns work. If anyone else asks your agent
 3. Small commits. Stage only your own files, by name. Never `git add -A` or `git add .`.
 4. Open a PR with `Closes #N` in the description.
 5. `git fetch` and rebase on `main` before pushing. Never force-push a shared branch.
-6. Merge your own PR once CI is green and the folder's other owner has approved (see CODEOWNERS).
+6. Don't merge by hand. The PR check bot (`.github/workflows/pr-check.yml`) checks every PR against these rules and runs the tests, then:
+   - If everything passes and you own every file the PR touches, it merges the PR on its own.
+   - If the PR touches someone else's folder, it asks that owner to review and merges once they approve. If the owner isn't named yet, the lead approves.
+   - If the PR touches `contracts/`, every area owner has to approve.
+   - If the PR touches `.github/`, the lead merges it by hand.
+   - If the PR breaks a rule, it says which one in a comment and waits for a fix.
+7. No tool-attribution footers or co-author trailers in commits or PR descriptions. If your agent adds them by default, turn that off in its settings. The bot won't merge a PR that has them.
+
+The repo is private on a free plan, so GitHub can't block a merge. Anyone with write access can still push to `main`, so the bot only helps people who follow the rules. Follow them anyway.
 
 ## 6. The scoreboard gate
 

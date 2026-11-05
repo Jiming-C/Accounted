@@ -1,0 +1,61 @@
+# Checks every PR against the team rules in AGENTS.md, runs the tests, and
+# merges the PR on its own when the author owns every file it touches.
+# PRs that touch someone else's folder merge once that owner approves.
+# PRs that touch .github/ are merged by the lead by hand.
+
+name: PR check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      BASE_REF: ${{ github.event.pull_request.base.ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Team rules
+        id: rules
+        run: python3 .github/scripts/pr_check.py
+
+      - name: Tests
+        run: |
+          if git ls-files | grep -Eq '(^|/)(test_[^/]*|[^/]*_test)\.py$'; then
+            python -m pip install -q pytest
+            for f in requirements.txt */requirements.txt; do
+              if [ -f "$f" ]; then python -m pip install -q -r "$f"; fi
+            done
+            pytest -q
+          else
+            echo "No tests yet."
+          fi
+
+      # The scoreboard gate goes here once eval/ has a scoreboard (AGENTS.md section 6).
+
+      - name: Merge
+        if: steps.rules.outputs.decision == 'merge'
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: gh pr merge "$PR_NUMBER" --merge --match-head-commit "$HEAD_SHA"
