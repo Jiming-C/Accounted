@@ -103,7 +103,7 @@ def main():
         owners = owners_for(path, rules)
         if not owners:
             continue
-        if path.startswith("contracts/"):
+        if path.startswith("contracts/") or path.startswith("eval/"):
             needs.update(o for o in owners if o.lower() != author.lower())
         elif owners[0].lower() != author.lower():
             needs.add(owners[0])

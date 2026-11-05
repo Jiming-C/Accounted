@@ -21,10 +21,10 @@
 /contracts/     @Jiming-C @sidalicharles @color19
 
 # Areas
-/generator/     @sidalicharles @Jiming-C
+/generator/     @sidalicharles @color19
 /extract/       @sidalicharles @Jiming-C
 /matching/      @Jiming-C @BACKUP
-/eval/          @Jiming-C @BACKUP
+/eval/          @Jiming-C @sidalicharles
 /web/           @color19 @Jiming-C
 
 # Shared writing and per-person Bob logs: no required reviewer
