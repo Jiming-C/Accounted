@@ -16,7 +16,7 @@ Fill this in at kickoff. Every agent reads it before touching a file.
 | Dashboard | @color19 | `web/` |
 | Story and submission | everyone | `docs/` |
 
-Team: @Jiming-C (Jiming), @color19 (Yan He), @sidalicharles (Sida Li), @LOGIN3 (NAME). Use @all for everyone.
+Team: @Jiming-C (Jiming), @color19 (Yan He), @sidalicharles (Sida Li), @Wie111 (NAME). Use @all for everyone.
 
 - Only edit files in your own folders.
 - To change someone else's folder, ask on the board, tag the owner, and wait for a yes from the owner or the lead.
@@ -103,6 +103,16 @@ After any real piece of Bob work, add one line to `docs/bob-log/<your-login>.md`
 `YYYY-MM-DD | mode (Plan/Agent/Ask/subagents/Shell) | what you asked | what Bob made (commit or PR link) | what you changed after`
 
 One file per person, so logs never conflict. These logs become the "How we used IBM Bob" section of the project page.
+
+## 9. Plan and weekly checkpoints
+
+The plan is `docs/PLAN.md`. Each week is a GitHub milestone with a due date, and every task is an issue in its week's milestone, assigned to its owner.
+
+- Before starting a task, check that it has an issue in the current milestone. If it doesn't, open one or ask the lead.
+- Every Sunday at 6 PM ET the checkpoint bot (`.github/workflows/weekly-checkpoint.yml`) opens a `checkpoint` issue, tags the team, lists the week's progress, and closes last week's.
+- Reply on it by **Monday noon**: done (link PRs), next, blocked (what and from whom), and the latest scoreboard numbers once `eval/` has them.
+- Your Bob can draft the reply from your merged PRs. You post it.
+- If a milestone is behind, the lead decides on Monday what moves or gets cut.
 
 ## Credit
 

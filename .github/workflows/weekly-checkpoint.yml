@@ -1,0 +1,25 @@
+# Every Sunday at 6 PM ET, opens a checkpoint issue that tags the team and
+# lists this week's milestone progress, then closes last week's checkpoint.
+# Run it by hand from the Actions tab with "Run workflow".
+
+name: Weekly checkpoint
+
+on:
+  schedule:
+    - cron: "0 23 * * 0" # Sundays 23:00 UTC = 6 PM Eastern (7 PM in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Open this week's checkpoint
+        run: python3 .github/scripts/weekly_checkpoint.py
