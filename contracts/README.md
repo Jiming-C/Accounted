@@ -46,7 +46,7 @@ not reports into cases.
 
 This means:
 
-- `report_record.mentions` is an array — one entry per person the report names.
+- `report_record.mentions` is an array , one entry per person the report names.
 - `case.mention_ids` lists every mention in the case (across all source reports).
 - `answer_key.mentions` has one entry per `(report_id, n)` pair, carrying the
   `person_id` for matching and `stated` fields for extraction scoring.

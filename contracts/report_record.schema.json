@@ -25,7 +25,12 @@
     },
     "channel": {
       "type": "string",
-      "enum": ["hotline", "sheet", "social", "211"]
+      "enum": [
+        "hotline",
+        "sheet",
+        "social",
+        "211"
+      ]
     },
     "received_at": {
       "type": "string",
@@ -36,11 +41,23 @@
     },
     "reporter": {
       "type": "object",
-      "required": ["name", "relationship", "knows_person", "phone"],
+      "required": [
+        "name",
+        "relationship",
+        "knows_person",
+        "phone"
+      ],
       "additionalProperties": false,
       "properties": {
         "name": {
-          "oneOf": [{"type": "string"}, {"type": "null"}]
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "relationship": {
           "type": "string",
@@ -61,7 +78,14 @@
           "description": "False when the reporter only saw a post"
         },
         "phone": {
-          "oneOf": [{"type": "string"}, {"type": "null"}],
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
           "description": "The reporter's phone"
         }
       }
@@ -74,19 +98,35 @@
     },
     "extraction": {
       "type": "object",
-      "required": ["method", "model", "flags"],
+      "required": [
+        "method",
+        "model",
+        "flags"
+      ],
       "additionalProperties": false,
       "properties": {
         "method": {
           "type": "string",
-          "enum": ["llm", "fallback"]
+          "enum": [
+            "llm",
+            "fallback"
+          ]
         },
         "model": {
-          "oneOf": [{"type": "string"}, {"type": "null"}]
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "flags": {
           "type": "array",
-          "items": {"type": "string"}
+          "items": {
+            "type": "string"
+          }
         }
       }
     }
@@ -113,48 +153,118 @@
       "properties": {
         "mention_id": {
           "type": "string",
-          "description": "<report_id>#<n>, n from 1 in order of appearance"
+          "description": "<report_id>#<n>, n from 1 in order of appearance",
+          "pattern": "^.+#[1-9][0-9]*$"
         },
         "name": {
-          "oneOf": [{"type": "string"}, {"type": "null"}]
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "aliases": {
           "type": "array",
-          "items": {"type": "string"}
+          "items": {
+            "type": "string"
+          }
         },
         "age_text": {
-          "oneOf": [{"type": "string"}, {"type": "null"}]
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "age_min": {
-          "oneOf": [{"type": "integer"}, {"type": "null"}]
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "age_max": {
-          "oneOf": [{"type": "integer"}, {"type": "null"}]
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "sex": {
           "type": "string",
-          "enum": ["female", "male", "unknown"]
+          "enum": [
+            "female",
+            "male",
+            "unknown"
+          ]
         },
         "person_phone": {
-          "oneOf": [{"type": "string"}, {"type": "null"}],
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
           "description": "The person's own phone as written. Never the reporter's"
         },
         "address_text": {
-          "oneOf": [{"type": "string"}, {"type": "null"}]
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "last_seen_text": {
-          "oneOf": [{"type": "string"}, {"type": "null"}]
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "needs": {
           "type": "array",
-          "items": {"type": "string"}
+          "items": {
+            "type": "string"
+          }
         },
         "claim": {
           "type": "string",
-          "enum": ["missing", "needs_rescue", "found_safe", "unknown"]
+          "enum": [
+            "missing",
+            "needs_rescue",
+            "found_safe",
+            "unknown"
+          ]
         },
         "description": {
-          "oneOf": [{"type": "string"}, {"type": "null"}]
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     }

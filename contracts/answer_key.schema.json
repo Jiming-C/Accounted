@@ -83,8 +83,50 @@
           },
           "stated": {
             "type": "object",
-            "description": "The mention fields the generator wrote into the text after noise. Scores extraction field by field.",
-            "additionalProperties": true
+            "description": "The mention fields the generator wrote into the text after noise. All optional. Scores extraction field by field.",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "oneOf": [{"type": "string"}, {"type": "null"}]
+              },
+              "aliases": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "age_text": {
+                "oneOf": [{"type": "string"}, {"type": "null"}]
+              },
+              "age_min": {
+                "oneOf": [{"type": "integer"}, {"type": "null"}]
+              },
+              "age_max": {
+                "oneOf": [{"type": "integer"}, {"type": "null"}]
+              },
+              "sex": {
+                "type": "string",
+                "enum": ["female", "male", "unknown"]
+              },
+              "person_phone": {
+                "oneOf": [{"type": "string"}, {"type": "null"}]
+              },
+              "address_text": {
+                "oneOf": [{"type": "string"}, {"type": "null"}]
+              },
+              "last_seen_text": {
+                "oneOf": [{"type": "string"}, {"type": "null"}]
+              },
+              "needs": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "claim": {
+                "type": "string",
+                "enum": ["missing", "needs_rescue", "found_safe", "unknown"]
+              },
+              "description": {
+                "oneOf": [{"type": "string"}, {"type": "null"}]
+              }
+            }
           }
         }
       }

@@ -76,7 +76,7 @@ def _make_validator(schema: dict) -> jsonschema.Validator:
 
 
 # ---------------------------------------------------------------------------
-# Valid examples — every file in examples/ (not in a subdirectory) must pass.
+# Valid examples , every file in examples/ (not in a subdirectory) must pass.
 # ---------------------------------------------------------------------------
 
 VALID_EXAMPLES = sorted(EXAMPLES_DIR.glob("*.json"))
@@ -92,7 +92,7 @@ def test_valid_example(path: pathlib.Path):
 
 
 # ---------------------------------------------------------------------------
-# Invalid examples — every file in examples/invalid/ must fail validation.
+# Invalid examples , every file in examples/invalid/ must fail validation.
 # ---------------------------------------------------------------------------
 
 INVALID_EXAMPLES = sorted(INVALID_DIR.glob("*.json"))

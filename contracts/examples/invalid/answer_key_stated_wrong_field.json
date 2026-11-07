@@ -1,0 +1,30 @@
+{
+  "contract_version": "1.0",
+  "dataset": "dev-clean",
+  "people": [
+    {
+      "person_id": "p-0001",
+      "truth": {
+        "name": "Roberto Ramirez",
+        "aliases": [],
+        "age": 72,
+        "sex": "male",
+        "person_phone": null,
+        "address": "412 Oak Street"
+      },
+      "final_status": "missing"
+    }
+  ],
+  "mentions": [
+    {
+      "report_id": "r-000001",
+      "n": 1,
+      "person_id": "p-0001",
+      "stated": {
+        "name": "Bobby Ramirez",
+        "age": 70,
+        "claim": "missing"
+      }
+    }
+  ]
+}
