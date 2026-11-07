@@ -2,3 +2,5 @@
 
 `YYYY-MM-DD | mode (Plan/Agent/Ask/subagents/Shell) | what you asked | what Bob made (commit or PR link) | what you changed after`
 
+
+2026-11-07 | Agent | Build contracts v1 per spec in issue #16 comments | PR #37 (contracts/: 6 schemas, 12 valid examples, 3 invalid examples, test_contracts.py, requirements.txt, README.md; out/ gitignored) | none
