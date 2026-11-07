@@ -4,3 +4,4 @@
 
 
 2026-11-07 | Agent | Build contracts v1 per spec in issue #16 comments | PR #37 (contracts/: 6 schemas, 12 valid examples, 3 invalid examples, test_contracts.py, requirements.txt, README.md; out/ gitignored) | none
+2026-11-07 | Agent | Fix stated schema typing, mention_id pattern, em dashes on branch 16-contracts-v1 | commit ed8a56e on PR #37 | none
