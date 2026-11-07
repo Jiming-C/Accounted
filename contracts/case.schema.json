@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Jiming-C/Accounted/contracts/case.schema.json",
+  "title": "CasesFile",
+  "description": "cases.json: the full case list output from matching.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "dataset",
+    "generated_at",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "dataset": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "sourced_value": {
+      "type": "object",
+      "required": ["value", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {},
+        "sources": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "mention_ids that contribute this value"
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "status",
+        "mention_ids",
+        "fields",
+        "conflicts",
+        "confidence",
+        "history"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "description": "e.g. c-0042, stable across reruns when membership does not change"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "missing",
+            "needs_rescue",
+            "pending_confirmation",
+            "confirmed_safe"
+          ]
+        },
+        "mention_ids": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "fields": {
+          "type": "object",
+          "required": ["name", "aliases", "age", "person_phone", "address", "last_seen", "needs"],
+          "additionalProperties": false,
+          "properties": {
+            "name": {"$ref": "#/$defs/sourced_value"},
+            "aliases": {"$ref": "#/$defs/sourced_value"},
+            "age": {"$ref": "#/$defs/sourced_value"},
+            "person_phone": {"$ref": "#/$defs/sourced_value"},
+            "address": {"$ref": "#/$defs/sourced_value"},
+            "last_seen": {"$ref": "#/$defs/sourced_value"},
+            "needs": {"$ref": "#/$defs/sourced_value"}
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["field", "values"],
+            "additionalProperties": false,
+            "properties": {
+              "field": {"type": "string"},
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["value", "sources"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "value": {},
+                    "sources": {
+                      "type": "array",
+                      "items": {"type": "string"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["at", "action", "by"],
+            "additionalProperties": false,
+            "properties": {
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "action": {
+                "type": "string",
+                "enum": ["create", "merge", "split", "status"]
+              },
+              "by": {
+                "type": "string",
+                "enum": ["system", "reviewer"]
+              },
+              "detail": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

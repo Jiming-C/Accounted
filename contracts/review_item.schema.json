@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Jiming-C/Accounted/contracts/review_item.schema.json",
+  "title": "ReviewQueueFile",
+  "description": "review_queue.json: pairs and conflicts for a person to review.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "dataset",
+    "generated_at",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "dataset": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/review_item"
+      }
+    }
+  },
+  "$defs": {
+    "review_item": {
+      "type": "object",
+      "required": [
+        "review_id",
+        "kind",
+        "case_ids",
+        "mention_ids",
+        "score",
+        "reasons",
+        "hard_block",
+        "suggested",
+        "status",
+        "decision"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "review_id": {
+          "type": "string",
+          "description": "e.g. rv-0007"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["possible_match", "confirm_safe"]
+        },
+        "case_ids": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "mention_ids": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "reasons": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "hard_block": {
+          "type": "boolean"
+        },
+        "suggested": {
+          "type": "string",
+          "enum": ["merge", "keep_apart", "confirm_safe"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved"]
+        },
+        "decision": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["action", "at"],
+              "additionalProperties": false,
+              "properties": {
+                "action": {"type": "string"},
+                "at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Jiming-C/Accounted/contracts/answer_key.schema.json",
+  "title": "AnswerKey",
+  "description": "answer_key.json: the right answers for generator to eval. Carries person_id per mention and stated field values per mention.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "dataset",
+    "people",
+    "mentions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "dataset": {
+      "type": "string",
+      "description": "e.g. dev-messy"
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["person_id", "truth", "final_status"],
+        "additionalProperties": false,
+        "properties": {
+          "person_id": {
+            "type": "string",
+            "description": "e.g. p-0001"
+          },
+          "truth": {
+            "type": "object",
+            "required": ["name", "aliases", "age", "sex", "person_phone", "address"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {"type": "string"},
+              "aliases": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "age": {
+                "oneOf": [{"type": "integer"}, {"type": "null"}]
+              },
+              "sex": {
+                "type": "string",
+                "enum": ["female", "male", "unknown"]
+              },
+              "person_phone": {
+                "oneOf": [{"type": "string"}, {"type": "null"}]
+              },
+              "address": {
+                "oneOf": [{"type": "string"}, {"type": "null"}]
+              }
+            }
+          },
+          "final_status": {
+            "type": "string",
+            "enum": ["missing", "found_safe"]
+          }
+        }
+      }
+    },
+    "mentions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["report_id", "n", "person_id", "stated"],
+        "additionalProperties": false,
+        "properties": {
+          "report_id": {
+            "type": "string"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Index of the mention within the report, from 1"
+          },
+          "person_id": {
+            "type": "string"
+          },
+          "stated": {
+            "type": "object",
+            "description": "The mention fields the generator wrote into the text after noise. Scores extraction field by field.",
+            "additionalProperties": true
+          }
+        }
+      }
+    }
+  }
+}

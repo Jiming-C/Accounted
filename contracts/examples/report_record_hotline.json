@@ -1,0 +1,35 @@
+{
+  "contract_version": "1.0",
+  "report_id": "r-000001",
+  "channel": "hotline",
+  "received_at": "2025-07-10T09:14:00-05:00",
+  "raw_text": "Caller says her dad Bobby Ramirez, 70ish, lives at 412 oak st, heart condition, hasn't been seen since the flood.",
+  "reporter": {
+    "name": null,
+    "relationship": "family",
+    "knows_person": true,
+    "phone": null
+  },
+  "mentions": [
+    {
+      "mention_id": "r-000001#1",
+      "name": "Bobby Ramirez",
+      "aliases": [],
+      "age_text": "70ish",
+      "age_min": 68,
+      "age_max": 74,
+      "sex": "male",
+      "person_phone": null,
+      "address_text": "412 oak st",
+      "last_seen_text": null,
+      "needs": ["heart condition"],
+      "claim": "missing",
+      "description": "hasn't been seen since the flood"
+    }
+  ],
+  "extraction": {
+    "method": "llm",
+    "model": "granite-3-8b-instruct",
+    "flags": []
+  }
+}

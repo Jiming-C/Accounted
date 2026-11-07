@@ -1,0 +1,34 @@
+{
+  "contract_version": "1.0",
+  "report_id": "r-000010",
+  "channel": "hotline",
+  "received_at": "2025-07-10T09:00:00-05:00",
+  "raw_text": "Caller is looking for John Doe.",
+  "reporter": {
+    "name": null,
+    "relationship": "family",
+    "knows_person": true,
+    "phone": null
+  },
+  "mentions": [
+    {
+      "name": "John Doe",
+      "aliases": [],
+      "age_text": null,
+      "age_min": null,
+      "age_max": null,
+      "sex": "male",
+      "person_phone": null,
+      "address_text": null,
+      "last_seen_text": null,
+      "needs": [],
+      "claim": "missing",
+      "description": null
+    }
+  ],
+  "extraction": {
+    "method": "llm",
+    "model": "granite-3-8b-instruct",
+    "flags": []
+  }
+}

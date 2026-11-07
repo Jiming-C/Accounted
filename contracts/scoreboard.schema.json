@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Jiming-C/Accounted/contracts/scoreboard.schema.json",
+  "title": "Scoreboard",
+  "description": "scoreboard.<system>.<mode>.json: eval output for CI, the board and the video.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "dataset",
+    "system",
+    "mode",
+    "git_sha",
+    "counts",
+    "wrong_merges",
+    "wrong_merge_pairs",
+    "missed_duplicate_pairs",
+    "pairwise",
+    "bcubed",
+    "still_missing",
+    "review_load",
+    "extraction"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "dataset": {
+      "type": "string"
+    },
+    "system": {
+      "type": "string",
+      "enum": [
+        "matcher",
+        "baseline-exact-name",
+        "baseline-fuzzy-name",
+        "baseline-llm-pairs"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["oracle", "end_to_end"]
+    },
+    "git_sha": {
+      "type": "string"
+    },
+    "counts": {
+      "type": "object",
+      "required": ["reports", "mentions", "true_people", "cases"],
+      "additionalProperties": false,
+      "properties": {
+        "reports": {"type": "integer"},
+        "mentions": {"type": "integer"},
+        "true_people": {"type": "integer"},
+        "cases": {"type": "integer"}
+      }
+    },
+    "wrong_merges": {
+      "type": "integer",
+      "description": "Cases that hold mentions of 2 or more different people. The safety number."
+    },
+    "wrong_merge_pairs": {
+      "type": "integer",
+      "description": "Mention pairs put together that belong to different people"
+    },
+    "missed_duplicate_pairs": {
+      "type": "integer",
+      "description": "Mention pairs of the same person left apart"
+    },
+    "pairwise": {
+      "type": "object",
+      "required": ["precision", "recall", "f1"],
+      "additionalProperties": false,
+      "properties": {
+        "precision": {"type": "number", "minimum": 0, "maximum": 1},
+        "recall": {"type": "number", "minimum": 0, "maximum": 1},
+        "f1": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "bcubed": {
+      "type": "object",
+      "required": ["precision", "recall", "f1"],
+      "additionalProperties": false,
+      "properties": {
+        "precision": {"type": "number", "minimum": 0, "maximum": 1},
+        "recall": {"type": "number", "minimum": 0, "maximum": 1},
+        "f1": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "still_missing": {
+      "type": "object",
+      "required": ["predicted", "true", "error"],
+      "additionalProperties": false,
+      "properties": {
+        "predicted": {
+          "type": "integer",
+          "description": "Cases with status missing or needs_rescue"
+        },
+        "true": {
+          "type": "integer",
+          "description": "People whose final_status is missing"
+        },
+        "error": {
+          "type": "integer",
+          "description": "predicted minus true"
+        }
+      }
+    },
+    "review_load": {
+      "type": "object",
+      "required": ["open_items", "share_of_candidate_pairs"],
+      "additionalProperties": false,
+      "properties": {
+        "open_items": {"type": "integer"},
+        "share_of_candidate_pairs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "extraction": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["spurious_mentions", "missed_mentions"],
+          "properties": {
+            "spurious_mentions": {"type": "integer"},
+            "missed_mentions": {"type": "integer"}
+          },
+          "description": "Per-field accuracy in end_to_end mode, plus spurious and missed mentions"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

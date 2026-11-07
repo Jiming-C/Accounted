@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Jiming-C/Accounted/contracts/raw_report.schema.json",
+  "title": "RawReport",
+  "description": "One raw report from any channel. One line per report in reports.jsonl.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "report_id",
+    "channel",
+    "received_at",
+    "raw_text",
+    "channel_fields"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "report_id": {
+      "type": "string",
+      "description": "Unique in the dataset, e.g. r-000123"
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["hotline", "sheet", "social", "211"]
+    },
+    "received_at": {
+      "type": "string",
+      "description": "ISO 8601 with offset",
+      "format": "date-time"
+    },
+    "raw_text": {
+      "type": "string",
+      "description": "Exactly what came in. For sheet, the row joined as col: value lines"
+    },
+    "channel_fields": {
+      "oneOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

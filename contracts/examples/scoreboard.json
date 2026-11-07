@@ -1,0 +1,36 @@
+{
+  "contract_version": "1.0",
+  "dataset": "dev-clean",
+  "system": "matcher",
+  "mode": "oracle",
+  "git_sha": "abc1234",
+  "counts": {
+    "reports": 4,
+    "mentions": 5,
+    "true_people": 3,
+    "cases": 2
+  },
+  "wrong_merges": 0,
+  "wrong_merge_pairs": 0,
+  "missed_duplicate_pairs": 0,
+  "pairwise": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "bcubed": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "still_missing": {
+    "predicted": 2,
+    "true": 3,
+    "error": -1
+  },
+  "review_load": {
+    "open_items": 1,
+    "share_of_candidate_pairs": 0.1
+  },
+  "extraction": null
+}
