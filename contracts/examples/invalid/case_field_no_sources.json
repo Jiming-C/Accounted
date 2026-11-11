@@ -1,0 +1,50 @@
+{
+  "contract_version": "1.0",
+  "dataset": "dev-clean",
+  "generated_at": "2025-07-10T14:00:00-05:00",
+  "cases": [
+    {
+      "case_id": "c-0099",
+      "status": "missing",
+      "mention_ids": ["r-000020#1"],
+      "fields": {
+        "name": {
+          "value": "Jane Smith"
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": null,
+          "sources": []
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": null,
+          "sources": []
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 0.8,
+      "history": [
+        {
+          "at": "2025-07-10T14:00:00-05:00",
+          "action": "create",
+          "by": "system"
+        }
+      ]
+    }
+  ]
+}

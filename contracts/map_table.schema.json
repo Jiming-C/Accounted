@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Jiming-C/Accounted/contracts/map_table.schema.json",
+  "title": "MapTable",
+  "description": "map_table.json: street-level coordinates shipped with each dataset. Read only by web/. extract/ and matching/ must never read this file.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "dataset",
+    "streets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "dataset": {
+      "type": "string"
+    },
+    "streets": {
+      "type": "array",
+      "description": "Keyed by town and street name (no house numbers). web/ looks up a case's address.value.town and address.value.street here.",
+      "items": {
+        "$ref": "#/$defs/street_entry"
+      }
+    }
+  },
+  "$defs": {
+    "street_entry": {
+      "type": "object",
+      "required": ["town", "street", "lat", "lon"],
+      "additionalProperties": false,
+      "properties": {
+        "town": {
+          "type": "string",
+          "description": "Lowercase town name matching case fields.address.value.town"
+        },
+        "street": {
+          "type": "string",
+          "description": "Lowercase street name matching case fields.address.value.street. No house numbers.",
+          "pattern": "^[^0-9]"
+        },
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      }
+    }
+  }
+}

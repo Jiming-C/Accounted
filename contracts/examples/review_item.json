@@ -1,0 +1,23 @@
+{
+  "contract_version": "1.0",
+  "dataset": "dev-clean",
+  "generated_at": "2025-07-10T14:00:00-05:00",
+  "items": [
+    {
+      "review_id": "rv-0001",
+      "kind": "possible_match",
+      "case_ids": ["c-0002", "c-0003"],
+      "mention_ids": ["r-000005#1", "r-000003#2"],
+      "score": 0.41,
+      "reasons": [
+        "same name: Maria Garcia",
+        "same street: Elm Ct",
+        "ages 37 years apart (hard block)"
+      ],
+      "hard_block": true,
+      "suggested": "keep_apart",
+      "status": "open",
+      "decision": null
+    }
+  ]
+}

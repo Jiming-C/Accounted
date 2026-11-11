@@ -1,0 +1,35 @@
+{
+  "contract_version": "1.0",
+  "report_id": "r-000002",
+  "channel": "sheet",
+  "received_at": "2025-07-10T10:30:00-05:00",
+  "raw_text": "Name: Roberto Ramírez\nAge: 72\nAddress: 412 Oak Street\nPhone: (512) 555-0192\nStatus: missing",
+  "reporter": {
+    "name": "Volunteer Intake",
+    "relationship": "volunteer",
+    "knows_person": false,
+    "phone": null
+  },
+  "mentions": [
+    {
+      "mention_id": "r-000002#1",
+      "name": "Roberto Ramírez",
+      "aliases": [],
+      "age_text": "72",
+      "age_min": 72,
+      "age_max": 72,
+      "sex": "male",
+      "person_phone": "(512) 555-0192",
+      "address_text": "412 Oak Street",
+      "last_seen_text": null,
+      "needs": [],
+      "claim": "missing",
+      "description": null
+    }
+  ],
+  "extraction": {
+    "method": "llm",
+    "model": "granite-3-8b-instruct",
+    "flags": []
+  }
+}

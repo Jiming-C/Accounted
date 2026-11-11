@@ -1,0 +1,117 @@
+{
+  "contract_version": "1.0",
+  "dataset": "dev-clean",
+  "generated_at": "2025-07-10T14:00:00-05:00",
+  "cases": [
+    {
+      "case_id": "c-0001",
+      "status": "missing",
+      "mention_ids": [
+        "r-000001#1",
+        "r-000002#1",
+        "r-000003#1",
+        "r-000004#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Roberto Ramírez",
+          "sources": [
+            "r-000002#1"
+          ]
+        },
+        "aliases": {
+          "value": [
+            "Bobby Ramirez",
+            "mr ramirez"
+          ],
+          "sources": [
+            "r-000001#1",
+            "r-000003#1",
+            "r-000004#1"
+          ]
+        },
+        "age": {
+          "value": 72,
+          "sources": [
+            "r-000002#1"
+          ]
+        },
+        "person_phone": {
+          "value": "(512) 555-0192",
+          "sources": [
+            "r-000002#1"
+          ]
+        },
+        "address": {
+          "value": {
+            "text": "412 Oak Street",
+            "street": "oak st",
+            "town": null
+          },
+          "sources": [
+            "r-000002#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [
+            "heart_condition",
+            "blood_pressure_medication"
+          ],
+          "sources": [
+            "r-000001#1"
+          ]
+        }
+      },
+      "conflicts": [
+        {
+          "field": "age",
+          "values": [
+            {
+              "value": "70ish (67..73)",
+              "sources": [
+                "r-000001#1"
+              ]
+            },
+            {
+              "value": 72,
+              "sources": [
+                "r-000002#1"
+              ]
+            }
+          ]
+        }
+      ],
+      "confidence": 0.91,
+      "history": [
+        {
+          "at": "2025-07-10T14:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Seeded from r-000001#1"
+        },
+        {
+          "at": "2025-07-10T14:00:01-05:00",
+          "action": "merge",
+          "by": "system",
+          "detail": "Merged r-000002#1 on name and address match"
+        },
+        {
+          "at": "2025-07-10T14:00:02-05:00",
+          "action": "merge",
+          "by": "system",
+          "detail": "Merged r-000003#1 on name and address match"
+        },
+        {
+          "at": "2025-07-10T14:00:03-05:00",
+          "action": "merge",
+          "by": "system",
+          "detail": "Merged r-000004#1 on name and address match"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "contract_version": "1.0",
+  "report_id": "r-000002",
+  "channel": "sheet",
+  "received_at": "2025-07-10T10:30:00-05:00",
+  "raw_text": "Name: Roberto Ramírez\nAge: 72\nAddress: 412 Oak Street\nPhone: (512) 555-0192\nStatus: missing",
+  "channel_fields": {
+    "Name": "Roberto Ramírez",
+    "Age": "72",
+    "Address": "412 Oak Street",
+    "Phone": "(512) 555-0192",
+    "Status": "missing"
+  }
+}

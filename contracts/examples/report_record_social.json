@@ -1,0 +1,50 @@
+{
+  "contract_version": "1.0",
+  "report_id": "r-000003",
+  "channel": "social",
+  "received_at": "2025-07-10T11:05:00-05:00",
+  "raw_text": "Anyone seen mr ramirez on oak? his daughter cant reach him. also looking for maria garcia at 18 elm ct, she is 71.",
+  "reporter": {
+    "name": null,
+    "relationship": "stranger",
+    "knows_person": false,
+    "phone": null
+  },
+  "mentions": [
+    {
+      "mention_id": "r-000003#1",
+      "name": "mr ramirez",
+      "aliases": [],
+      "age_text": null,
+      "age_min": null,
+      "age_max": null,
+      "sex": "male",
+      "person_phone": null,
+      "address_text": "oak",
+      "last_seen_text": null,
+      "needs": [],
+      "claim": "missing",
+      "description": "daughter cant reach him"
+    },
+    {
+      "mention_id": "r-000003#2",
+      "name": "maria garcia",
+      "aliases": [],
+      "age_text": "71",
+      "age_min": 71,
+      "age_max": 71,
+      "sex": "female",
+      "person_phone": null,
+      "address_text": "18 elm ct",
+      "last_seen_text": null,
+      "needs": [],
+      "claim": "missing",
+      "description": null
+    }
+  ],
+  "extraction": {
+    "method": "llm",
+    "model": "granite-3-8b-instruct",
+    "flags": []
+  }
+}

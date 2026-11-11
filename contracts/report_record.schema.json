@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Jiming-C/Accounted/contracts/report_record.schema.json",
+  "title": "ReportRecord",
+  "description": "One report record per report in records.jsonl. Extraction records what the report says, not the truth.",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "report_id",
+    "channel",
+    "received_at",
+    "raw_text",
+    "reporter",
+    "mentions",
+    "extraction"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "report_id": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "hotline",
+        "sheet",
+        "social",
+        "211"
+      ]
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "raw_text": {
+      "type": "string"
+    },
+    "reporter": {
+      "type": "object",
+      "required": [
+        "name",
+        "relationship",
+        "knows_person",
+        "phone"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relationship": {
+          "type": "string",
+          "enum": [
+            "self",
+            "family",
+            "friend",
+            "neighbor",
+            "coworker",
+            "volunteer",
+            "official",
+            "stranger",
+            "unknown"
+          ]
+        },
+        "knows_person": {
+          "type": "boolean",
+          "description": "False when the reporter only saw a post"
+        },
+        "phone": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The reporter's phone"
+        }
+      }
+    },
+    "mentions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mention"
+      }
+    },
+    "extraction": {
+      "type": "object",
+      "required": [
+        "method",
+        "model",
+        "flags"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "llm",
+            "fallback"
+          ]
+        },
+        "model": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "mention": {
+      "type": "object",
+      "required": [
+        "mention_id",
+        "name",
+        "aliases",
+        "age_text",
+        "age_min",
+        "age_max",
+        "sex",
+        "person_phone",
+        "address_text",
+        "last_seen_text",
+        "needs",
+        "claim",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mention_id": {
+          "type": "string",
+          "description": "<report_id>#<n>, n from 1 in order of appearance",
+          "pattern": "^.+#[1-9][0-9]*$"
+        },
+        "name": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "age_text": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "age_min": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "age_max": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sex": {
+          "type": "string",
+          "enum": [
+            "female",
+            "male",
+            "unknown"
+          ]
+        },
+        "person_phone": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The person's own phone as written. Never the reporter's"
+        },
+        "address_text": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last_seen_text": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "needs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "oxygen",
+              "insulin",
+              "walker",
+              "wheelchair",
+              "heart_condition",
+              "dementia",
+              "lives_alone"
+            ]
+          }
+        },
+        "claim": {
+          "type": "string",
+          "enum": [
+            "missing",
+            "needs_rescue",
+            "found_safe",
+            "unknown"
+          ]
+        },
+        "description": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

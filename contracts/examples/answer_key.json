@@ -1,0 +1,116 @@
+{
+  "contract_version": "1.0",
+  "dataset": "dev-clean",
+  "people": [
+    {
+      "person_id": "p-0001",
+      "truth": {
+        "name": "Roberto Ramírez",
+        "aliases": ["Bobby Ramirez"],
+        "age": 72,
+        "sex": "male",
+        "person_phone": "(512) 555-0192",
+        "address": "412 Oak Street"
+      },
+      "final_status": "missing"
+    },
+    {
+      "person_id": "p-0002",
+      "truth": {
+        "name": "Maria Garcia",
+        "aliases": [],
+        "age": 34,
+        "sex": "female",
+        "person_phone": null,
+        "address": "18 Elm Ct"
+      },
+      "final_status": "missing"
+    },
+    {
+      "person_id": "p-0003",
+      "truth": {
+        "name": "Maria Garcia",
+        "aliases": [],
+        "age": 71,
+        "sex": "female",
+        "person_phone": null,
+        "address": "18 Elm Ct"
+      },
+      "final_status": "missing"
+    }
+  ],
+  "reporters": [
+    {
+      "report_id": "r-000001",
+      "stated": {
+        "name": null,
+        "relationship": "family",
+        "knows_person": true,
+        "phone": null
+      }
+    }
+  ],
+  "mentions": [
+    {
+      "report_id": "r-000001",
+      "n": 1,
+      "person_id": "p-0001",
+      "stated": {
+        "name": "Bobby Ramirez",
+        "age_text": "70ish",
+        "age_min": 67,
+        "age_max": 73,
+        "address_text": "412 oak st",
+        "claim": "missing",
+        "needs": ["heart_condition"]
+      }
+    },
+    {
+      "report_id": "r-000002",
+      "n": 1,
+      "person_id": "p-0001",
+      "stated": {
+        "name": "Roberto Ramírez",
+        "age_text": "72",
+        "age_min": 72,
+        "age_max": 72,
+        "address_text": "412 Oak Street",
+        "person_phone": "(512) 555-0192",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000003",
+      "n": 1,
+      "person_id": "p-0001",
+      "stated": {
+        "name": "mr ramirez",
+        "address_text": "oak",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000003",
+      "n": 2,
+      "person_id": "p-0003",
+      "stated": {
+        "name": "maria garcia",
+        "age_text": "71",
+        "age_min": 71,
+        "age_max": 71,
+        "address_text": "18 elm ct",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000004",
+      "n": 1,
+      "person_id": "p-0001",
+      "stated": {
+        "name": "Bobby Ramirez",
+        "address_text": "Oak Street",
+        "claim": "missing"
+      }
+    }
+  ]
+}
