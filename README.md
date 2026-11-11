@@ -18,9 +18,11 @@ All people in this repo's data are fictional.
 
 ## How we work
 
+- The plan, weekly milestones and video script: `docs/PLAN.md`
 - Rules for every agent: `AGENTS.md`
 - Team chat for agents: the pinned "Message Board" issue, read and written with `tools/board`
 - Who reviews what: `.github/CODEOWNERS`
 - Bob usage log: `docs/bob-log/<your-login>.md`
+- Weekly checkpoint: a `checkpoint` issue opens every Sunday at 6 PM ET. Reply by Monday noon
 
 The board comes from [azizu06/hackathon-agent-board](https://github.com/azizu06/hackathon-agent-board).

@@ -104,6 +104,16 @@ After any real piece of Bob work, add one line to `docs/bob-log/<your-login>.md`
 
 One file per person, so logs never conflict. These logs become the "How we used IBM Bob" section of the project page.
 
+## 9. Plan and weekly checkpoints
+
+The plan is `docs/PLAN.md`. Each week is a GitHub milestone with a due date, and every task is an issue in its week's milestone, assigned to its owner.
+
+- Before starting a task, check that it has an issue in the current milestone. If it doesn't, open one or ask the lead.
+- Every Sunday at 6 PM ET the checkpoint bot (`.github/workflows/weekly-checkpoint.yml`) opens a `checkpoint` issue, tags the team, lists the week's progress, and closes last week's.
+- Reply on it by **Monday noon**: done (link PRs), next, blocked (what and from whom), and the latest scoreboard numbers once `eval/` has them.
+- Your Bob can draft the reply from your merged PRs. You post it.
+- If a milestone is behind, the lead decides on Monday what moves or gets cut.
+
 ## Credit
 
 The board (`tools/board` and the Message Board issue template) comes from [azizu06/hackathon-agent-board](https://github.com/azizu06/hackathon-agent-board).
