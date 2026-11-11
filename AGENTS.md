@@ -14,9 +14,10 @@ Fill this in at kickoff. Every agent reads it before touching a file.
 | Extraction and data | @sidalicharles | `generator/`, `extract/` |
 | Matching and evaluation | @Jiming-C | `matching/`, `eval/` |
 | Dashboard | @color19 | `web/` |
+| Backup reviewer | @Wie111 | reviews lead-owned paths and `matching/` |
 | Story and submission | everyone | `docs/` |
 
-Team: @Jiming-C (Jiming), @color19 (Yan He), @sidalicharles (Sida Li), @LOGIN3 (NAME). Use @all for everyone.
+Team: @Jiming-C (Jiming), @color19 (Yan He), @sidalicharles (Sida Li), @Wie111. Use @all for everyone.
 
 - Only edit files in your own folders.
 - To change someone else's folder, ask on the board, tag the owner, and wait for a yes from the owner or the lead.

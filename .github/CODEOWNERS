@@ -4,18 +4,17 @@
 # you approve your own PR, so with only one owner your own PRs would be stuck
 # once "Require review from Code Owners" is on. Either listed person can approve.
 #
-# Lead: @Jiming-C. Replace the placeholder (@BACKUP) with a real
-# GitHub login. @BACKUP reviews the lead's own folders, so it has to be
-# someone other than the lead. Everyone listed needs write access to the repo.
+# Lead: @Jiming-C. Backup reviewer: @Wie111 (reviews the lead's own folders).
+# Everyone listed needs write access to the repo.
 
 # Default: anything not listed below
-*               @Jiming-C @BACKUP
+*               @Jiming-C @Wie111
 
 # Repo setup and team rules
-/.github/       @Jiming-C @BACKUP
-/.bob/          @Jiming-C @BACKUP
-/tools/         @Jiming-C @BACKUP
-/AGENTS.md      @Jiming-C @BACKUP
+/.github/       @Jiming-C @Wie111
+/.bob/          @Jiming-C @Wie111
+/tools/         @Jiming-C @Wie111
+/AGENTS.md      @Jiming-C @Wie111
 
 # Shared contracts: every area owner gets a review request
 /contracts/     @Jiming-C @sidalicharles @color19
@@ -23,7 +22,7 @@
 # Areas
 /generator/     @sidalicharles @color19
 /extract/       @sidalicharles @Jiming-C
-/matching/      @Jiming-C @BACKUP
+/matching/      @Jiming-C @Wie111
 /eval/          @Jiming-C @sidalicharles
 /web/           @color19 @Jiming-C
 
