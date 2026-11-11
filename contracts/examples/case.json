@@ -30,7 +30,11 @@
           "sources": ["r-000002#1"]
         },
         "address": {
-          "value": "412 Oak Street",
+          "value": {
+            "text": "412 Oak Street",
+            "street": "oak st",
+            "town": null
+          },
           "sources": ["r-000002#1"]
         },
         "last_seen": {
@@ -38,7 +42,7 @@
           "sources": []
         },
         "needs": {
-          "value": ["heart condition"],
+          "value": ["heart_condition"],
           "sources": ["r-000001#1"]
         }
       },
@@ -46,7 +50,7 @@
         {
           "field": "age",
           "values": [
-            {"value": "70ish", "sources": ["r-000001#1"]},
+            {"value": "70ish (67..73)", "sources": ["r-000001#1"]},
             {"value": 72, "sources": ["r-000002#1"]}
           ]
         }

@@ -1,0 +1,12 @@
+{
+  "contract_version": "1.0",
+  "dataset": "dev-clean",
+  "streets": [
+    {
+      "town": "riverbend",
+      "street": "412 oak st",
+      "lat": 30.2672,
+      "lon": -97.7431
+    }
+  ]
+}

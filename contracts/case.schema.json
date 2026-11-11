@@ -31,12 +31,49 @@
     }
   },
   "$defs": {
+    "address_value": {
+      "type": "object",
+      "description": "Structured address. street and town are normalized to lowercase. null when no report states them.",
+      "required": ["text", "street", "town"],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "oneOf": [{"type": "string"}, {"type": "null"}]
+        },
+        "street": {
+          "oneOf": [{"type": "string"}, {"type": "null"}],
+          "description": "Lowercase street name, no house number, e.g. \"oak st\""
+        },
+        "town": {
+          "oneOf": [{"type": "string"}, {"type": "null"}],
+          "description": "Lowercase town name, e.g. \"riverbend\""
+        }
+      }
+    },
     "sourced_value": {
       "type": "object",
       "required": ["value", "sources"],
       "additionalProperties": false,
       "properties": {
         "value": {},
+        "sources": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "mention_ids that contribute this value"
+        }
+      }
+    },
+    "sourced_address": {
+      "type": "object",
+      "required": ["value", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "oneOf": [
+            {"$ref": "#/$defs/address_value"},
+            {"type": "null"}
+          ]
+        },
         "sources": {
           "type": "array",
           "items": {"type": "string"},
@@ -83,7 +120,7 @@
             "aliases": {"$ref": "#/$defs/sourced_value"},
             "age": {"$ref": "#/$defs/sourced_value"},
             "person_phone": {"$ref": "#/$defs/sourced_value"},
-            "address": {"$ref": "#/$defs/sourced_value"},
+            "address": {"$ref": "#/$defs/sourced_address"},
             "last_seen": {"$ref": "#/$defs/sourced_value"},
             "needs": {"$ref": "#/$defs/sourced_value"}
           }

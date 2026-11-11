@@ -38,6 +38,8 @@ def _pick_schema(path: pathlib.Path) -> dict:
         return _load_schema("raw_report.schema.json")
     if "report_record" in name or "mention" in name:
         return _load_schema("report_record.schema.json")
+    if "map_table" in name:
+        return _load_schema("map_table.schema.json")
     if "case" in name:
         return _load_schema("case.schema.json")
     if "review_item" in name:
@@ -49,6 +51,8 @@ def _pick_schema(path: pathlib.Path) -> dict:
     if "channel" in name:
         # unknown_channel.json is a raw_report with bad channel enum
         return _load_schema("raw_report.schema.json")
+    if "unknown_needs" in name:
+        return _load_schema("report_record.schema.json")
 
     # Fall back: inspect top-level keys of the document
     instance = _load(path)
@@ -56,6 +60,8 @@ def _pick_schema(path: pathlib.Path) -> dict:
         return _load_schema("case.schema.json")
     if "items" in instance:
         return _load_schema("review_item.schema.json")
+    if "streets" in instance:
+        return _load_schema("map_table.schema.json")
     if "people" in instance and "mentions" in instance:
         return _load_schema("answer_key.schema.json")
     if "system" in instance and "mode" in instance:

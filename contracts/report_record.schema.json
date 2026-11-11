@@ -244,7 +244,16 @@
         "needs": {
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "oxygen",
+              "insulin",
+              "walker",
+              "wheelchair",
+              "heart_condition",
+              "dementia",
+              "lives_alone"
+            ]
           }
         },
         "claim": {

@@ -1,0 +1,35 @@
+{
+  "contract_version": "1.0",
+  "report_id": "r-000099",
+  "channel": "hotline",
+  "received_at": "2025-07-10T09:14:00-05:00",
+  "raw_text": "Caller says her grandmother needs her blood pressure medication and uses a cane.",
+  "reporter": {
+    "name": null,
+    "relationship": "family",
+    "knows_person": true,
+    "phone": null
+  },
+  "mentions": [
+    {
+      "mention_id": "r-000099#1",
+      "name": "Evelyn Torres",
+      "aliases": [],
+      "age_text": "elderly",
+      "age_min": 65,
+      "age_max": null,
+      "sex": "female",
+      "person_phone": null,
+      "address_text": null,
+      "last_seen_text": null,
+      "needs": ["blood_pressure_medication"],
+      "claim": "missing",
+      "description": "needs blood pressure medication, uses a cane"
+    }
+  ],
+  "extraction": {
+    "method": "llm",
+    "model": "granite-3-8b-instruct",
+    "flags": []
+  }
+}

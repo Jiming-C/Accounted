@@ -63,6 +63,49 @@
         }
       }
     },
+    "reporters": {
+      "type": "array",
+      "description": "Optional reporter truth, one entry per report. Lets eval score extraction of reporter fields without risking wrong phone-based hard blocks.",
+      "items": {
+        "type": "object",
+        "required": ["report_id", "stated"],
+        "additionalProperties": false,
+        "properties": {
+          "report_id": {
+            "type": "string"
+          },
+          "stated": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "oneOf": [{"type": "string"}, {"type": "null"}]
+              },
+              "relationship": {
+                "type": "string",
+                "enum": [
+                  "self",
+                  "family",
+                  "friend",
+                  "neighbor",
+                  "coworker",
+                  "volunteer",
+                  "official",
+                  "stranger",
+                  "unknown"
+                ]
+              },
+              "knows_person": {
+                "type": "boolean"
+              },
+              "phone": {
+                "oneOf": [{"type": "string"}, {"type": "null"}]
+              }
+            }
+          }
+        }
+      }
+    },
     "mentions": {
       "type": "array",
       "items": {
@@ -117,7 +160,18 @@
               },
               "needs": {
                 "type": "array",
-                "items": {"type": "string"}
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "oxygen",
+                    "insulin",
+                    "walker",
+                    "wheelchair",
+                    "heart_condition",
+                    "dementia",
+                    "lives_alone"
+                  ]
+                }
               },
               "claim": {
                 "type": "string",

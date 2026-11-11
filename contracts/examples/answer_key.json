@@ -39,6 +39,17 @@
       "final_status": "missing"
     }
   ],
+  "reporters": [
+    {
+      "report_id": "r-000001",
+      "stated": {
+        "name": null,
+        "relationship": "family",
+        "knows_person": true,
+        "phone": null
+      }
+    }
+  ],
   "mentions": [
     {
       "report_id": "r-000001",
@@ -47,11 +58,11 @@
       "stated": {
         "name": "Bobby Ramirez",
         "age_text": "70ish",
-        "age_min": 68,
-        "age_max": 74,
+        "age_min": 67,
+        "age_max": 73,
         "address_text": "412 oak st",
         "claim": "missing",
-        "needs": ["heart condition"]
+        "needs": ["heart_condition"]
       }
     },
     {
