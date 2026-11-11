@@ -1,0 +1,655 @@
+{
+  "contract_version": "1.0",
+  "dataset": "fixture",
+  "generated_at": "2026-09-14T18:00:00-05:00",
+  "cases": [
+    {
+      "case_id": "c-0001",
+      "status": "missing",
+      "mention_ids": [
+        "r-000001#1",
+        "r-000002#1",
+        "r-000003#1",
+        "r-000004#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Roberto Ramírez",
+          "sources": [
+            "r-000002#1"
+          ]
+        },
+        "aliases": {
+          "value": [
+            "Bobby Ramirez",
+            "mr ramirez"
+          ],
+          "sources": [
+            "r-000001#1",
+            "r-000003#1",
+            "r-000004#1"
+          ]
+        },
+        "age": {
+          "value": 72,
+          "sources": [
+            "r-000002#1"
+          ]
+        },
+        "person_phone": {
+          "value": "(512) 555-0192",
+          "sources": [
+            "r-000002#1"
+          ]
+        },
+        "address": {
+          "value": {
+            "text": "412 Oak Street",
+            "street": "oak st",
+            "town": null
+          },
+          "sources": [
+            "r-000001#1",
+            "r-000002#1"
+          ]
+        },
+        "last_seen": {
+          "value": "since the flood",
+          "sources": [
+            "r-000001#1"
+          ]
+        },
+        "needs": {
+          "value": [
+            "heart_condition"
+          ],
+          "sources": [
+            "r-000001#1"
+          ]
+        }
+      },
+      "conflicts": [
+        {
+          "field": "age",
+          "values": [
+            {
+              "value": "70ish (67..73)",
+              "sources": [
+                "r-000001#1"
+              ]
+            },
+            {
+              "value": 72,
+              "sources": [
+                "r-000002#1"
+              ]
+            }
+          ]
+        }
+      ],
+      "confidence": 0.91,
+      "history": [
+        {
+          "at": "2026-09-12T09:14:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Seeded from r-000001#1"
+        },
+        {
+          "at": "2026-09-12T10:30:00-05:00",
+          "action": "merge",
+          "by": "system",
+          "detail": "Merged r-000002#1 on name and address"
+        },
+        {
+          "at": "2026-09-12T13:05:00-05:00",
+          "action": "merge",
+          "by": "system",
+          "detail": "Merged r-000003#1 on street"
+        },
+        {
+          "at": "2026-09-12T16:40:00-05:00",
+          "action": "merge",
+          "by": "system",
+          "detail": "Merged r-000004#1 on name and street"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0002",
+      "status": "missing",
+      "mention_ids": [
+        "r-000005#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Maria Garcia",
+          "sources": [
+            "r-000005#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": 34,
+          "sources": [
+            "r-000005#1"
+          ]
+        },
+        "person_phone": {
+          "value": "(512) 555-0117",
+          "sources": [
+            "r-000005#1"
+          ]
+        },
+        "address": {
+          "value": {
+            "text": "18 Elm Ct, Riverbend",
+            "street": "elm ct",
+            "town": "riverbend"
+          },
+          "sources": [
+            "r-000005#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 0.97,
+      "history": [
+        {
+          "at": "2026-09-12T11:20:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Seeded from r-000005#1"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0003",
+      "status": "needs_rescue",
+      "mention_ids": [
+        "r-000003#2",
+        "r-000006#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Maria Garcia",
+          "sources": [
+            "r-000003#2",
+            "r-000006#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": 71,
+          "sources": [
+            "r-000003#2",
+            "r-000006#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "Elm Ct, Riverbend",
+            "street": "elm ct",
+            "town": "riverbend"
+          },
+          "sources": [
+            "r-000003#2",
+            "r-000006#1"
+          ]
+        },
+        "last_seen": {
+          "value": "Friday night",
+          "sources": [
+            "r-000006#1"
+          ]
+        },
+        "needs": {
+          "value": [
+            "oxygen",
+            "lives_alone"
+          ],
+          "sources": [
+            "r-000003#2",
+            "r-000006#1"
+          ]
+        }
+      },
+      "conflicts": [],
+      "confidence": 0.88,
+      "history": [
+        {
+          "at": "2026-09-12T13:05:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Seeded from r-000003#2"
+        },
+        {
+          "at": "2026-09-13T08:02:00-05:00",
+          "action": "merge",
+          "by": "system",
+          "detail": "Merged r-000006#1 on name, age and street"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0004",
+      "status": "needs_rescue",
+      "mention_ids": [
+        "r-000007#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Dolores Vega",
+          "sources": [
+            "r-000007#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": 80,
+          "sources": [
+            "r-000007#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "9 River Rd, Riverbend",
+            "street": "river rd",
+            "town": "riverbend"
+          },
+          "sources": [
+            "r-000007#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [
+            "wheelchair"
+          ],
+          "sources": [
+            "r-000007#1"
+          ]
+        }
+      },
+      "conflicts": [],
+      "confidence": 0.95,
+      "history": [
+        {
+          "at": "2026-09-12T19:45:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Seeded from r-000007#1"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0005",
+      "status": "missing",
+      "mention_ids": [
+        "r-000007#2",
+        "r-000008#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Ernesto Vega",
+          "sources": [
+            "r-000007#2",
+            "r-000008#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": 77,
+          "sources": [
+            "r-000007#2"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "9 River Rd, Riverbend",
+            "street": "river rd",
+            "town": "riverbend"
+          },
+          "sources": [
+            "r-000007#2",
+            "r-000008#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 0.9,
+      "history": [
+        {
+          "at": "2026-09-12T19:45:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Seeded from r-000007#2"
+        },
+        {
+          "at": "2026-09-13T10:15:00-05:00",
+          "action": "merge",
+          "by": "system",
+          "detail": "Merged r-000008#1 on name and street"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0006",
+      "status": "pending_confirmation",
+      "mention_ids": [
+        "r-000009#1",
+        "r-000010#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Kayla Brooks",
+          "sources": [
+            "r-000009#1",
+            "r-000010#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": 16,
+          "sources": [
+            "r-000009#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "Pecan Ln, Cedar Hollow",
+            "street": "pecan ln",
+            "town": "cedar hollow"
+          },
+          "sources": [
+            "r-000009#1"
+          ]
+        },
+        "last_seen": {
+          "value": "left to check on her horse",
+          "sources": [
+            "r-000009#1"
+          ]
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 0.93,
+      "history": [
+        {
+          "at": "2026-09-12T21:30:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Seeded from r-000009#1"
+        },
+        {
+          "at": "2026-09-13T15:10:00-05:00",
+          "action": "merge",
+          "by": "system",
+          "detail": "Merged r-000010#1 on name and reporter"
+        },
+        {
+          "at": "2026-09-13T15:10:00-05:00",
+          "action": "status",
+          "by": "system",
+          "detail": "Found safe report r-000010#1, waiting for a person to confirm"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0007",
+      "status": "confirmed_safe",
+      "mention_ids": [
+        "r-000011#1",
+        "r-000012#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Tomás Herrera",
+          "sources": [
+            "r-000011#1",
+            "r-000012#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": 45,
+          "sources": [
+            "r-000011#1"
+          ]
+        },
+        "person_phone": {
+          "value": "(830) 555-0129",
+          "sources": [
+            "r-000012#1"
+          ]
+        },
+        "address": {
+          "value": {
+            "text": "230 Creek Dr, Cedar Hollow",
+            "street": "creek dr",
+            "town": "cedar hollow"
+          },
+          "sources": [
+            "r-000011#1"
+          ]
+        },
+        "last_seen": {
+          "value": "at his sister's",
+          "sources": [
+            "r-000012#1"
+          ]
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 0.86,
+      "history": [
+        {
+          "at": "2026-09-12T12:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Seeded from r-000011#1"
+        },
+        {
+          "at": "2026-09-13T09:40:00-05:00",
+          "action": "merge",
+          "by": "system",
+          "detail": "Merged r-000012#1 on name"
+        },
+        {
+          "at": "2026-09-13T09:40:00-05:00",
+          "action": "status",
+          "by": "system",
+          "detail": "Found safe report r-000012#1, waiting for a person to confirm"
+        },
+        {
+          "at": "2026-09-13T12:00:00-05:00",
+          "action": "status",
+          "by": "reviewer",
+          "detail": "Confirmed safe after a callback to (830) 555-0129"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0008",
+      "status": "missing",
+      "mention_ids": [
+        "r-000013#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Walter Price",
+          "sources": [
+            "r-000013#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": 68,
+          "sources": [
+            "r-000013#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "Mill St",
+            "street": "mill st",
+            "town": null
+          },
+          "sources": [
+            "r-000013#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [
+            "walker",
+            "dementia"
+          ],
+          "sources": [
+            "r-000013#1"
+          ]
+        }
+      },
+      "conflicts": [],
+      "confidence": 0.97,
+      "history": [
+        {
+          "at": "2026-09-13T07:55:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Seeded from r-000013#1"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0009",
+      "status": "missing",
+      "mention_ids": [
+        "r-000014#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Ana Lucía Ortiz",
+          "sources": [
+            "r-000014#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": 9,
+          "sources": [
+            "r-000014#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "Pecan Ln, Cedar Hollow",
+            "street": "pecan ln",
+            "town": "cedar hollow"
+          },
+          "sources": [
+            "r-000014#1"
+          ]
+        },
+        "last_seen": {
+          "value": "desde anoche",
+          "sources": [
+            "r-000014#1"
+          ]
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 0.98,
+      "history": [
+        {
+          "at": "2026-09-13T11:25:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Seeded from r-000014#1"
+        }
+      ]
+    }
+  ]
+}

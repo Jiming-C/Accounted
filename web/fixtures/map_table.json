@@ -1,0 +1,48 @@
+{
+  "contract_version": "1.0",
+  "dataset": "fixture",
+  "streets": [
+    {
+      "town": "riverbend",
+      "street": "oak st",
+      "lat": 30.2672,
+      "lon": -97.7431
+    },
+    {
+      "town": "riverbend",
+      "street": "elm ct",
+      "lat": 30.268,
+      "lon": -97.7445
+    },
+    {
+      "town": "riverbend",
+      "street": "river rd",
+      "lat": 30.2648,
+      "lon": -97.7398
+    },
+    {
+      "town": "riverbend",
+      "street": "mill st",
+      "lat": 30.2697,
+      "lon": -97.7412
+    },
+    {
+      "town": "cedar hollow",
+      "street": "pecan ln",
+      "lat": 30.3011,
+      "lon": -97.7906
+    },
+    {
+      "town": "cedar hollow",
+      "street": "creek dr",
+      "lat": 30.2984,
+      "lon": -97.7931
+    },
+    {
+      "town": "cedar hollow",
+      "street": "mill st",
+      "lat": 30.3029,
+      "lon": -97.7879
+    }
+  ]
+}

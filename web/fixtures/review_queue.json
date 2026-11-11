@@ -1,0 +1,48 @@
+{
+  "contract_version": "1.0",
+  "dataset": "fixture",
+  "generated_at": "2026-09-14T18:00:00-05:00",
+  "items": [
+    {
+      "review_id": "rv-0001",
+      "kind": "possible_match",
+      "case_ids": [
+        "c-0002",
+        "c-0003"
+      ],
+      "mention_ids": [
+        "r-000005#1",
+        "r-000003#2"
+      ],
+      "score": 0.41,
+      "reasons": [
+        "same name: Maria Garcia",
+        "same street: Elm Ct",
+        "ages 37 years apart (hard block)"
+      ],
+      "hard_block": true,
+      "suggested": "keep_apart",
+      "status": "open",
+      "decision": null
+    },
+    {
+      "review_id": "rv-0002",
+      "kind": "confirm_safe",
+      "case_ids": [
+        "c-0006"
+      ],
+      "mention_ids": [
+        "r-000010#1"
+      ],
+      "score": 0.93,
+      "reasons": [
+        "social post says safe at Cedar Hollow High shelter",
+        "posted by the same family member who reported her missing"
+      ],
+      "hard_block": false,
+      "suggested": "confirm_safe",
+      "status": "open",
+      "decision": null
+    }
+  ]
+}
