@@ -16,7 +16,7 @@ Fill this in at kickoff. Every agent reads it before touching a file.
 | Dashboard | @color19 | `web/` |
 | Story and submission | everyone | `docs/` |
 
-Team: @Jiming-C (Jiming), @color19 (Yan He), @sidalicharles (Sida Li), @Wie111 (NAME). Use @all for everyone.
+Team: @Jiming-C (Jiming), @color19 (Yan He), @sidalicharles (Sida Li), @LOGIN3 (NAME). Use @all for everyone.
 
 - Only edit files in your own folders.
 - To change someone else's folder, ask on the board, tag the owner, and wait for a yes from the owner or the lead.
