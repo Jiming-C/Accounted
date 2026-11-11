@@ -1,0 +1,126 @@
+import { useState } from "react";
+import { displayName, sourcesFor } from "../data";
+import { CHANNEL_LABEL, NEED_LABEL, STATUS_LABEL, formatTime, titleCase } from "../labels";
+import type { Case, ReportRecord } from "../types";
+
+interface Props {
+  item: Case;
+  index: Map<string, ReportRecord>;
+}
+
+type Row = { label: string; value: string | null; sources: string[] };
+
+function rows(c: Case): Row[] {
+  const f = c.fields;
+  const a = f.address.value;
+  return [
+    { label: "Name", value: f.name.value, sources: f.name.sources },
+    {
+      label: "Also reported as",
+      value: f.aliases.value?.length ? f.aliases.value.join(", ") : null,
+      sources: f.aliases.sources,
+    },
+    {
+      label: "Age",
+      value: f.age.value === null ? null : String(f.age.value),
+      sources: f.age.sources,
+    },
+    { label: "Phone", value: f.person_phone.value, sources: f.person_phone.sources },
+    {
+      label: "Address",
+      value: a ? (a.text ?? [a.street, a.town].filter(Boolean).map((s) => titleCase(s!)).join(", ")) : null,
+      sources: f.address.sources,
+    },
+    { label: "Last seen", value: f.last_seen.value, sources: f.last_seen.sources },
+    {
+      label: "Needs",
+      value: f.needs.value.length ? f.needs.value.map((n) => NEED_LABEL[n]).join(", ") : null,
+      sources: f.needs.sources,
+    },
+  ];
+}
+
+export default function CaseDetail({ item, index }: Props) {
+  const [focus, setFocus] = useState<string | null>(null);
+  const sources = sourcesFor(item.mention_ids, index);
+
+  return (
+    <article className="panel detail">
+      <header className="detail-head">
+        <div>
+          <h2>{displayName(item)}</h2>
+          <p className="muted small">
+            Case {item.case_id} · confidence {Math.round(item.confidence * 100)}%
+          </p>
+        </div>
+        <span className={`badge status-${item.status}`}>{STATUS_LABEL[item.status]}</span>
+      </header>
+
+      <table className="fields">
+        <tbody>
+          {rows(item).map((r) => (
+            <tr key={r.label}>
+              <th scope="row">{r.label}</th>
+              <td>{r.value ?? <span className="muted">Not reported</span>}</td>
+              <td className="chips">
+                {r.sources.map((s) => (
+                  <button
+                    key={s}
+                    className={`chip${focus === s ? " active" : ""}`}
+                    onClick={() => setFocus(focus === s ? null : s)}
+                    title="Show the report this came from"
+                  >
+                    {s}
+                  </button>
+                ))}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      {item.conflicts.length > 0 && (
+        <section>
+          <h3>Reports disagree</h3>
+          <ul className="plain">
+            {item.conflicts.map((c) => (
+              <li key={c.field}>
+                <strong>{titleCase(c.field)}:</strong>{" "}
+                {c.values.map((v) => `${String(v.value)} (${v.sources.join(", ")})`).join(" vs ")}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section>
+        <h3>
+          {sources.length} source {sources.length === 1 ? "report" : "reports"}
+        </h3>
+        <ol className="sources">
+          {sources.map(({ mentionId, record }) => (
+            <li key={mentionId} className={focus === mentionId ? "focused" : undefined}>
+              <p className="source-meta">
+                <span className="chip static">{mentionId}</span>
+                {CHANNEL_LABEL[record.channel]} · {formatTime(record.received_at)} · reported by{" "}
+                {record.reporter.name ?? "unnamed caller"} ({record.reporter.relationship})
+              </p>
+              <blockquote>{record.raw_text}</blockquote>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section>
+        <h3>History</h3>
+        <ul className="plain small">
+          {item.history.map((h, i) => (
+            <li key={i}>
+              <span className="muted">{formatTime(h.at)}</span> · {h.by} · {h.detail ?? h.action}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </article>
+  );
+}

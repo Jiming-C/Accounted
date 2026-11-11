@@ -1,0 +1,69 @@
+import { describe, expect, it } from "vitest";
+import { countStillMissing, locate, mentionIndex, parseRecords, sourcesFor } from "./data";
+import { fixtureDataset } from "./fixtures";
+import type { Case, CaseStatus, StreetEntry } from "./types";
+
+const streets: StreetEntry[] = [
+  { town: "riverbend", street: "oak st", lat: 1, lon: 1 },
+  { town: "riverbend", street: "mill st", lat: 2, lon: 2 },
+  { town: "cedar hollow", street: "mill st", lat: 3, lon: 3 },
+];
+
+function withStatus(status: CaseStatus): Case {
+  return { ...fixtureDataset.cases[0], status };
+}
+
+describe("countStillMissing", () => {
+  it("keeps found-safe cases on the list until a person confirms them", () => {
+    const cases = ["missing", "needs_rescue", "pending_confirmation", "confirmed_safe"].map((s) =>
+      withStatus(s as CaseStatus),
+    );
+    expect(countStillMissing(cases)).toEqual({ total: 3, pending: 1 });
+  });
+
+  it("matches the fixture: 9 cases, 1 confirmed safe, 1 pending", () => {
+    expect(countStillMissing(fixtureDataset.cases)).toEqual({ total: 8, pending: 1 });
+  });
+});
+
+describe("locate", () => {
+  it("uses town and street when both are known", () => {
+    expect(locate("mill st", "cedar hollow", streets)?.lat).toBe(3);
+  });
+
+  it("falls back to the street alone when it is unique", () => {
+    expect(locate("oak st", null, streets)?.lat).toBe(1);
+  });
+
+  it("gives no pin when the street is in more than one town", () => {
+    expect(locate("mill st", null, streets)).toBeNull();
+  });
+
+  it("gives no pin without a street", () => {
+    expect(locate(null, "riverbend", streets)).toBeNull();
+  });
+});
+
+describe("sources", () => {
+  it("finds the report behind every mention in every fixture case", () => {
+    const index = mentionIndex(fixtureDataset.records);
+    for (const c of fixtureDataset.cases) {
+      const ids = new Set([
+        ...c.mention_ids,
+        ...Object.values(c.fields).flatMap((f) => f.sources),
+      ]);
+      expect(sourcesFor([...ids], index)).toHaveLength(ids.size);
+    }
+  });
+
+  it("maps both mentions of a two-person report to the same record", () => {
+    const index = mentionIndex(fixtureDataset.records);
+    expect(index.get("r-000007#1")?.report_id).toBe("r-000007");
+    expect(index.get("r-000007#2")?.report_id).toBe("r-000007");
+  });
+
+  it("skips blank lines in records.jsonl", () => {
+    const line = JSON.stringify(fixtureDataset.records[0]);
+    expect(parseRecords(`${line}\n\n${line}\n`)).toHaveLength(2);
+  });
+});
