@@ -1,7 +1,9 @@
 import type {
   Case,
+  CaseStatus,
   CasesFile,
   MapTable,
+  Need,
   ReportRecord,
   ReviewQueueFile,
   StreetEntry,
@@ -93,4 +95,34 @@ export function locate(
 
 export function displayName(c: Case): string {
   return c.fields.name.value ?? c.fields.aliases.value?.[0] ?? "Unknown name";
+}
+
+export interface CaseFilter {
+  text: string;
+  status: CaseStatus | "all";
+  need: Need | "all";
+}
+
+export const NO_FILTER: CaseFilter = { text: "", status: "all", need: "all" };
+
+// Reports drop accents and mix case, so "ramirez" has to find "Ramírez".
+export function fold(s: string): string {
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+export function filterCases(cases: Case[], filter: CaseFilter): Case[] {
+  const words = fold(filter.text).split(/\s+/).filter(Boolean);
+  return cases.filter((c) => {
+    if (filter.status !== "all" && c.status !== filter.status) return false;
+    if (filter.need !== "all" && !c.fields.needs.value.includes(filter.need)) return false;
+    if (words.length === 0) return true;
+    const f = c.fields;
+    const a = f.address.value;
+    const text = fold(
+      [c.case_id, f.name.value, ...(f.aliases.value ?? []), a?.text, a?.street, a?.town, f.person_phone.value]
+        .filter(Boolean)
+        .join(" "),
+    );
+    return words.every((w) => text.includes(w));
+  });
 }

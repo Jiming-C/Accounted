@@ -117,3 +117,32 @@ export interface MapTable {
   dataset: string;
   streets: StreetEntry[];
 }
+
+export type ScoreSystem =
+  | "matcher"
+  | "baseline-exact-name"
+  | "baseline-fuzzy-name"
+  | "baseline-llm-pairs";
+
+export interface PRF {
+  precision: number;
+  recall: number;
+  f1: number;
+}
+
+export interface Scoreboard {
+  contract_version: string;
+  dataset: string;
+  system: ScoreSystem;
+  mode: "oracle" | "end_to_end";
+  git_sha: string;
+  counts: { reports: number; mentions: number; true_people: number; cases: number };
+  wrong_merges: number;
+  wrong_merge_pairs: number;
+  missed_duplicate_pairs: number;
+  pairwise: PRF;
+  bcubed: PRF;
+  still_missing: { predicted: number; true: number; error: number };
+  review_load: { open_items: number; share_of_candidate_pairs: number };
+  extraction: Record<string, number> | null;
+}

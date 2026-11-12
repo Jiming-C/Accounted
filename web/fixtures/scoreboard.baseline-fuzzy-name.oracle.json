@@ -1,0 +1,36 @@
+{
+  "contract_version": "1.0",
+  "dataset": "fixture",
+  "system": "baseline-fuzzy-name",
+  "mode": "oracle",
+  "git_sha": "fixture",
+  "counts": {
+    "reports": 14,
+    "mentions": 16,
+    "true_people": 9,
+    "cases": 8
+  },
+  "wrong_merges": 1,
+  "wrong_merge_pairs": 1,
+  "missed_duplicate_pairs": 2,
+  "pairwise": {
+    "precision": 0.889,
+    "recall": 0.8,
+    "f1": 0.842
+  },
+  "bcubed": {
+    "precision": 0.93,
+    "recall": 0.91,
+    "f1": 0.92
+  },
+  "still_missing": {
+    "predicted": 6,
+    "true": 7,
+    "error": -1
+  },
+  "review_load": {
+    "open_items": 0,
+    "share_of_candidate_pairs": 0.0
+  },
+  "extraction": null
+}
