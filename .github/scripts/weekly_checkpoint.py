@@ -74,16 +74,30 @@ def main():
         print(f"'{title}' is already open. Nothing to do.")
         return
 
+    # Open issues left in milestones that are already past due.
+    overdue = []
+    for m in ms:
+        if m["due"] < today:
+            for line in issue_lines(m["title"])[0]:
+                if line.startswith("- [ ]"):
+                    overdue.append(f"{line} from {m['title']}, due {m['due']:%a %b %-d}")
+
+    # Reply by noon the next weekday: Monday for the Sunday run.
+    reply_by = today + dt.timedelta(days=1)
+    while reply_by.weekday() >= 5:
+        reply_by += dt.timedelta(days=1)
+
     lines, done, total = issue_lines(this_week["title"])
     body = [
         " ".join(f"@{t}" for t in team()),
         "",
-        "Reply by **Monday noon** with:",
+        f"Reply by **{reply_by:%a %b %-d} at noon** with:",
         "- **Done:** what merged this week (link the PRs)",
         "- **Next:** what you're doing this week",
         "- **Blocked:** what you need, and from whom",
         "- **Scoreboard:** the latest numbers, once `eval/` has them",
         "",
+        *([f"### Overdue: {len(overdue)} open from past weeks", *overdue, ""] if overdue else []),
         f"### {this_week['title']}: {done} of {total} done (due {this_week['due']:%a %b %-d})",
         *(lines or ["- No issues in this milestone."]),
     ]
@@ -91,7 +105,7 @@ def main():
         next_lines, _, _ = issue_lines(next_week["title"])
         body += ["", f"### Coming up: {next_week['title']} (due {next_week['due']:%a %b %-d})",
                  *(next_lines or ["- No issues yet."])]
-    body += ["", "If this week is behind, the lead decides on Monday what moves or gets cut. "
+    body += ["", f"If anything is behind, the lead decides by {reply_by:%A} what moves or gets cut. "
                  "The plan is in `docs/PLAN.md`."]
 
     if os.environ.get("DRY_RUN"):
