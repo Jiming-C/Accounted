@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { countStillMissing, locate, mentionIndex, parseRecords, sourcesFor } from "./data";
+import {
+  NO_FILTER,
+  countStillMissing,
+  filterCases,
+  locate,
+  mentionIndex,
+  parseRecords,
+  sourcesFor,
+} from "./data";
 import { fixtureDataset } from "./fixtures";
 import type { Case, CaseStatus, StreetEntry } from "./types";
 
@@ -65,5 +73,31 @@ describe("sources", () => {
   it("skips blank lines in records.jsonl", () => {
     const line = JSON.stringify(fixtureDataset.records[0]);
     expect(parseRecords(`${line}\n\n${line}\n`)).toHaveLength(2);
+  });
+});
+
+describe("filterCases", () => {
+  const ids = (f: Partial<typeof NO_FILTER>) =>
+    filterCases(fixtureDataset.cases, { ...NO_FILTER, ...f }).map((c) => c.case_id);
+
+  it("returns everything with no filter", () => {
+    expect(ids({})).toHaveLength(fixtureDataset.cases.length);
+  });
+
+  it("ignores accents and case, and searches aliases", () => {
+    expect(ids({ text: "RAMIREZ" })).toEqual(["c-0001"]);
+    expect(ids({ text: "bobby" })).toEqual(["c-0001"]);
+    expect(ids({ text: "tomas" })).toEqual(["c-0007"]);
+  });
+
+  it("needs every word to match", () => {
+    expect(ids({ text: "maria riverbend" })).toEqual(["c-0002", "c-0003"]);
+    expect(ids({ text: "maria cedar" })).toEqual([]);
+  });
+
+  it("filters by status and by need", () => {
+    expect(ids({ status: "needs_rescue" })).toEqual(["c-0003", "c-0004"]);
+    expect(ids({ need: "oxygen" })).toEqual(["c-0003"]);
+    expect(ids({ text: "maria", need: "oxygen" })).toEqual(["c-0003"]);
   });
 });

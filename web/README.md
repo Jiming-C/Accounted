@@ -2,8 +2,12 @@
 
 React and Leaflet app for the Accounted case list. Owner: @color19.
 
-It shows the still-missing counter, the case list, a street-level map, and a case
-view where every field links to the reports it came from.
+It shows the still-missing counter, the case list (with search and filters), a
+street-level map, and a case view where every field links to the reports it came
+from. "Replay the reports" plays the reports back in the order they arrived, so you
+can watch the counter settle on the real number while a count of every report as a
+different person keeps climbing. The Scoreboard tab compares the matcher with the
+three baselines.
 
 ## Run it locally
 
@@ -38,6 +42,10 @@ For now the app reads the fixture files in `web/fixtures/`. They follow contract
 | `review_queue.json` | `review_item.schema.json` | not shown yet (review queue is #28) |
 | `records.jsonl` | `report_record.schema.json` | channel, time and text behind each source |
 | `map_table.json` | `map_table.schema.json` | street-level pins |
+| `scoreboard.<system>.oracle.json` | `scoreboard.schema.json` | the Scoreboard tab |
+
+The scoreboard fixtures hold made-up sample numbers for laying out the page, and the
+page says so. They are not results.
 
 All people, phone numbers and places in the fixtures are made up.
 
@@ -55,6 +63,9 @@ When the pipeline produces real output, the app will read `out/<dataset>/cases.j
 - **Still missing** counts every case that isn't `confirmed_safe`. A "found safe"
   report only moves a case to `pending_confirmation`, and it stays on the count
   until a person confirms it.
+- **Replay** rebuilds each case from the reports that have arrived so far. A field
+  with none of its reports in yet shows "Not reported". A case moves to confirmed
+  safe only once the reviewer's entry in its history has happened.
 - **Map pins** are looked up by town and street. When the town is unknown, the
   street alone is used, but only if exactly one town has that street. Otherwise
   the case gets no pin rather than a guess.
