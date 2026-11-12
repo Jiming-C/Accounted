@@ -23,7 +23,8 @@ Channels: social 648, sheet 426, hotline 300, 211 216.
 - Noise (messy and very messy): nicknames, dropped accents and second family names, family-name-only mentions ("the Weaver boy"), name and street typos, guessed or missing ages, partial and abbreviated addresses, landmark addresses ("near Cedarford Community Church"), wrong-digit and reformatted phones, the reporter's phone given as the person's, stale sheet status.
 - Where people were: about 6% of households are visitors from outside the area staying at a local RV park, camp or motel; some residents were last seen at work or school, often in another town; a few are stated at an address they used to live at. These are in `last_seen_text`.
 
-**Not in yet:** two different people with the same name, Sr. and Jr. These come with #25.
+- Same name, different people: 10 groups of unrelated people who share a full name. 2 groups are in the same town, and 2 are under 15 years apart, so the age hard block doesn't separate them.
+- Sr. and Jr.: 6 households have a father and son with the same name. The answer key always has the suffix. Messy and very messy reports drop it in about half the mentions (20 and 24 of 38).
 
 ## Rules for using it
 
