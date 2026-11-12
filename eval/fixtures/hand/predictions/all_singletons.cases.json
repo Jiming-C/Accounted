@@ -1,0 +1,1276 @@
+{
+  "contract_version": "1.0",
+  "dataset": "hand",
+  "generated_at": "2026-09-12T17:00:00-05:00",
+  "cases": [
+    {
+      "case_id": "c-0001",
+      "status": "missing",
+      "mention_ids": [
+        "r-000001#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Bobby Ramirez",
+          "sources": [
+            "r-000001#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 67,
+            "max": 73
+          },
+          "sources": [
+            "r-000001#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "412 oak st",
+            "street": "oak st",
+            "town": null
+          },
+          "sources": [
+            "r-000001#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [
+            "heart_condition",
+            "lives_alone"
+          ],
+          "sources": [
+            "r-000001#1"
+          ]
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0002",
+      "status": "missing",
+      "mention_ids": [
+        "r-000002#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Roberto Ramírez",
+          "sources": [
+            "r-000002#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 72,
+            "max": 72
+          },
+          "sources": [
+            "r-000002#1"
+          ]
+        },
+        "person_phone": {
+          "value": "(555) 555-0142",
+          "sources": [
+            "r-000002#1"
+          ]
+        },
+        "address": {
+          "value": {
+            "text": "412 Oak Street",
+            "street": "oak st",
+            "town": null
+          },
+          "sources": [
+            "r-000002#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0003",
+      "status": "missing",
+      "mention_ids": [
+        "r-000003#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "mr ramirez",
+          "sources": [
+            "r-000003#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": null,
+          "sources": []
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "oak",
+            "street": "oak st",
+            "town": null
+          },
+          "sources": [
+            "r-000003#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [
+            "lives_alone"
+          ],
+          "sources": [
+            "r-000003#1"
+          ]
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0004",
+      "status": "missing",
+      "mention_ids": [
+        "r-000004#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "R. Ramirez",
+          "sources": [
+            "r-000004#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 72,
+            "max": 72
+          },
+          "sources": [
+            "r-000004#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": null,
+          "sources": []
+        },
+        "last_seen": {
+          "value": "near Oak & 2nd",
+          "sources": [
+            "r-000004#1"
+          ]
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0005",
+      "status": "missing",
+      "mention_ids": [
+        "r-000005#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Robert Ramirez Jr",
+          "sources": [
+            "r-000005#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 40,
+            "max": 40
+          },
+          "sources": [
+            "r-000005#1"
+          ]
+        },
+        "person_phone": {
+          "value": "(555) 555-0187",
+          "sources": [
+            "r-000005#1"
+          ]
+        },
+        "address": {
+          "value": {
+            "text": "412 Oak St",
+            "street": "oak st",
+            "town": null
+          },
+          "sources": [
+            "r-000005#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0006",
+      "status": "missing",
+      "mention_ids": [
+        "r-000006#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Maria Garcia",
+          "sources": [
+            "r-000006#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 34,
+            "max": 34
+          },
+          "sources": [
+            "r-000006#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "18 elm ct",
+            "street": "elm ct",
+            "town": null
+          },
+          "sources": [
+            "r-000006#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0007",
+      "status": "missing",
+      "mention_ids": [
+        "r-000007#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Maria Garcia",
+          "sources": [
+            "r-000007#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 33,
+            "max": 33
+          },
+          "sources": [
+            "r-000007#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "Elm Ct",
+            "street": "elm ct",
+            "town": null
+          },
+          "sources": [
+            "r-000007#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0008",
+      "status": "missing",
+      "mention_ids": [
+        "r-000008#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "María García",
+          "sources": [
+            "r-000008#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 71,
+            "max": 71
+          },
+          "sources": [
+            "r-000008#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "22 Elm Ct",
+            "street": "elm ct",
+            "town": null
+          },
+          "sources": [
+            "r-000008#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0009",
+      "status": "missing",
+      "mention_ids": [
+        "r-000009#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Daniel Okafor",
+          "sources": [
+            "r-000009#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 45,
+            "max": 45
+          },
+          "sources": [
+            "r-000009#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "9 River Rd",
+            "street": "river rd",
+            "town": null
+          },
+          "sources": [
+            "r-000009#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0010",
+      "status": "pending_confirmation",
+      "mention_ids": [
+        "r-000010#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Danny Okafor",
+          "sources": [
+            "r-000010#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": null,
+          "sources": []
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": null,
+          "sources": []
+        },
+        "last_seen": {
+          "value": "the Riverbend High shelter",
+          "sources": [
+            "r-000010#1"
+          ]
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0011",
+      "status": "needs_rescue",
+      "mention_ids": [
+        "r-000011#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Linh Tran",
+          "sources": [
+            "r-000011#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 13,
+            "max": 19
+          },
+          "sources": [
+            "r-000011#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "301 Mill St",
+            "street": "mill st",
+            "town": null
+          },
+          "sources": [
+            "r-000011#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [
+            "insulin"
+          ],
+          "sources": [
+            "r-000011#1"
+          ]
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0012",
+      "status": "missing",
+      "mention_ids": [
+        "r-000012#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Susan Park",
+          "sources": [
+            "r-000012#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 68,
+            "max": 68
+          },
+          "sources": [
+            "r-000012#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "55 Birch Ln",
+            "street": "birch ln",
+            "town": null
+          },
+          "sources": [
+            "r-000012#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [
+            "walker"
+          ],
+          "sources": [
+            "r-000012#1"
+          ]
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0013",
+      "status": "missing",
+      "mention_ids": [
+        "r-000012#2"
+      ],
+      "fields": {
+        "name": {
+          "value": "James Park",
+          "sources": [
+            "r-000012#2"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 70,
+            "max": 79
+          },
+          "sources": [
+            "r-000012#2"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "55 Birch Ln",
+            "street": "birch ln",
+            "town": null
+          },
+          "sources": [
+            "r-000012#2"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0014",
+      "status": "missing",
+      "mention_ids": [
+        "r-000013#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Sue Park",
+          "sources": [
+            "r-000013#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 68,
+            "max": 68
+          },
+          "sources": [
+            "r-000013#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "55 Birch Lane",
+            "street": "birch ln",
+            "town": null
+          },
+          "sources": [
+            "r-000013#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0015",
+      "status": "missing",
+      "mention_ids": [
+        "r-000014#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Jim Park",
+          "sources": [
+            "r-000014#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 72,
+            "max": 78
+          },
+          "sources": [
+            "r-000014#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "Birch Ln",
+            "street": "birch ln",
+            "town": null
+          },
+          "sources": [
+            "r-000014#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0016",
+      "status": "missing",
+      "mention_ids": [
+        "r-000015#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Tom Reed",
+          "sources": [
+            "r-000015#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 65,
+            "max": null
+          },
+          "sources": [
+            "r-000015#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "7 Pine St",
+            "street": "pine st",
+            "town": null
+          },
+          "sources": [
+            "r-000015#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [
+            "dementia"
+          ],
+          "sources": [
+            "r-000015#1"
+          ]
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0017",
+      "status": "missing",
+      "mention_ids": [
+        "r-000016#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Thomas Reed",
+          "sources": [
+            "r-000016#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 81,
+            "max": 81
+          },
+          "sources": [
+            "r-000016#1"
+          ]
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "Pine St",
+            "street": "pine st",
+            "town": null
+          },
+          "sources": [
+            "r-000016#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0018",
+      "status": "missing",
+      "mention_ids": [
+        "r-000017#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Tommy Reed",
+          "sources": [
+            "r-000017#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": null,
+          "sources": []
+        },
+        "person_phone": {
+          "value": null,
+          "sources": []
+        },
+        "address": {
+          "value": {
+            "text": "Pine St",
+            "street": "pine st",
+            "town": null
+          },
+          "sources": [
+            "r-000017#1"
+          ]
+        },
+        "last_seen": {
+          "value": "the gas station on Route 9",
+          "sources": [
+            "r-000017#1"
+          ]
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0019",
+      "status": "needs_rescue",
+      "mention_ids": [
+        "r-000018#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Aisha Bello",
+          "sources": [
+            "r-000018#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 29,
+            "max": 29
+          },
+          "sources": [
+            "r-000018#1"
+          ]
+        },
+        "person_phone": {
+          "value": "(555) 555-0123",
+          "sources": [
+            "r-000018#1"
+          ]
+        },
+        "address": {
+          "value": {
+            "text": "120 Oak St",
+            "street": "oak st",
+            "town": null
+          },
+          "sources": [
+            "r-000018#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [
+            "wheelchair"
+          ],
+          "sources": [
+            "r-000018#1"
+          ]
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0020",
+      "status": "missing",
+      "mention_ids": [
+        "r-000019#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "Kevin Liu",
+          "sources": [
+            "r-000019#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": {
+            "min": 52,
+            "max": 52
+          },
+          "sources": [
+            "r-000019#1"
+          ]
+        },
+        "person_phone": {
+          "value": "(555) 555-0177",
+          "sources": [
+            "r-000019#1"
+          ]
+        },
+        "address": {
+          "value": {
+            "text": "14 Mill St",
+            "street": "mill st",
+            "town": null
+          },
+          "sources": [
+            "r-000019#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    },
+    {
+      "case_id": "c-0021",
+      "status": "missing",
+      "mention_ids": [
+        "r-000020#1"
+      ],
+      "fields": {
+        "name": {
+          "value": "K. Liu",
+          "sources": [
+            "r-000020#1"
+          ]
+        },
+        "aliases": {
+          "value": [],
+          "sources": []
+        },
+        "age": {
+          "value": null,
+          "sources": []
+        },
+        "person_phone": {
+          "value": "555-0177",
+          "sources": [
+            "r-000020#1"
+          ]
+        },
+        "address": {
+          "value": {
+            "text": "Mill St",
+            "street": "mill st",
+            "town": null
+          },
+          "sources": [
+            "r-000020#1"
+          ]
+        },
+        "last_seen": {
+          "value": null,
+          "sources": []
+        },
+        "needs": {
+          "value": [],
+          "sources": []
+        }
+      },
+      "conflicts": [],
+      "confidence": 1.0,
+      "history": [
+        {
+          "at": "2026-09-12T17:00:00-05:00",
+          "action": "create",
+          "by": "system",
+          "detail": "Hand-built prediction for the scoreboard fixture"
+        }
+      ]
+    }
+  ]
+}
