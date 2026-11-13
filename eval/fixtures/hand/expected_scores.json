@@ -1,0 +1,137 @@
+{
+  "perfect": {
+    "description": "Every mention grouped exactly as the answer key says.",
+    "counts": {
+      "reports": 20,
+      "mentions": 21,
+      "true_people": 11,
+      "cases": 11
+    },
+    "wrong_merges": 0,
+    "wrong_merge_pairs": 0,
+    "missed_duplicate_pairs": 0,
+    "pairwise": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "bcubed": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "still_missing": {
+      "predicted": 10,
+      "true": 10,
+      "error": 0
+    }
+  },
+  "one_wrong_merge": {
+    "description": "The two Maria Garcias (34 at 18 Elm Ct, 71 at 22 Elm Ct) merged into one case. Everything else right.",
+    "counts": {
+      "reports": 20,
+      "mentions": 21,
+      "true_people": 11,
+      "cases": 10
+    },
+    "wrong_merges": 1,
+    "wrong_merge_pairs": 2,
+    "missed_duplicate_pairs": 0,
+    "pairwise": {
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1": 0.9333
+    },
+    "bcubed": {
+      "precision": 0.9365,
+      "recall": 1.0,
+      "f1": 0.9672
+    },
+    "still_missing": {
+      "predicted": 9,
+      "true": 10,
+      "error": -1
+    }
+  },
+  "jr_wrong_merge": {
+    "description": "Roberto Ramirez (72) and Robert Ramirez Jr (40), same address, merged into one case. Everything else right.",
+    "counts": {
+      "reports": 20,
+      "mentions": 21,
+      "true_people": 11,
+      "cases": 10
+    },
+    "wrong_merges": 1,
+    "wrong_merge_pairs": 4,
+    "missed_duplicate_pairs": 0,
+    "pairwise": {
+      "precision": 0.7778,
+      "recall": 1.0,
+      "f1": 0.875
+    },
+    "bcubed": {
+      "precision": 0.9238,
+      "recall": 1.0,
+      "f1": 0.9604
+    },
+    "still_missing": {
+      "predicted": 9,
+      "true": 10,
+      "error": -1
+    }
+  },
+  "one_missed_duplicate": {
+    "description": "Tom Reed's hotline report left in its own case, apart from the other two Thomas Reed reports.",
+    "counts": {
+      "reports": 20,
+      "mentions": 21,
+      "true_people": 11,
+      "cases": 12
+    },
+    "wrong_merges": 0,
+    "wrong_merge_pairs": 0,
+    "missed_duplicate_pairs": 2,
+    "pairwise": {
+      "precision": 1.0,
+      "recall": 0.8571,
+      "f1": 0.9231
+    },
+    "bcubed": {
+      "precision": 1.0,
+      "recall": 0.9365,
+      "f1": 0.9672
+    },
+    "still_missing": {
+      "predicted": 11,
+      "true": 10,
+      "error": 1
+    }
+  },
+  "all_singletons": {
+    "description": "Every mention in its own case. Nothing merged.",
+    "counts": {
+      "reports": 20,
+      "mentions": 21,
+      "true_people": 11,
+      "cases": 21
+    },
+    "wrong_merges": 0,
+    "wrong_merge_pairs": 0,
+    "missed_duplicate_pairs": 14,
+    "pairwise": {
+      "precision": 1.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "bcubed": {
+      "precision": 1.0,
+      "recall": 0.5238,
+      "f1": 0.6875
+    },
+    "still_missing": {
+      "predicted": 20,
+      "true": 10,
+      "error": 10
+    }
+  }
+}

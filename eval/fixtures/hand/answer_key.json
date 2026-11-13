@@ -1,0 +1,621 @@
+{
+  "contract_version": "1.0",
+  "dataset": "hand",
+  "people": [
+    {
+      "person_id": "p-01",
+      "truth": {
+        "name": "Roberto Ramírez",
+        "aliases": [
+          "Bobby Ramirez"
+        ],
+        "age": 72,
+        "sex": "male",
+        "person_phone": "(555) 555-0142",
+        "address": "412 Oak Street"
+      },
+      "final_status": "missing"
+    },
+    {
+      "person_id": "p-02",
+      "truth": {
+        "name": "Maria Garcia",
+        "aliases": [],
+        "age": 34,
+        "sex": "female",
+        "person_phone": null,
+        "address": "18 Elm Ct"
+      },
+      "final_status": "missing"
+    },
+    {
+      "person_id": "p-03",
+      "truth": {
+        "name": "María García",
+        "aliases": [],
+        "age": 71,
+        "sex": "female",
+        "person_phone": null,
+        "address": "22 Elm Ct"
+      },
+      "final_status": "missing"
+    },
+    {
+      "person_id": "p-04",
+      "truth": {
+        "name": "Daniel Okafor",
+        "aliases": [
+          "Danny Okafor"
+        ],
+        "age": 45,
+        "sex": "male",
+        "person_phone": null,
+        "address": "9 River Rd"
+      },
+      "final_status": "found_safe"
+    },
+    {
+      "person_id": "p-05",
+      "truth": {
+        "name": "Linh Tran",
+        "aliases": [],
+        "age": 16,
+        "sex": "female",
+        "person_phone": null,
+        "address": "301 Mill St"
+      },
+      "final_status": "missing"
+    },
+    {
+      "person_id": "p-06",
+      "truth": {
+        "name": "Susan Park",
+        "aliases": [
+          "Sue Park"
+        ],
+        "age": 68,
+        "sex": "female",
+        "person_phone": null,
+        "address": "55 Birch Ln"
+      },
+      "final_status": "missing"
+    },
+    {
+      "person_id": "p-07",
+      "truth": {
+        "name": "James Park",
+        "aliases": [
+          "Jim Park"
+        ],
+        "age": 74,
+        "sex": "male",
+        "person_phone": null,
+        "address": "55 Birch Ln"
+      },
+      "final_status": "missing"
+    },
+    {
+      "person_id": "p-08",
+      "truth": {
+        "name": "Robert Ramirez Jr",
+        "aliases": [],
+        "age": 40,
+        "sex": "male",
+        "person_phone": "(555) 555-0187",
+        "address": "412 Oak Street"
+      },
+      "final_status": "missing"
+    },
+    {
+      "person_id": "p-09",
+      "truth": {
+        "name": "Thomas Reed",
+        "aliases": [
+          "Tom Reed",
+          "Tommy Reed"
+        ],
+        "age": 81,
+        "sex": "male",
+        "person_phone": null,
+        "address": "7 Pine St"
+      },
+      "final_status": "missing"
+    },
+    {
+      "person_id": "p-10",
+      "truth": {
+        "name": "Aisha Bello",
+        "aliases": [],
+        "age": 29,
+        "sex": "female",
+        "person_phone": "(555) 555-0123",
+        "address": "120 Oak St"
+      },
+      "final_status": "missing"
+    },
+    {
+      "person_id": "p-11",
+      "truth": {
+        "name": "Kevin Liu",
+        "aliases": [
+          "K. Liu"
+        ],
+        "age": 52,
+        "sex": "male",
+        "person_phone": "(555) 555-0177",
+        "address": "14 Mill St"
+      },
+      "final_status": "missing"
+    }
+  ],
+  "reporters": [
+    {
+      "report_id": "r-000001",
+      "stated": {
+        "name": null,
+        "relationship": "family",
+        "knows_person": true,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000002",
+      "stated": {
+        "name": null,
+        "relationship": "volunteer",
+        "knows_person": false,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000003",
+      "stated": {
+        "name": null,
+        "relationship": "neighbor",
+        "knows_person": true,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000004",
+      "stated": {
+        "name": null,
+        "relationship": "stranger",
+        "knows_person": false,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000005",
+      "stated": {
+        "name": null,
+        "relationship": "volunteer",
+        "knows_person": false,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000006",
+      "stated": {
+        "name": "Ana Garcia",
+        "relationship": "family",
+        "knows_person": true,
+        "phone": "(555) 555-0199"
+      }
+    },
+    {
+      "report_id": "r-000007",
+      "stated": {
+        "name": null,
+        "relationship": "volunteer",
+        "knows_person": false,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000008",
+      "stated": {
+        "name": null,
+        "relationship": "family",
+        "knows_person": true,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000009",
+      "stated": {
+        "name": null,
+        "relationship": "family",
+        "knows_person": true,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000010",
+      "stated": {
+        "name": null,
+        "relationship": "friend",
+        "knows_person": true,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000011",
+      "stated": {
+        "name": null,
+        "relationship": "volunteer",
+        "knows_person": false,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000012",
+      "stated": {
+        "name": null,
+        "relationship": "family",
+        "knows_person": true,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000013",
+      "stated": {
+        "name": null,
+        "relationship": "volunteer",
+        "knows_person": false,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000014",
+      "stated": {
+        "name": null,
+        "relationship": "neighbor",
+        "knows_person": true,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000015",
+      "stated": {
+        "name": null,
+        "relationship": "family",
+        "knows_person": true,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000016",
+      "stated": {
+        "name": null,
+        "relationship": "neighbor",
+        "knows_person": true,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000017",
+      "stated": {
+        "name": null,
+        "relationship": "unknown",
+        "knows_person": true,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000018",
+      "stated": {
+        "name": null,
+        "relationship": "volunteer",
+        "knows_person": false,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000019",
+      "stated": {
+        "name": null,
+        "relationship": "coworker",
+        "knows_person": true,
+        "phone": null
+      }
+    },
+    {
+      "report_id": "r-000020",
+      "stated": {
+        "name": null,
+        "relationship": "coworker",
+        "knows_person": true,
+        "phone": null
+      }
+    }
+  ],
+  "mentions": [
+    {
+      "report_id": "r-000001",
+      "n": 1,
+      "person_id": "p-01",
+      "stated": {
+        "name": "Bobby Ramirez",
+        "age_text": "70ish",
+        "age_min": 67,
+        "age_max": 73,
+        "address_text": "412 oak st",
+        "needs": [
+          "heart_condition",
+          "lives_alone"
+        ],
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000002",
+      "n": 1,
+      "person_id": "p-01",
+      "stated": {
+        "name": "Roberto Ramírez",
+        "age_text": "72",
+        "age_min": 72,
+        "age_max": 72,
+        "address_text": "412 Oak Street",
+        "person_phone": "(555) 555-0142",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000003",
+      "n": 1,
+      "person_id": "p-01",
+      "stated": {
+        "name": "mr ramirez",
+        "address_text": "oak",
+        "needs": [
+          "lives_alone"
+        ],
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000004",
+      "n": 1,
+      "person_id": "p-01",
+      "stated": {
+        "name": "R. Ramirez",
+        "age_text": "72",
+        "age_min": 72,
+        "age_max": 72,
+        "last_seen_text": "near Oak & 2nd",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000005",
+      "n": 1,
+      "person_id": "p-08",
+      "stated": {
+        "name": "Robert Ramirez Jr",
+        "age_text": "40",
+        "age_min": 40,
+        "age_max": 40,
+        "address_text": "412 Oak St",
+        "person_phone": "(555) 555-0187",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000006",
+      "n": 1,
+      "person_id": "p-02",
+      "stated": {
+        "name": "Maria Garcia",
+        "age_text": "34",
+        "age_min": 34,
+        "age_max": 34,
+        "address_text": "18 elm ct",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000007",
+      "n": 1,
+      "person_id": "p-02",
+      "stated": {
+        "name": "Maria Garcia",
+        "age_text": "33",
+        "age_min": 33,
+        "age_max": 33,
+        "address_text": "Elm Ct",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000008",
+      "n": 1,
+      "person_id": "p-03",
+      "stated": {
+        "name": "María García",
+        "age_text": "71 años",
+        "age_min": 71,
+        "age_max": 71,
+        "address_text": "22 Elm Ct",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000009",
+      "n": 1,
+      "person_id": "p-04",
+      "stated": {
+        "name": "Daniel Okafor",
+        "age_text": "45",
+        "age_min": 45,
+        "age_max": 45,
+        "address_text": "9 River Rd",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000010",
+      "n": 1,
+      "person_id": "p-04",
+      "stated": {
+        "name": "Danny Okafor",
+        "last_seen_text": "the Riverbend High shelter",
+        "claim": "found_safe"
+      }
+    },
+    {
+      "report_id": "r-000011",
+      "n": 1,
+      "person_id": "p-05",
+      "stated": {
+        "name": "Linh Tran",
+        "age_text": "teen",
+        "age_min": 13,
+        "age_max": 19,
+        "address_text": "301 Mill St",
+        "needs": [
+          "insulin"
+        ],
+        "claim": "needs_rescue"
+      }
+    },
+    {
+      "report_id": "r-000012",
+      "n": 1,
+      "person_id": "p-06",
+      "stated": {
+        "name": "Susan Park",
+        "age_text": "68",
+        "age_min": 68,
+        "age_max": 68,
+        "address_text": "55 Birch Ln",
+        "needs": [
+          "walker"
+        ],
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000012",
+      "n": 2,
+      "person_id": "p-07",
+      "stated": {
+        "name": "James Park",
+        "age_text": "70s",
+        "age_min": 70,
+        "age_max": 79,
+        "address_text": "55 Birch Ln",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000013",
+      "n": 1,
+      "person_id": "p-06",
+      "stated": {
+        "name": "Sue Park",
+        "age_text": "68",
+        "age_min": 68,
+        "age_max": 68,
+        "address_text": "55 Birch Lane",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000014",
+      "n": 1,
+      "person_id": "p-07",
+      "stated": {
+        "name": "Jim Park",
+        "age_text": "about 75",
+        "age_min": 72,
+        "age_max": 78,
+        "address_text": "Birch Ln",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000015",
+      "n": 1,
+      "person_id": "p-09",
+      "stated": {
+        "name": "Tom Reed",
+        "age_text": "elderly",
+        "age_min": 65,
+        "age_max": null,
+        "address_text": "7 Pine St",
+        "needs": [
+          "dementia"
+        ],
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000016",
+      "n": 1,
+      "person_id": "p-09",
+      "stated": {
+        "name": "Thomas Reed",
+        "age_text": "81",
+        "age_min": 81,
+        "age_max": 81,
+        "address_text": "Pine St",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000017",
+      "n": 1,
+      "person_id": "p-09",
+      "stated": {
+        "name": "Tommy Reed",
+        "address_text": "Pine St",
+        "last_seen_text": "the gas station on Route 9",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000018",
+      "n": 1,
+      "person_id": "p-10",
+      "stated": {
+        "name": "Aisha Bello",
+        "age_text": "29",
+        "age_min": 29,
+        "age_max": 29,
+        "address_text": "120 Oak St",
+        "person_phone": "(555) 555-0123",
+        "needs": [
+          "wheelchair"
+        ],
+        "claim": "needs_rescue"
+      }
+    },
+    {
+      "report_id": "r-000019",
+      "n": 1,
+      "person_id": "p-11",
+      "stated": {
+        "name": "Kevin Liu",
+        "age_text": "52",
+        "age_min": 52,
+        "age_max": 52,
+        "address_text": "14 Mill St",
+        "person_phone": "(555) 555-0177",
+        "claim": "missing"
+      }
+    },
+    {
+      "report_id": "r-000020",
+      "n": 1,
+      "person_id": "p-11",
+      "stated": {
+        "name": "K. Liu",
+        "address_text": "Mill St",
+        "person_phone": "555-0177",
+        "claim": "missing"
+      }
+    }
+  ]
+}
