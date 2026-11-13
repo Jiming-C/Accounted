@@ -1,0 +1,315 @@
+"""Run extraction over a dataset of raw reports."""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+from typing import Optional
+
+import jsonschema
+
+from extract.fallback import fallback_parts
+from extract.llm import Client, make_client
+from extract.prompt import LLM_SCHEMA, PROMPT_VERSION, system_prompt, user_prompt
+from extract.schema import age_range, grounded, validate_record
+
+
+class JsonlCache:
+    def __init__(self, path: Optional[Path]) -> None:
+        self._path = path
+        self._data: dict[str, str] = {}
+        if path is None:
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if path.exists():
+            with path.open(encoding="utf-8") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        obj = json.loads(line)
+                        self._data[obj["key"]] = obj["response"]
+                    except (KeyError, json.JSONDecodeError):
+                        pass
+
+    def get(self, key: str) -> Optional[str]:
+        return self._data.get(key)
+
+    def put(self, key: str, response: str) -> None:
+        self._data[key] = response
+        if self._path is not None:
+            with self._path.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"key": key, "response": response}, ensure_ascii=False) + "\n")
+
+
+def cache_key(client_name: str, raw: dict) -> str:
+    payload = json.dumps(
+        [client_name, PROMPT_VERSION, raw["channel"], raw["raw_text"], raw.get("channel_fields")],
+        ensure_ascii=False,
+        sort_keys=True,
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _build_record(
+    raw: dict,
+    reporter: dict,
+    mentions_no_ids: list[dict],
+    flags: list[str],
+    method: str,
+    model: Optional[str],
+) -> dict:
+    """Assemble a report_record from parts (no validation)."""
+    report_id = raw["report_id"]
+    built_mentions = []
+    for i, m in enumerate(mentions_no_ids, start=1):
+        mention_id = f"{report_id}#{i}"
+        age_text = m.get("age_text")
+        age_min, age_max = age_range(age_text)
+        mention = {
+            "mention_id": mention_id,
+            "name": m.get("name"),
+            "aliases": m.get("aliases", []),
+            "age_text": age_text,
+            "age_min": age_min,
+            "age_max": age_max,
+            "sex": m.get("sex", "unknown"),
+            "person_phone": m.get("person_phone"),
+            "address_text": m.get("address_text"),
+            "last_seen_text": m.get("last_seen_text"),
+            "needs": m.get("needs", []),
+            "claim": m.get("claim", "unknown"),
+            "description": m.get("description"),
+        }
+        built_mentions.append(mention)
+
+    record = {
+        "contract_version": "1.0",
+        "report_id": report_id,
+        "channel": raw["channel"],
+        "received_at": raw["received_at"],
+        "raw_text": raw["raw_text"],
+        "reporter": reporter,
+        "mentions": built_mentions,
+        "extraction": {
+            "method": method,
+            "model": model,
+            "flags": flags,
+        },
+    }
+    return record
+
+
+def _make_fallback_record(raw: dict, extra_flags: list[str]) -> dict:
+    reporter, mentions_no_ids, fallback_flags = fallback_parts(raw)
+    flags = extra_flags + fallback_flags
+    record = _build_record(raw, reporter, mentions_no_ids, flags, "fallback", None)
+    _apply_no_mentions_and_empty_flags(record)
+    return record
+
+
+def _apply_no_mentions_and_empty_flags(record: dict) -> None:
+    flags = record["extraction"]["flags"]
+    if not record["mentions"]:
+        if "no_mentions" not in flags:
+            flags.append("no_mentions")
+    for m in record["mentions"]:
+        i = int(m["mention_id"].rsplit("#", 1)[1])
+        if (
+            m["name"] is None
+            and m["age_text"] is None
+            and m["person_phone"] is None
+            and m["address_text"] is None
+            and m["last_seen_text"] is None
+        ):
+            flag = f"empty_mention:m{i}"
+            if flag not in flags:
+                flags.append(flag)
+
+
+def _llm_call(client: Client, raw: dict) -> str:
+    return client.complete(system_prompt(), user_prompt(raw), LLM_SCHEMA)
+
+
+def _try_parse_and_validate(response: str) -> Optional[dict]:
+    """Return parsed object if valid against LLM_SCHEMA, else None."""
+    try:
+        obj = json.loads(response)
+    except json.JSONDecodeError:
+        return None
+    try:
+        jsonschema.validate(obj, LLM_SCHEMA)
+    except jsonschema.ValidationError:
+        return None
+    return obj
+
+
+def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache") -> dict:  # noqa: F821
+    flags: list[str] = []
+
+    # Step 1: no client → fallback
+    if client is None:
+        return _make_fallback_record(raw, [])
+
+    # Step 2: try LLM (with one retry)
+    key = cache_key(client.name, raw)
+    response = cache.get(key)
+    parsed: Optional[dict] = None
+
+    if response is not None:
+        parsed = _try_parse_and_validate(response)
+        if parsed is None:
+            response = None  # treat as miss
+
+    if parsed is None:
+        # first attempt
+        try:
+            response = _llm_call(client, raw)
+            parsed = _try_parse_and_validate(response)
+        except Exception:
+            parsed = None
+            response = None
+
+        if parsed is None:
+            # one retry
+            try:
+                response = _llm_call(client, raw)
+                parsed = _try_parse_and_validate(response)
+            except Exception:
+                parsed = None
+                response = None
+
+        if parsed is None:
+            return _make_fallback_record(raw, ["llm_failed"])
+
+        # only cache once it has parsed and validated
+        cache.put(key, response)
+
+    # Step 3: grounding
+    raw_text = raw["raw_text"]
+    _REPORTER_GROUNDED = ("name", "phone")
+    _MENTION_GROUNDED = ("name", "age_text", "person_phone", "address_text", "last_seen_text")
+
+    reporter = dict(parsed["reporter"])
+    for field in _REPORTER_GROUNDED:
+        val = reporter.get(field)
+        if isinstance(val, str) and val and not grounded(val, raw_text):
+            reporter[field] = None
+            flags.append(f"ungrounded:reporter.{field}")
+
+    mentions_no_ids: list[dict] = []
+    for i, m in enumerate(parsed["mentions"], start=1):
+        m = dict(m)
+        for field in _MENTION_GROUNDED:
+            val = m.get(field)
+            if isinstance(val, str) and val and not grounded(val, raw_text):
+                m[field] = None
+                flags.append(f"ungrounded:m{i}.{field}")
+        # aliases
+        orig_aliases = m.get("aliases", [])
+        grounded_aliases = [a for a in orig_aliases if isinstance(a, str) and grounded(a, raw_text)]
+        if len(grounded_aliases) < len(orig_aliases):
+            m["aliases"] = grounded_aliases
+            flags.append(f"ungrounded:m{i}.aliases")
+        mentions_no_ids.append(m)
+
+    # Step 4: build record
+    record = _build_record(raw, reporter, mentions_no_ids, flags, "llm", client.name)
+    _apply_no_mentions_and_empty_flags(record)
+
+    # Step 7: validate; fall back if invalid
+    errors = validate_record(record)
+    if errors:
+        flags.append("schema_invalid")
+        fallback_record = _make_fallback_record(raw, ["schema_invalid"])
+        fallback_errors = validate_record(fallback_record)
+        if fallback_errors:
+            raise RuntimeError(
+                f"Both LLM and fallback records are invalid for {raw['report_id']}: "
+                f"{fallback_errors}"
+            )
+        fallback_record["extraction"]["flags"] = (
+            flags + fallback_record["extraction"]["flags"]
+        )
+        return fallback_record
+
+    return record
+
+
+def extract_dataset(
+    reports: list[dict],
+    client: Optional[Client],
+    cache: "JsonlCache",
+    limit: Optional[int] = None,
+) -> list[dict]:
+    subset = reports[:limit] if limit is not None else reports
+    return [extract_report(raw, client, cache) for raw in subset]
+
+
+def main(argv=None) -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Extract report records from a dataset.")
+    parser.add_argument("--dataset", required=True, help="Directory with reports.jsonl")
+    parser.add_argument(
+        "--client",
+        required=True,
+        help='ollama:<model> or "fallback"',
+    )
+    parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--out", default=None)
+    args = parser.parse_args(argv)
+
+    dataset_dir = Path(args.dataset)
+    reports_path = dataset_dir / "reports.jsonl"
+    reports = [json.loads(line) for line in reports_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+    client = make_client(args.client)
+    client_name = args.client
+
+    out_path = Path(args.out) if args.out else Path("out") / dataset_dir.name / "records.jsonl"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if client is None:
+        cache = JsonlCache(None)
+    else:
+        safe_name = client_name.replace(":", "_").replace("/", "_")
+        cache_path = Path("out") / dataset_dir.name / "cache" / f"{safe_name}.jsonl"
+        cache = JsonlCache(cache_path)
+
+    start = time.time()
+    records = []
+    subset = reports[: args.limit] if args.limit is not None else reports
+    for raw in subset:
+        records.append(extract_report(raw, client, cache))
+    elapsed = time.time() - start
+
+    with out_path.open("w", encoding="utf-8") as fh:
+        for rec in records:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    n_total = len(records)
+    n_llm = sum(1 for r in records if r["extraction"]["method"] == "llm")
+    n_fallback = sum(1 for r in records if r["extraction"]["method"] == "fallback")
+
+    flag_prefix_counts: Counter[str] = Counter()
+    for r in records:
+        for flag in r["extraction"]["flags"]:
+            prefix = flag.split(":")[0]
+            flag_prefix_counts[prefix] += 1
+
+    avg_secs = elapsed / n_total if n_total else 0.0
+    print(f"Reports: {n_total}  LLM: {n_llm}  Fallback: {n_fallback}")
+    print(f"Avg seconds/report: {avg_secs:.3f}")
+    print("Top flag prefixes:")
+    for prefix, count in flag_prefix_counts.most_common(10):
+        print(f"  {prefix}: {count}")
+    print(f"Output: {out_path}")
+
+
+if __name__ == "__main__":
+    main()
