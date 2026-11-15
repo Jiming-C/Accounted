@@ -96,7 +96,7 @@ Bob can draft your reply from your merged PRs. You post it. If a milestone is be
 | 0:45 to 1:45 | Live run: 1,500 reports in, the counter drops to the real number. Open Bobby Ramírez's case and click a fact to see its source. Show the two Maria Garcias kept apart. Clear one review item. A "found safe" post moves a case to pending |
 | 1:45 to 2:20 | The scoreboard on the blind test set against the three baselines |
 | 2:20 to 2:45 | How we built it with IBM Bob, from the Bob logs |
-| 2:45 to 3:00 | What a county needs: CSV import, runs on a laptop with no internet, a person approves every decision |
+| 2:45 to 3:00 | What a county needs: CSV import, any model it trusts (hosted, or local when the internet is down), a person approves every decision |
 
 ## How we line up with judging
 
@@ -105,7 +105,7 @@ Bob can draft your reply from your merged PRs. You post it. If a milestone is be
 | Technical Execution | Rules plus an LLM with hard blocks, a blind-set scoreboard against three baselines, and Bob logs |
 | Innovation | The first tool we could find that merges duplicate person reports across channels |
 | Challenge Fit and Real-World Impact | Documented failures in Texas, North Carolina and Houston, plus a practitioner's review |
-| Feasibility and Implementation | CSV import, runs offline on a laptop, a person approves every decision |
+| Feasibility and Implementation | CSV import, a pluggable model (hosted now, local supported for outages), a person approves every decision |
 
 Prizes: Grand Prize $10,000, Runner-up $3,000, Best AI for Good $1,000.
 
