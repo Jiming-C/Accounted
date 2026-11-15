@@ -58,6 +58,7 @@ def score(
     mode: str,
     review_queue: dict | None = None,
     dataset_name: str | None = None,
+    candidate_pairs: int | None = None,
 ) -> dict:
     """Compute all metrics and return a scoreboard dict."""
 
@@ -66,6 +67,8 @@ def score(
     for m in answer_key["mentions"]:
         mid = _mention_id(m["report_id"], m["n"])
         mention_to_person[mid] = m["person_id"]
+
+    answer_key_mentions: set[str] = set(mention_to_person.keys())
 
     # Collect unique report_ids for count
     report_ids: set[str] = {m["report_id"] for m in answer_key["mentions"]}
@@ -79,6 +82,42 @@ def score(
     for case in cases:
         cluster = frozenset(case["mention_ids"])
         predicted_clusters.append(cluster)
+
+    # -----------------------------------------------------------------
+    # Mention coverage check
+    # -----------------------------------------------------------------
+    all_predicted_mids: list[str] = [
+        mid for cluster in predicted_clusters for mid in cluster
+    ]
+    predicted_mid_set: set[str] = set(all_predicted_mids)
+    duplicated_mids: list[str] = [
+        mid for mid in predicted_mid_set
+        if all_predicted_mids.count(mid) > 1
+    ]
+    missed_mentions: list[str] = sorted(answer_key_mentions - predicted_mid_set)
+    spurious_mentions: list[str] = sorted(predicted_mid_set - answer_key_mentions)
+
+    if mode == "oracle":
+        errors = []
+        if missed_mentions:
+            errors.append(
+                f"missed {len(missed_mentions)} answer-key mention(s): "
+                f"{missed_mentions[:5]}"
+            )
+        if duplicated_mids:
+            errors.append(
+                f"{len(duplicated_mids)} mention(s) appear in more than one case: "
+                f"{sorted(duplicated_mids)[:5]}"
+            )
+        if spurious_mentions:
+            errors.append(
+                f"{len(spurious_mentions)} mention ID(s) not in answer key: "
+                f"{spurious_mentions[:5]}"
+            )
+        if errors:
+            raise ValueError(
+                "Mention coverage error(s): " + "; ".join(errors)
+            )
 
     # Build true clusters: mention_id -> person_id grouping
     from collections import defaultdict
@@ -228,14 +267,12 @@ def score(
     share_of_candidate_pairs = 0.0
 
     if review_queue is not None:
-        open_items = review_queue.get("open_items", 0)
-        total_mentions_for_share = total_mentions
-        # candidate pairs = C(total_mentions, 2)
-        candidate_pairs = total_mentions_for_share * (total_mentions_for_share - 1) // 2
-        if candidate_pairs > 0:
-            share_of_candidate_pairs = _r4(
-                open_items / candidate_pairs
-            )
+        open_items = sum(
+            1 for item in review_queue.get("items", [])
+            if item.get("status") == "open"
+        )
+        if candidate_pairs is not None and candidate_pairs > 0:
+            share_of_candidate_pairs = _r4(open_items / candidate_pairs)
 
     # -----------------------------------------------------------------
     # Assemble output
@@ -274,7 +311,10 @@ def score(
             "open_items": open_items,
             "share_of_candidate_pairs": share_of_candidate_pairs,
         },
-        "extraction": None,
+        "extraction": {
+            "missed_mentions": missed_mentions if mode == "end_to_end" else None,
+            "spurious_mentions": spurious_mentions if mode == "end_to_end" else None,
+        } if mode == "end_to_end" else None,
     }
     return result
 
@@ -332,6 +372,13 @@ def main(argv: list[str] | None = None) -> None:
         help="Optional path to review_queue.json.",
     )
     parser.add_argument(
+        "--candidate-pairs",
+        type=int,
+        default=None,
+        help="Number of candidate pairs the matcher considered. "
+             "Required to compute share_of_candidate_pairs.",
+    )
+    parser.add_argument(
         "--out-dir",
         help="Base output directory (default: out/). "
              "Output: <out>/<dataset>/scoreboard.<system>.<mode>.json",
@@ -352,6 +399,12 @@ def main(argv: list[str] | None = None) -> None:
         with open(args.review_queue) as f:
             review_queue = json.load(f)
 
+    if review_queue is not None and args.candidate_pairs is None:
+        print(
+            "Note: share_of_candidate_pairs is 0.0 because --candidate-pairs "
+            "was not supplied. Pass --candidate-pairs <n> to compute it."
+        )
+
     dataset_name = answer_key.get("dataset") or dataset_dir.name
 
     sb = score(
@@ -361,6 +414,7 @@ def main(argv: list[str] | None = None) -> None:
         mode=args.mode,
         review_queue=review_queue,
         dataset_name=dataset_name,
+        candidate_pairs=args.candidate_pairs,
     )
 
     _print_table(sb)

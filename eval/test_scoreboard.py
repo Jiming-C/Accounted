@@ -11,6 +11,7 @@ Tests:
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 from pathlib import Path
@@ -19,7 +20,7 @@ import jsonschema
 import pytest
 
 from eval.scoreboard import score
-from eval.baselines import baseline_exact_name, baseline_fuzzy_name
+from eval.baselines import baseline_exact_name, baseline_fuzzy_name, case_status
 
 
 # ---------------------------------------------------------------------------
@@ -157,3 +158,198 @@ def test_baseline_produces_valid_cases(
     assert len(set(all_mention_ids)) == len(all_mention_ids), (
         f"{system_name}: duplicate mention_ids in output"
     )
+
+
+# ---------------------------------------------------------------------------
+# Helpers shared by new tests
+# ---------------------------------------------------------------------------
+
+def _load_one_wrong_merge() -> dict:
+    """Return a copy of the one_wrong_merge fixture (never mutate the original)."""
+    with open(PRED_DIR / "one_wrong_merge.cases.json") as f:
+        return json.load(f)
+
+
+# ---------------------------------------------------------------------------
+# Mention coverage tests (oracle mode)
+# ---------------------------------------------------------------------------
+
+def test_oracle_raises_on_missed_mention(answer_key: dict) -> None:
+    """Dropping a mention from one case makes oracle raise."""
+    cases_data = _load_one_wrong_merge()
+    # Remove p-03's mention (r-000008#1) from c-0003 — that case merges p-02 and p-03
+    # In one_wrong_merge c-0003 holds r-000006#1, r-000007#1, r-000008#1
+    for case in cases_data["cases"]:
+        if case["case_id"] == "c-0003":
+            case["mention_ids"] = [
+                m for m in case["mention_ids"] if m != "r-000008#1"
+            ]
+            break
+
+    with pytest.raises(ValueError, match="missed.*answer-key mention"):
+        score(
+            cases_data=cases_data,
+            answer_key=answer_key,
+            system="test",
+            mode="oracle",
+            dataset_name="hand",
+        )
+
+
+def test_oracle_raises_on_duplicate_mention(answer_key: dict) -> None:
+    """Putting the same mention in two cases makes oracle raise."""
+    cases_data = _load_one_wrong_merge()
+    # Duplicate r-000005#1 — add it to c-0003 as well
+    for case in cases_data["cases"]:
+        if case["case_id"] == "c-0003":
+            case["mention_ids"].append("r-000005#1")
+            break
+
+    with pytest.raises(ValueError, match="appear in more than one case"):
+        score(
+            cases_data=cases_data,
+            answer_key=answer_key,
+            system="test",
+            mode="oracle",
+            dataset_name="hand",
+        )
+
+
+def test_oracle_raises_on_unknown_mention(answer_key: dict) -> None:
+    """Adding a mention ID that isn't in the answer key makes oracle raise."""
+    cases_data = _load_one_wrong_merge()
+    # Inject a bogus mention ID into c-0001
+    for case in cases_data["cases"]:
+        if case["case_id"] == "c-0001":
+            case["mention_ids"].append("r-UNKNOWN#99")
+            break
+
+    with pytest.raises(ValueError, match="not in answer key"):
+        score(
+            cases_data=cases_data,
+            answer_key=answer_key,
+            system="test",
+            mode="oracle",
+            dataset_name="hand",
+        )
+
+
+def test_end_to_end_fills_missed_and_spurious(answer_key: dict) -> None:
+    """In end_to_end mode, coverage gaps fill extraction fields instead of raising."""
+    cases_data = _load_one_wrong_merge()
+    # Drop r-000008#1 (missed) and add r-UNKNOWN#99 (spurious)
+    for case in cases_data["cases"]:
+        if case["case_id"] == "c-0003":
+            case["mention_ids"] = [
+                m for m in case["mention_ids"] if m != "r-000008#1"
+            ]
+            case["mention_ids"].append("r-UNKNOWN#99")
+            break
+
+    sb = score(
+        cases_data=cases_data,
+        answer_key=answer_key,
+        system="test",
+        mode="end_to_end",
+        dataset_name="hand",
+    )
+
+    assert sb["extraction"] is not None
+    assert "r-000008#1" in sb["extraction"]["missed_mentions"]
+    assert "r-UNKNOWN#99" in sb["extraction"]["spurious_mentions"]
+
+
+# ---------------------------------------------------------------------------
+# Review load tests
+# ---------------------------------------------------------------------------
+
+def test_review_load_open_items_and_share() -> None:
+    """2 open + 1 resolved items, candidate_pairs=40 → open_items=2, share=0.05."""
+    review_queue = {
+        "contract_version": "1.0",
+        "dataset": "test",
+        "generated_at": "2026-01-01T00:00:00Z",
+        "items": [
+            {
+                "review_id": "rv-0001",
+                "kind": "possible_match",
+                "case_ids": ["c-0001", "c-0002"],
+                "mention_ids": ["r-000001#1"],
+                "score": 0.8,
+                "reasons": ["name"],
+                "hard_block": False,
+                "suggested": "merge",
+                "status": "open",
+                "decision": None,
+            },
+            {
+                "review_id": "rv-0002",
+                "kind": "possible_match",
+                "case_ids": ["c-0003", "c-0004"],
+                "mention_ids": ["r-000002#1"],
+                "score": 0.7,
+                "reasons": ["name"],
+                "hard_block": False,
+                "suggested": "merge",
+                "status": "open",
+                "decision": None,
+            },
+            {
+                "review_id": "rv-0003",
+                "kind": "possible_match",
+                "case_ids": ["c-0005", "c-0006"],
+                "mention_ids": ["r-000003#1"],
+                "score": 0.6,
+                "reasons": ["name"],
+                "hard_block": False,
+                "suggested": "keep_apart",
+                "status": "resolved",
+                "decision": {"action": "keep_apart", "at": "2026-01-02T00:00:00Z"},
+            },
+        ],
+    }
+
+    with open(ANSWER_KEY_PATH) as f:
+        answer_key = json.load(f)
+    with open(PRED_DIR / "perfect.cases.json") as f:
+        cases_data = json.load(f)
+
+    sb = score(
+        cases_data=cases_data,
+        answer_key=answer_key,
+        system="test",
+        mode="oracle",
+        review_queue=review_queue,
+        dataset_name="hand",
+        candidate_pairs=40,
+    )
+
+    assert sb["review_load"]["open_items"] == 2
+    assert sb["review_load"]["share_of_candidate_pairs"] == 0.05
+
+
+# ---------------------------------------------------------------------------
+# case_status tests
+# ---------------------------------------------------------------------------
+
+def test_case_status_latest_found_safe_wins() -> None:
+    """needs_rescue first, then found_safe later -> pending_confirmation."""
+    mention_ids = ["m-01", "m-02"]
+    claims = {"m-01": "needs_rescue", "m-02": "found_safe"}
+    received_at = {
+        "m-01": "2026-09-12T08:00:00-05:00",
+        "m-02": "2026-09-12T16:00:00-05:00",  # later
+    }
+    assert case_status(mention_ids, claims, received_at) == "pending_confirmation"
+
+
+def test_case_status_stale_missing_sheet_does_not_override_found_safe() -> None:
+    """found_safe then a later stale missing sheet row -> missing (latest wins)."""
+    mention_ids = ["m-01", "m-02"]
+    claims = {"m-01": "found_safe", "m-02": "missing"}
+    received_at = {
+        "m-01": "2026-09-12T16:00:00-05:00",  # found_safe (earlier)
+        "m-02": "2026-09-13T09:00:00-05:00",   # missing sheet row (later)
+    }
+    # The later claim is "missing", so latest wins -> missing
+    assert case_status(mention_ids, claims, received_at) == "missing"

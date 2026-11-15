@@ -14,12 +14,6 @@ baseline-fuzzy-name
 
 baseline-llm-pairs
     Not implemented until the model is chosen in #21.
-
-Case status logic (oracle mode)
-    - Any mention with claim "found_safe" → pending_confirmation
-    - Any mention with claim "needs_rescue" → needs_rescue
-    - Otherwise → missing
-    Priority: needs_rescue > pending_confirmation > missing
 """
 
 from __future__ import annotations
@@ -47,16 +41,45 @@ def _strip_accents(s: str) -> str:
     return "".join(c for c in nfkd if not unicodedata.combining(c)).lower()
 
 
-def _case_status(mention_claims: list[str]) -> str:
+def case_status(
+    mention_ids: list[str],
+    claims: dict[str, str],
+    received_at: dict[str, str],
+) -> str:
     """
-    Derive case status from a list of claim strings.
-    needs_rescue > pending_confirmation > missing
-    found_safe → pending_confirmation
+    Derive case status from the latest claim by received_at.
+
+    Takes the most recent claim across all mention_ids (using received_at
+    from reports.jsonl), ignoring the value "unknown".  Maps:
+      found_safe    -> pending_confirmation
+      needs_rescue  -> needs_rescue
+      missing       -> missing
+    No usable claim gives missing.
+
+    The matcher (#24) must use the same rule so comparisons are fair.
+
+    Parameters
+    ----------
+    mention_ids : list of mention IDs for the case (e.g. "r-000001#1")
+    claims      : mapping from mention_id -> claim string
+    received_at : mapping from mention_id -> ISO-8601 timestamp
     """
-    if "needs_rescue" in mention_claims:
-        return "needs_rescue"
-    if "found_safe" in mention_claims:
+    latest_ts: str | None = None
+    latest_claim: str | None = None
+
+    for mid in mention_ids:
+        claim = claims.get(mid)
+        if claim is None or claim == "unknown":
+            continue
+        ts = received_at.get(mid, "")
+        if latest_ts is None or ts > latest_ts:
+            latest_ts = ts
+            latest_claim = claim
+
+    if latest_claim == "found_safe":
         return "pending_confirmation"
+    if latest_claim == "needs_rescue":
+        return "needs_rescue"
     return "missing"
 
 
@@ -100,6 +123,8 @@ def _build_case(
     mention_ids: list[str],
     mentions_by_id: dict[str, dict],
     dataset: str,
+    claims_map: dict[str, str],
+    received_at_map: dict[str, str],
 ) -> dict:
     """
     Build a case dict that validates against contracts/case.schema.json.
@@ -109,7 +134,6 @@ def _build_case(
     names = []
     needs_values: list[str] = []
     needs_sources: list[str] = []
-    claims: list[str] = []
 
     first_name = None
     first_name_src = None
@@ -125,8 +149,6 @@ def _build_case(
                 first_name = name
                 first_name_src = mid
             names.append((name, mid))
-        claim = stated.get("claim", "missing")
-        claims.append(claim)
         for need in stated.get("needs", []):
             if need not in needs_values:
                 needs_values.append(need)
@@ -136,7 +158,7 @@ def _build_case(
         first_name = ""
         first_name_src = mention_ids[0] if mention_ids else "unknown"
 
-    status = _case_status(claims)
+    status = case_status(mention_ids, claims_map, received_at_map)
 
     # aliases: all distinct names except the first
     alias_values: list[str] = []
@@ -200,18 +222,62 @@ def _build_case(
 # Baseline implementations
 # ---------------------------------------------------------------------------
 
-def baseline_exact_name(answer_key: dict) -> dict:
+def _build_mention_maps(
+    answer_key: dict,
+    reports_jsonl_path: Path | None = None,
+) -> tuple[dict[str, dict], dict[str, str], dict[str, str]]:
+    """
+    Build three mappings from the answer key (and optionally reports.jsonl):
+      mentions_by_id  : mention_id -> mention dict
+      claims_map      : mention_id -> claim string
+      received_at_map : mention_id -> ISO-8601 timestamp (from reports.jsonl)
+    """
+    from collections import defaultdict as _dd  # local to avoid shadow
+
+    mentions = answer_key["mentions"]
+    mentions_by_id: dict[str, dict] = {}
+    claims_map: dict[str, str] = {}
+
+    for m in mentions:
+        mid = _mention_id(m["report_id"], m["n"])
+        mentions_by_id[mid] = m
+        claims_map[mid] = m.get("stated", {}).get("claim", "missing")
+
+    # Build received_at per report_id from reports.jsonl if available
+    report_received_at: dict[str, str] = {}
+    if reports_jsonl_path is not None and reports_jsonl_path.exists():
+        with open(reports_jsonl_path) as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                rec = json.loads(line)
+                rid = rec.get("report_id", "")
+                ts = rec.get("received_at", "")
+                if rid and ts:
+                    report_received_at[rid] = ts
+
+    received_at_map: dict[str, str] = {}
+    for m in mentions:
+        mid = _mention_id(m["report_id"], m["n"])
+        received_at_map[mid] = report_received_at.get(m["report_id"], "")
+
+    return mentions_by_id, claims_map, received_at_map
+
+
+def baseline_exact_name(
+    answer_key: dict,
+    reports_jsonl_path: Path | None = None,
+) -> dict:
     """
     Group mentions by lowercased, accent-stripped name.
     """
     mentions = answer_key["mentions"]
     dataset = answer_key.get("dataset", "unknown")
 
-    # Build mention_id -> mention mapping
-    mentions_by_id: dict[str, dict] = {}
-    for m in mentions:
-        mid = _mention_id(m["report_id"], m["n"])
-        mentions_by_id[mid] = m
+    mentions_by_id, claims_map, received_at_map = _build_mention_maps(
+        answer_key, reports_jsonl_path
+    )
 
     # Group by normalised name
     from collections import defaultdict
@@ -224,7 +290,9 @@ def baseline_exact_name(answer_key: dict) -> dict:
     cases = []
     for idx, (norm_name, mids) in enumerate(sorted(name_groups.items()), start=1):
         case_id = f"c-{idx:04d}"
-        cases.append(_build_case(case_id, mids, mentions_by_id, dataset))
+        cases.append(_build_case(
+            case_id, mids, mentions_by_id, dataset, claims_map, received_at_map
+        ))
 
     return {
         "contract_version": "1.0",
@@ -234,7 +302,10 @@ def baseline_exact_name(answer_key: dict) -> dict:
     }
 
 
-def baseline_fuzzy_name(answer_key: dict) -> dict:
+def baseline_fuzzy_name(
+    answer_key: dict,
+    reports_jsonl_path: Path | None = None,
+) -> dict:
     """
     Merge mentions whose lowercased+accent-stripped names have
     SequenceMatcher ratio ≥ 0.85 using union-find.
@@ -242,13 +313,15 @@ def baseline_fuzzy_name(answer_key: dict) -> dict:
     mentions = answer_key["mentions"]
     dataset = answer_key.get("dataset", "unknown")
 
-    mentions_by_id: dict[str, dict] = {}
+    mentions_by_id, claims_map, received_at_map = _build_mention_maps(
+        answer_key, reports_jsonl_path
+    )
+
     mid_list: list[str] = []
     mid_to_norm_name: dict[str, str] = {}
 
     for m in mentions:
         mid = _mention_id(m["report_id"], m["n"])
-        mentions_by_id[mid] = m
         mid_list.append(mid)
         mid_to_norm_name[mid] = _strip_accents(m["stated"].get("name", ""))
 
@@ -268,7 +341,9 @@ def baseline_fuzzy_name(answer_key: dict) -> dict:
     cases = []
     for idx, mids in enumerate(sorted(groups.values(), key=lambda g: min(g)), start=1):
         case_id = f"c-{idx:04d}"
-        cases.append(_build_case(case_id, sorted(mids), mentions_by_id, dataset))
+        cases.append(_build_case(
+            case_id, sorted(mids), mentions_by_id, dataset, claims_map, received_at_map
+        ))
 
     return {
         "contract_version": "1.0",
@@ -317,8 +392,13 @@ def main(argv: list[str] | None = None) -> None:
     with open(dataset_dir / "answer_key.json") as f:
         answer_key = json.load(f)
 
+    reports_jsonl_path = dataset_dir / "reports.jsonl"
+
     fn = _BASELINES[args.system]
-    cases_data = fn(answer_key)
+    if fn is baseline_llm_pairs:
+        cases_data = fn(answer_key)
+    else:
+        cases_data = fn(answer_key, reports_jsonl_path)
 
     if args.out:
         out_path = Path(args.out)
