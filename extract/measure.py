@@ -159,7 +159,7 @@ def _accumulate_reporter(reporter_stats: dict, pred_reporter: dict, true_reporte
         correct = pv == tv
         reporter_stats[field]["correct"] += int(correct)
         reporter_stats[field]["total"] += 1
-        if tv is not None and tv is not False and tv != []:
+        if tv is not None:
             reporter_stats[field]["nonnull_correct"] += int(correct)
             reporter_stats[field]["nonnull_total"] += 1
 

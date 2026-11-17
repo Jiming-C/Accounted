@@ -48,6 +48,20 @@ The fallback parser uses generic heuristics: capitalized-name runs for names, ag
 
 `accuracy` counts `null == null` as correct, so for mostly-empty fields read `recall_nonnull` instead. LLM and fallback results are reported separately.
 
-## Model choice
+## Model choice and setup
 
-Model selection is pending #21. `OllamaClient` reads `OLLAMA_HOST` (default `http://localhost:11434`). Do not put API keys in code; use `.env` (gitignored).
+Default: **Granite on watsonx.ai** (`--client watsonx:ibm/granite-4-h-small`), decided on #21. It's the only Granite chat model in the Dallas region. Local stays possible with `--client ollama:<model>`, so the pipeline still runs offline.
+
+watsonx setup, once per person:
+1. Sign in at https://dataplatform.cloud.ibm.com/wx/home?context=wx (an IBM Cloud trial works) and pick the Dallas region. A sandbox project with watsonx.ai Runtime attached is created for you.
+2. Copy the project ID from the home page's Developer access tile (or the project's Manage > General tab).
+3. On the same tile, click **Create API key**. It's shown only once.
+4. Put these in `.env` at the repo root (gitignored):
+   ```
+   WATSONX_URL=https://us-south.ml.cloud.ibm.com
+   WATSONX_PROJECT_ID=<project id>
+   WATSONX_APIKEY=<api key>
+   ```
+5. Smoke test: `python -m extract.run --dataset generator/data/dev-messy --client watsonx:ibm/granite-4-h-small --limit 1`
+
+Cost: about 1,250 tokens and 2-3 s per report. Cached reports cost nothing, and `run.py` prints the tokens it used.

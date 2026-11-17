@@ -305,6 +305,8 @@ def main(argv=None) -> None:
     avg_secs = elapsed / n_total if n_total else 0.0
     print(f"Reports: {n_total}  LLM: {n_llm}  Fallback: {n_fallback}")
     print(f"Avg seconds/report: {avg_secs:.3f}")
+    if getattr(client, "tokens_used", None) is not None:
+        print(f"Tokens used: {client.tokens_used}  calls: {client.calls}")
     print("Top flag prefixes:")
     for prefix, count in flag_prefix_counts.most_common(10):
         print(f"  {prefix}: {count}")

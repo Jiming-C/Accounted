@@ -222,3 +222,29 @@ def test_reports_without_record_always_in_result() -> None:
     result = measure([record], answer_key)
     assert "reports_without_record" in result
     assert result["reports_without_record"] == 0
+
+
+def test_reporter_knows_person_false_counts_in_recall_nonnull() -> None:
+    """knows_person=False is a real answer and must appear in recall_nonnull."""
+    pred_mention = _make_mention(name="X", claim="missing")
+    record = _make_record("r-001", [pred_mention])
+    # The _make_record helper already sets knows_person=False in reporter.
+    # The answer key reporter also has knows_person=False.
+    true_m = _make_key_mention("r-001", n=1, name="X", claim="missing")
+    answer_key = _make_answer_key([true_m])
+    answer_key["reporters"] = [
+        {
+            "report_id": "r-001",
+            "stated": {
+                "name": None,
+                "relationship": "unknown",
+                "knows_person": False,
+                "phone": None,
+            },
+        }
+    ]
+
+    result = measure([record], answer_key)
+    kp = result["reporter"]["knows_person"]
+    assert kp["n"] == 1, f"expected n==1, got {kp['n']}"
+    assert kp["recall_nonnull"] == 1.0, f"expected recall_nonnull==1.0, got {kp['recall_nonnull']}"
