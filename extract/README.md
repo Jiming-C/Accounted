@@ -43,6 +43,7 @@ The fallback parser uses generic heuristics: capitalized-name runs for names, ag
 | `fallback` | Record produced by fallback parser |
 | `fallback_reporter_guess` | Reporter fields are defaults (relationship unknown, knows_person true), not extracted |
 | `fallback_phone_unassigned` | Phone found but not assigned to a person |
+| `phone_both_roles:m<i>` | The same phone, written once, was given as both the reporter's and the person's; person_phone was cleared |
 
 ## Reading measure output
 
