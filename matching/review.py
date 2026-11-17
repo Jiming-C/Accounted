@@ -49,14 +49,12 @@ def build_review_queue(
     counter = 1
 
     # -- possible_match items for review-band pairs across different cases --
-    seen_pairs: set[tuple[str, str]] = set()
+    # Deduplicate by case pair: keep the strongest-scoring mention pair per case pair.
+    # Key: frozenset of two case_ids -> best {score, reasons, mention_ids}
+    best_per_case_pair: dict[frozenset, dict[str, Any]] = {}
+
     for rp in review_pairs:
         mid_a, mid_b = rp["pair"]
-        key = (mid_a, mid_b) if mid_a < mid_b else (mid_b, mid_a)
-        if key in seen_pairs:
-            continue
-        seen_pairs.add(key)
-
         case_a = mid_to_case.get(mid_a, "")
         case_b = mid_to_case.get(mid_b, "")
 
@@ -65,15 +63,26 @@ def build_review_queue(
             continue
 
         result = rp["result"]
-        case_ids = sorted(set(x for x in [case_a, case_b] if x))
+        case_ids = tuple(sorted(x for x in [case_a, case_b] if x))
+        key = frozenset(case_ids)
 
+        current = best_per_case_pair.get(key)
+        if current is None or result.get("score", 0.0) > current["score"]:
+            best_per_case_pair[key] = {
+                "score": result.get("score", 0.0),
+                "reasons": result.get("reasons", []),
+                "mention_ids": [mid_a, mid_b],
+                "case_ids": list(case_ids),
+            }
+
+    for data in best_per_case_pair.values():
         items.append({
             "review_id": f"rv-{counter:04d}",
             "kind": "possible_match",
-            "case_ids": case_ids,
-            "mention_ids": list(key),
-            "score": result.get("score", 0.0),
-            "reasons": result.get("reasons", []),
+            "case_ids": data["case_ids"],
+            "mention_ids": data["mention_ids"],
+            "score": data["score"],
+            "reasons": data["reasons"],
             "hard_block": False,
             "suggested": "merge",
             "status": "open",
@@ -82,24 +91,47 @@ def build_review_queue(
         counter += 1
 
     # -- keep_apart items for hard-blocked pairs --
-    seen_blocked: set[tuple[str, str]] = set()
+    # Only emit when the full normalized names match (like two Maria Garcias).
+    # Deduplicate by case pair.
+    from .normalize import normalize_name
+
+    seen_blocked_case_pairs: set[frozenset] = set()
     for bp in blocked_pairs:
         mid_a, mid_b = bp["pair"]
-        key = (mid_a, mid_b) if mid_a < mid_b else (mid_b, mid_a)
-        if key in seen_blocked:
-            continue
-        seen_blocked.add(key)
-
         case_a = mid_to_case.get(mid_a, "")
         case_b = mid_to_case.get(mid_b, "")
-        case_ids = sorted(set(x for x in [case_a, case_b] if x))
+        case_ids = tuple(sorted(x for x in [case_a, case_b] if x))
+        key = frozenset(case_ids)
+        if key in seen_blocked_case_pairs:
+            continue
 
+        # Only emit keep_apart when full normalized names match
+        m_a = mention_index.get(mid_a, {})
+        m_b = mention_index.get(mid_b, {})
+        stated_a = m_a.get("stated", m_a)
+        stated_b = m_b.get("stated", m_b)
+        name_a = stated_a.get("name") or ""
+        name_b = stated_b.get("name") or ""
+        nm_a = normalize_name(name_a)
+        nm_b = normalize_name(name_b)
+
+        # Names match when both first and family are equal (e.g. two Maria Garcias)
+        names_match = (
+            nm_a.first and nm_b.first
+            and nm_a.first == nm_b.first
+            and nm_a.family and nm_b.family
+            and nm_a.family == nm_b.family
+        )
+        if not names_match:
+            continue
+
+        seen_blocked_case_pairs.add(key)
         result = bp["result"]
         items.append({
             "review_id": f"rv-{counter:04d}",
             "kind": "possible_match",
-            "case_ids": case_ids,
-            "mention_ids": list(key),
+            "case_ids": list(case_ids),
+            "mention_ids": [mid_a, mid_b],
             "score": result.get("score", 0.0),
             "reasons": result.get("reasons", []),
             "hard_block": True,
@@ -125,6 +157,16 @@ def build_review_queue(
                 "decision": None,
             })
             counter += 1
+
+    possible_match_count = sum(1 for it in items if it["kind"] == "possible_match")
+    keep_apart_count = sum(1 for it in items if it.get("hard_block"))
+    confirm_safe_count = sum(1 for it in items if it["kind"] == "confirm_safe")
+    print(
+        f"Review queue: {len(items)} total — "
+        f"{possible_match_count} possible_match "
+        f"({keep_apart_count} hard-blocked keep_apart), "
+        f"{confirm_safe_count} confirm_safe"
+    )
 
     return {
         "contract_version": "1.0",

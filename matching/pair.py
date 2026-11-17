@@ -45,6 +45,8 @@ from .normalize import (
     _PREFIXES,
     _SUFFIXES,
     soundex,
+    fuzzy_family_match,
+    fuzzy_street_match,
 )
 
 # ---------------------------------------------------------------------------
@@ -56,12 +58,14 @@ REVIEW_THRESHOLD = 0.25  # score >= this (and < MERGE_THRESHOLD) -> review
 
 # Score weights
 _W_NAME_EXACT = 0.40        # exact match after normalization
+_W_NAME_FUZZY = 0.33        # fuzzy family name match (one typo apart)
 _W_NAME_NICKNAME = 0.35     # nickname equivalence
 _W_NAME_INITIAL_FAMILY = 0.25  # initial + family (e.g. "R. Ramirez")
 _W_NAME_FAMILY_ONLY = 0.15  # family name only (weak)
 _W_PHONE_MATCH = 0.30       # same person phone (strong)
 _W_AGE_OVERLAP = 0.10       # age ranges overlap
 _W_ADDR_HOUSENUMBER_STREET = 0.20  # same house number + street
+_W_ADDR_HOUSENUMBER_FUZZY_STREET = 0.17  # same house number + fuzzy street (typo)
 _W_ADDR_STREET = 0.08       # same street name (medium)
 _W_ADDR_TOWN = 0.03         # same town (weak)
 _W_ADDR_MISMATCH = -0.05    # mismatched address (small penalty)
@@ -107,6 +111,18 @@ def _name_tokens(raw: str) -> list[str]:
     return toks
 
 
+# Weight for the different-first-name penalty (drives score well below REVIEW_THRESHOLD)
+_W_NAME_DIFF_FIRST = -0.35
+
+
+def _is_real_first_name(nm: NormalizedName) -> bool:
+    """
+    Return True when the mention has a real first name (not an initial, not family-only).
+    Family-only mentions (e.g. "mr ramirez", "the weaver girl") do not count.
+    """
+    return bool(nm.first) and not nm.is_initial and not nm.is_family_only
+
+
 def _name_score(
     name_a_raw: str,
     name_b_raw: str,
@@ -136,23 +152,52 @@ def _name_score(
                 f"are equivalent, family={nm_a.family}).",
             )
         else:
-            # Same family, different first: weak
+            # Both have real first names and they differ: strong penalty
+            if _is_real_first_name(nm_a) and _is_real_first_name(nm_b):
+                return (
+                    _W_NAME_DIFF_FIRST,
+                    f"Different first names with same family name "
+                    f"({nm_a.first!r} vs {nm_b.first!r}, family={nm_a.family}).",
+                )
+            # Same family, different first (at least one is an initial): weak
             return (
                 _W_NAME_FAMILY_ONLY * 0.8,
                 f"Same family name ({nm_a.family}) but different first names "
                 f"({nm_a.first!r} vs {nm_b.first!r}).",
             )
 
+    # Case 1b: fuzzy family match (one typo apart) + same first token
+    if (
+        nm_a.family and nm_b.family
+        and nm_a.family != nm_b.family
+        and fuzzy_family_match(nm_a.family, nm_b.family)
+        and nm_a.first and nm_b.first
+        and not nm_a.is_initial and not nm_b.is_initial
+    ):
+        if nm_a.first == nm_b.first or _same_nickname_group(nm_a.first, nm_b.first):
+            return (
+                _W_NAME_FUZZY,
+                f"Fuzzy family name match ({nm_a.family!r} ~ {nm_b.family!r}, "
+                f"first={nm_a.first!r}).",
+            )
+        elif _is_real_first_name(nm_a) and _is_real_first_name(nm_b):
+            # Fuzzy family but different real first names: strong penalty
+            return (
+                _W_NAME_DIFF_FIRST,
+                f"Different first names with fuzzy family name "
+                f"({nm_a.first!r} vs {nm_b.first!r}, family {nm_a.family!r}~{nm_b.family!r}).",
+            )
+
     # Case 2: initial + family name match (e.g. "R. Ramirez" vs "Roberto Ramirez")
     if (
         nm_a.family and nm_b.family
-        and nm_a.family == nm_b.family
+        and (nm_a.family == nm_b.family or fuzzy_family_match(nm_a.family, nm_b.family))
         and (
             (nm_a.is_initial and nm_b.first and nm_a.first_initial() == nm_b.first[0])
             or (nm_b.is_initial and nm_a.first and nm_b.first_initial() == nm_a.first[0])
         )
     ):
-        return _W_NAME_INITIAL_FAMILY, f"Initial + family name match (family={nm_a.family})."
+        return _W_NAME_INITIAL_FAMILY, f"Initial + family name match (family={nm_a.family!r})."
 
     # Case 3: compound/multi-word names — shared first + at least one family token
     # Covers: "Cristian Venegas Ochoa" vs "Cristian Venegas"
@@ -171,13 +216,33 @@ def _name_score(
             family_toks_b = toks_b - {nm_b.first}
             family_shared = family_toks_a & family_toks_b
             if family_shared:
-                overlap = len(family_shared) / max(1, max(len(family_toks_a), len(family_toks_b)))
+                # When one family set is a full prefix of the other (subset),
+                # use the smaller set's size as denominator so the score is higher.
+                min_fam = min(len(family_toks_a), len(family_toks_b))
+                max_fam = max(len(family_toks_a), len(family_toks_b))
+                if family_shared == family_toks_a or family_shared == family_toks_b:
+                    # Prefix case: one family name is fully contained in the other
+                    overlap = len(family_shared) / max(1, min_fam)
+                else:
+                    overlap = len(family_shared) / max(1, max_fam)
                 sc = _W_NAME_NICKNAME * max(0.6, overlap)
                 reason = (
                     f"Compound name match: first={nm_a.first!r}, "
                     f"shared family token(s)={sorted(family_shared)}."
                 )
                 return sc, reason
+
+        # Both have real, different first names and share at least one family token:
+        # strong penalty — different people sharing a family name
+        if not first_match and _is_real_first_name(nm_a) and _is_real_first_name(nm_b):
+            family_toks_a = toks_a - {nm_a.first}
+            family_toks_b = toks_b - {nm_b.first}
+            if family_toks_a & family_toks_b:
+                return (
+                    _W_NAME_DIFF_FIRST,
+                    f"Different first names with shared family token(s) "
+                    f"({nm_a.first!r} vs {nm_b.first!r}).",
+                )
 
     # Case 4: family-name-only mention (e.g. "mr ramirez" or "Venegas")
     if nm_a.is_family_only or nm_b.is_family_only:
@@ -238,8 +303,9 @@ def decide_pair(
     ----------
     a, b : mention dicts in report_record mention shape.
            Optionally include a top-level "report_context" key with keys:
-             channel     : str
-             received_at : str
+             channel       : str
+             received_at   : str
+             reporter_phone: str | None   (stated phone of the reporter, not the person)
 
     Returns
     -------
@@ -274,14 +340,36 @@ def decide_pair(
 
     # ------------------------------------------------------------------
     # Hard block 2: both have person phones and they differ
+    # Skip a person_phone whose last 7 digits equal the report's reporter_phone
+    # (the reporter mistakenly filed their own number as the person's phone)
     # ------------------------------------------------------------------
     a_phone = stated_a.get("person_phone")
     b_phone = stated_b.get("person_phone")
 
-    if _phone_hard_block(a_phone, b_phone):
+    ctx_a = a.get("report_context", {}) if isinstance(a.get("report_context"), dict) else {}
+    ctx_b = b.get("report_context", {}) if isinstance(b.get("report_context"), dict) else {}
+    a_reporter_phone = ctx_a.get("reporter_phone")
+    b_reporter_phone = ctx_b.get("reporter_phone")
+
+    def _is_reporter_phone(person_phone: str | None, reporter_phone: str | None) -> bool:
+        """True when person_phone's last 7 digits match reporter_phone's last 7 digits."""
+        if not person_phone or not reporter_phone:
+            return False
+        from .normalize import normalize_phone
+        dp = normalize_phone(person_phone)
+        dr = normalize_phone(reporter_phone)
+        if dp is None or dr is None:
+            return False
+        return dp[-7:] == dr[-7:]
+
+    # Treat person_phone as absent if it matches the reporter's own phone
+    a_phone_eff = None if _is_reporter_phone(a_phone, a_reporter_phone) else a_phone
+    b_phone_eff = None if _is_reporter_phone(b_phone, b_reporter_phone) else b_phone
+
+    if _phone_hard_block(a_phone_eff, b_phone_eff):
         reasons.append(
             f"Hard block: different person phones stated "
-            f"({a_phone!r} vs {b_phone!r})."
+            f"({a_phone_eff!r} vs {b_phone_eff!r})."
         )
         return {
             "decision": "keep_apart",
@@ -327,10 +415,11 @@ def decide_pair(
 
     # ------------------------------------------------------------------
     # Phone match (strong positive evidence)
+    # Use effective phones (excluding reporter's own phone)
     # ------------------------------------------------------------------
-    if a_phone and b_phone and phones_match(a_phone, b_phone):
+    if a_phone_eff and b_phone_eff and phones_match(a_phone_eff, b_phone_eff):
         score += _W_PHONE_MATCH
-        reasons.append(f"Same person phone ({a_phone!r}).")
+        reasons.append(f"Same person phone ({a_phone_eff!r}).")
 
     # ------------------------------------------------------------------
     # Age evidence
@@ -362,6 +451,13 @@ def decide_pair(
             and addr_b.street_name
             and addr_a.street_name == addr_b.street_name
         )
+        # Fuzzy street match: same house number + street name one typo apart
+        fuzzy_street = (
+            not street_match
+            and addr_a.street_name
+            and addr_b.street_name
+            and fuzzy_street_match(addr_a.street_name, addr_b.street_name)
+        )
         town_match = (
             addr_a.town
             and addr_b.town
@@ -374,9 +470,19 @@ def decide_pair(
                 f"Same house number and street "
                 f"({addr_a.house_number} {addr_a.street_name})."
             )
-        elif street_match:
+        elif house_match and fuzzy_street:
+            score += _W_ADDR_HOUSENUMBER_FUZZY_STREET
+            reasons.append(
+                f"Same house number and fuzzy street match "
+                f"({addr_a.house_number} {addr_a.street_name!r} ~ {addr_b.street_name!r})."
+            )
+        elif street_match or fuzzy_street:
             score += _W_ADDR_STREET
-            reasons.append(f"Same street ({addr_a.street_name}).")
+            reasons.append(
+                f"Same street ({addr_a.street_name!r})."
+                if street_match else
+                f"Fuzzy street match ({addr_a.street_name!r} ~ {addr_b.street_name!r})."
+            )
         elif house_match:
             score += _W_ADDR_STREET * 0.5
             reasons.append(f"Same house number ({addr_a.house_number}).")

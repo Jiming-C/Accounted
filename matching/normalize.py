@@ -16,6 +16,7 @@ age_gap(a_min, a_max, b_min, b_max)      -> float | None   (None when either is 
 
 from __future__ import annotations
 
+import difflib
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -337,6 +338,29 @@ _STREET_ABBREVS: dict[str, str] = {
     "circle": "cir",
     "trail": "trl",
     "way": "wy",
+    # Additional abbreviations found in dev-messy / dev-very-messy
+    "canyon": "cyn",
+    "brook": "brk",
+    "brooks": "brks",
+    "villa": "vl",
+    "ville": "vl",
+    "spurs": "spurs",   # already short, keep as canonical
+    "rue": "rue",       # already short
+    "turnpike": "tpke",
+    "hollow": "holw",
+    "common": "cmn",
+    "branch": "br",
+    "shore": "shr",
+    "islands": "iss",
+    "island": "is",
+    "vista": "vis",
+    "fields": "flds",
+    "falls": "fls",
+    "manors": "mnrs",
+    "union": "un",
+    "lake": "lk",
+    "locks": "lcks",
+    "ports": "prts",
 }
 
 
@@ -438,3 +462,70 @@ def age_gap(
     if a_lo <= b_hi and b_lo <= a_hi:
         return 0.0
     return float(min(abs(a_lo - b_hi), abs(b_lo - a_hi)))
+
+
+# ---------------------------------------------------------------------------
+# Fuzzy token matching (typo tolerance)
+# ---------------------------------------------------------------------------
+
+_FUZZY_MIN_TOKEN_LEN = 5   # only apply fuzzy matching to tokens of 5+ characters
+_FUZZY_RATIO_THRESHOLD = 0.85  # difflib SequenceMatcher ratio threshold
+
+
+def _one_edit_apart(a: str, b: str) -> bool:
+    """True when a and b differ by exactly one substitution, insertion, deletion or adjacent swap."""
+    if abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        diffs = [i for i, (x, y) in enumerate(zip(a, b)) if x != y]
+        if len(diffs) == 1:
+            return True
+        return (len(diffs) == 2 and diffs[1] == diffs[0] + 1
+                and a[diffs[0]] == b[diffs[1]] and a[diffs[1]] == b[diffs[0]])
+    short, long_ = (a, b) if len(a) < len(b) else (b, a)
+    for i in range(len(long_)):
+        if long_[:i] + long_[i + 1:] == short:
+            return True
+    return False
+
+
+def fuzzy_tokens_match(a: str, b: str) -> bool:
+    """
+    Return True when two tokens are one typo apart, for tokens of 5+ characters.
+    Exact matches also return True.
+
+    One typo means one edit (substitution, insertion, deletion or adjacent swap),
+    or a difflib ratio of 0.85 or more. The ratio alone misses a single wrong
+    letter in a six-letter word ("marcjs" vs "marcus" is 0.83).
+    """
+    if a == b:
+        return True
+    if len(a) < _FUZZY_MIN_TOKEN_LEN or len(b) < _FUZZY_MIN_TOKEN_LEN:
+        return False
+    if _one_edit_apart(a, b):
+        return True
+    ratio = difflib.SequenceMatcher(None, a, b).ratio()
+    return ratio >= _FUZZY_RATIO_THRESHOLD
+
+
+def fuzzy_family_match(family_a: str, family_b: str) -> bool:
+    """
+    Return True when two family name tokens are an exact match or one typo apart.
+    Both tokens must be 5+ characters for fuzzy comparison.
+    """
+    return fuzzy_tokens_match(family_a, family_b)
+
+
+def fuzzy_street_match(street_a: str, street_b: str) -> bool:
+    """
+    Return True when two normalized street names are an exact or fuzzy match.
+    Tokenises each name and checks whether all tokens match (exact or one typo apart).
+    Both sides must have the same number of tokens.
+    """
+    if street_a == street_b:
+        return True
+    toks_a = street_a.split()
+    toks_b = street_b.split()
+    if len(toks_a) != len(toks_b):
+        return False
+    return all(fuzzy_tokens_match(ta, tb) for ta, tb in zip(toks_a, toks_b))

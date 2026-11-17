@@ -35,10 +35,11 @@ def _load_oracle_mentions(
     """
     Load mention dicts from answer_key.json (stated fields only).
     Load channel and received_at from reports.jsonl.
+    Load reporter_phone from answer_key.json reporters[].stated.phone (stated only).
 
     Returns
     -------
-    mentions        : list of mention dicts with mention_id and stated
+    mentions        : list of mention dicts with mention_id, stated, and report_context
     claims_map      : mention_id -> claim string
     received_at_map : mention_id -> ISO-8601 timestamp
     """
@@ -61,6 +62,14 @@ def _load_oracle_mentions(
                 if rid and ts:
                     report_received_at[rid] = ts
 
+    # Build reporter_phone from answer_key reporters (stated data only, never person_id)
+    report_reporter_phone: dict[str, str | None] = {}
+    for reporter in answer_key.get("reporters", []):
+        rid = reporter.get("report_id", "")
+        phone = reporter.get("stated", {}).get("phone")  # stated only
+        if rid:
+            report_reporter_phone[rid] = phone
+
     mentions: list[dict[str, Any]] = []
     claims_map: dict[str, str] = {}
     received_at_map: dict[str, str] = {}
@@ -76,6 +85,11 @@ def _load_oracle_mentions(
         mention_dict = {
             "mention_id": mid,
             "stated": stated,
+            "report_context": {
+                "channel": "",
+                "received_at": report_received_at.get(report_id, ""),
+                "reporter_phone": report_reporter_phone.get(report_id),
+            },
         }
         mentions.append(mention_dict)
         claims_map[mid] = stated.get("claim", "missing")
