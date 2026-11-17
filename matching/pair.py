@@ -1,0 +1,428 @@
+"""
+matching/pair.py
+
+decide_pair(a, b) -- the core matching decision for two mentions.
+
+Signature agreed with @Wie111 (who is writing the hard-block tests).
+DO NOT change the function signature.
+
+Returns
+-------
+{
+  "decision"   : "merge" | "keep_apart" | "review",
+  "hard_block" : bool,
+  "reasons"    : [str, ...],      # plain-English explanations
+  "score"      : float,           # 0.0 .. 1.0
+}
+
+Thresholds
+----------
+MERGE_THRESHOLD  : score >= this -> merge
+REVIEW_THRESHOLD : score >= this (and < MERGE_THRESHOLD) -> review
+below REVIEW_THRESHOLD -> keep_apart
+
+LLM tie-break hook
+------------------
+# TODO(#21): when the score falls in the review band and an LLM client is
+# configured, call _llm_tiebreak(a, b, reasons) here and return its result.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from .normalize import (
+    NormalizedName,
+    normalize_name,
+    normalize_phone,
+    normalize_address,
+    phones_match,
+    ages_overlap,
+    age_gap,
+    _same_nickname_group,
+    _clean,
+    _PREFIXES,
+    _SUFFIXES,
+    soundex,
+)
+
+# ---------------------------------------------------------------------------
+# Thresholds  (tune on dev sets; keep as named constants)
+# ---------------------------------------------------------------------------
+
+MERGE_THRESHOLD = 0.50   # score >= this -> merge
+REVIEW_THRESHOLD = 0.25  # score >= this (and < MERGE_THRESHOLD) -> review
+
+# Score weights
+_W_NAME_EXACT = 0.40        # exact match after normalization
+_W_NAME_NICKNAME = 0.35     # nickname equivalence
+_W_NAME_INITIAL_FAMILY = 0.25  # initial + family (e.g. "R. Ramirez")
+_W_NAME_FAMILY_ONLY = 0.15  # family name only (weak)
+_W_PHONE_MATCH = 0.30       # same person phone (strong)
+_W_AGE_OVERLAP = 0.10       # age ranges overlap
+_W_ADDR_HOUSENUMBER_STREET = 0.20  # same house number + street
+_W_ADDR_STREET = 0.08       # same street name (medium)
+_W_ADDR_TOWN = 0.03         # same town (weak)
+_W_ADDR_MISMATCH = -0.05    # mismatched address (small penalty)
+
+
+# ---------------------------------------------------------------------------
+# Hard-block helpers
+# ---------------------------------------------------------------------------
+
+def _age_hard_block(
+    a_min, a_max, b_min, b_max,
+) -> bool:
+    """True when minimum possible age gap is >= 15 years."""
+    gap = age_gap(a_min, a_max, b_min, b_max)
+    if gap is None:
+        return False   # one side fully unknown -> no block
+    return gap >= 15.0
+
+
+def _phone_hard_block(a_phone_raw, b_phone_raw) -> bool:
+    """
+    True when both mentions state a person phone AND they differ.
+    Both must be non-None and non-empty; digits must mismatch.
+    """
+    if not a_phone_raw or not b_phone_raw:
+        return False
+    return not phones_match(a_phone_raw, b_phone_raw)
+
+
+# ---------------------------------------------------------------------------
+# Name token helpers
+# ---------------------------------------------------------------------------
+
+def _name_tokens(raw: str) -> list[str]:
+    """Clean and tokenize a name string, stripping prefix/suffix."""
+    c = re.sub(r"[-]", " ", _clean(raw))
+    c = re.sub(r"[^\w\s]", "", c).strip()
+    toks = c.split()
+    if toks and toks[0] in _PREFIXES:
+        toks = toks[1:]
+    if toks and toks[-1] in _SUFFIXES:
+        toks = toks[:-1]
+    return toks
+
+
+def _name_score(
+    name_a_raw: str,
+    name_b_raw: str,
+    nm_a: NormalizedName,
+    nm_b: NormalizedName,
+) -> tuple[float, str]:
+    """
+    Compute a name matching score and a reason string.
+    Returns (score, reason).
+    """
+    if not name_a_raw and not name_b_raw:
+        return 0.0, ""
+
+    # Case 1: exact last-token (family) + exact first token
+    if (
+        nm_a.family and nm_b.family
+        and nm_a.family == nm_b.family
+        and nm_a.first and nm_b.first
+        and not nm_a.is_initial and not nm_b.is_initial
+    ):
+        if nm_a.first == nm_b.first:
+            return _W_NAME_EXACT, f"Exact name match ({nm_a.first} {nm_a.family})."
+        elif _same_nickname_group(nm_a.first, nm_b.first):
+            return (
+                _W_NAME_NICKNAME,
+                f"Nickname match ({nm_a.first!r} and {nm_b.first!r} "
+                f"are equivalent, family={nm_a.family}).",
+            )
+        else:
+            # Same family, different first: weak
+            return (
+                _W_NAME_FAMILY_ONLY * 0.8,
+                f"Same family name ({nm_a.family}) but different first names "
+                f"({nm_a.first!r} vs {nm_b.first!r}).",
+            )
+
+    # Case 2: initial + family name match (e.g. "R. Ramirez" vs "Roberto Ramirez")
+    if (
+        nm_a.family and nm_b.family
+        and nm_a.family == nm_b.family
+        and (
+            (nm_a.is_initial and nm_b.first and nm_a.first_initial() == nm_b.first[0])
+            or (nm_b.is_initial and nm_a.first and nm_b.first_initial() == nm_a.first[0])
+        )
+    ):
+        return _W_NAME_INITIAL_FAMILY, f"Initial + family name match (family={nm_a.family})."
+
+    # Case 3: compound/multi-word names — shared first + at least one family token
+    # Covers: "Cristian Venegas Ochoa" vs "Cristian Venegas"
+    if nm_a.first and nm_b.first and not nm_a.is_initial and not nm_b.is_initial:
+        toks_a = set(_name_tokens(name_a_raw))
+        toks_b = set(_name_tokens(name_b_raw))
+        shared = toks_a & toks_b
+
+        # First names must match (exact or nickname)
+        first_match = (
+            nm_a.first == nm_b.first
+            or _same_nickname_group(nm_a.first, nm_b.first)
+        )
+        if first_match and nm_a.first in shared:
+            family_toks_a = toks_a - {nm_a.first}
+            family_toks_b = toks_b - {nm_b.first}
+            family_shared = family_toks_a & family_toks_b
+            if family_shared:
+                overlap = len(family_shared) / max(1, max(len(family_toks_a), len(family_toks_b)))
+                sc = _W_NAME_NICKNAME * max(0.6, overlap)
+                reason = (
+                    f"Compound name match: first={nm_a.first!r}, "
+                    f"shared family token(s)={sorted(family_shared)}."
+                )
+                return sc, reason
+
+    # Case 4: family-name-only mention (e.g. "mr ramirez" or "Venegas")
+    if nm_a.is_family_only or nm_b.is_family_only:
+        fo_nm = nm_a if nm_a.is_family_only else nm_b
+        full_raw = name_b_raw if nm_a.is_family_only else name_a_raw
+        fo_token = fo_nm.family
+        full_toks = set(_name_tokens(full_raw))
+
+        if fo_token and fo_token in full_toks:
+            return _W_NAME_FAMILY_ONLY, f"Family name only match ({fo_token!r})."
+
+        # Soundex fallback for family-only
+        fo_sdx = fo_nm.family_soundex
+        full_nm = nm_b if nm_a.is_family_only else nm_a
+        if fo_sdx and fo_sdx == full_nm.family_soundex:
+            return (
+                _W_NAME_FAMILY_ONLY * 0.7,
+                f"Soundex family name match ({fo_nm.family!r} ~ {full_nm.family!r}).",
+            )
+        # Also check each token of the full name
+        for tok in full_toks:
+            if soundex(tok) == fo_sdx:
+                return (
+                    _W_NAME_FAMILY_ONLY * 0.7,
+                    f"Soundex family name match: {fo_token!r} ~ {tok!r}.",
+                )
+        return 0.0, ""
+
+    # Case 5: Soundex family name match (typo/variant) + same first initial
+    if (
+        nm_a.family_soundex and nm_b.family_soundex
+        and nm_a.family_soundex == nm_b.family_soundex
+        and nm_a.family != nm_b.family
+        and nm_a.first and nm_b.first
+        and nm_a.first_initial() == nm_b.first_initial()
+    ):
+        return (
+            _W_NAME_INITIAL_FAMILY * 0.6,
+            f"Soundex family name match with matching first initial "
+            f"({nm_a.family!r} ~ {nm_b.family!r}).",
+        )
+
+    return 0.0, ""
+
+
+# ---------------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------------
+
+def decide_pair(
+    a: dict[str, Any],
+    b: dict[str, Any],
+) -> dict[str, Any]:
+    """
+    Decide whether two mention dicts should be merged, kept apart, or reviewed.
+
+    Parameters
+    ----------
+    a, b : mention dicts in report_record mention shape.
+           Optionally include a top-level "report_context" key with keys:
+             channel     : str
+             received_at : str
+
+    Returns
+    -------
+    {"decision": str, "hard_block": bool, "reasons": list[str], "score": float}
+    """
+    stated_a = a.get("stated", a)   # accept both raw mention and stated-only dicts
+    stated_b = b.get("stated", b)
+
+    reasons: list[str] = []
+    score = 0.0
+
+    # ------------------------------------------------------------------
+    # Hard block 1: ages >= 15 years apart
+    # ------------------------------------------------------------------
+    a_min = stated_a.get("age_min")
+    a_max = stated_a.get("age_max")
+    b_min = stated_b.get("age_min")
+    b_max = stated_b.get("age_max")
+
+    if _age_hard_block(a_min, a_max, b_min, b_max):
+        gap = age_gap(a_min, a_max, b_min, b_max)
+        reasons.append(
+            f"Hard block: age ranges are at least {int(gap)} years apart "
+            f"({a_min}-{a_max} vs {b_min}-{b_max})."
+        )
+        return {
+            "decision": "keep_apart",
+            "hard_block": True,
+            "reasons": reasons,
+            "score": 0.0,
+        }
+
+    # ------------------------------------------------------------------
+    # Hard block 2: both have person phones and they differ
+    # ------------------------------------------------------------------
+    a_phone = stated_a.get("person_phone")
+    b_phone = stated_b.get("person_phone")
+
+    if _phone_hard_block(a_phone, b_phone):
+        reasons.append(
+            f"Hard block: different person phones stated "
+            f"({a_phone!r} vs {b_phone!r})."
+        )
+        return {
+            "decision": "keep_apart",
+            "hard_block": True,
+            "reasons": reasons,
+            "score": 0.0,
+        }
+
+    # ------------------------------------------------------------------
+    # Name scoring
+    # ------------------------------------------------------------------
+    name_a_raw = stated_a.get("name") or ""
+    name_b_raw = stated_b.get("name") or ""
+
+    nm_a = normalize_name(name_a_raw)
+    nm_b = normalize_name(name_b_raw)
+
+    # Sr vs Jr with same family name: strong evidence against merge
+    sr_jr_conflict = False
+    if (
+        nm_a.family and nm_b.family
+        and nm_a.family == nm_b.family
+        and nm_a.suffix != nm_b.suffix
+        and (nm_a.suffix in ("jr", "sr") or nm_b.suffix in ("jr", "sr"))
+    ):
+        sr_jr_conflict = True
+        reasons.append(
+            "Sr./Jr. suffix conflict with same family name: "
+            "strong evidence these are different people."
+        )
+
+    name_score, name_reason = _name_score(name_a_raw, name_b_raw, nm_a, nm_b)
+
+    if sr_jr_conflict:
+        name_score *= 0.3
+        if name_reason:
+            name_reason += " (score reduced due to Sr./Jr. conflict)"
+
+    if name_score > 0 and name_reason:
+        reasons.append(name_reason)
+
+    score += name_score
+
+    # ------------------------------------------------------------------
+    # Phone match (strong positive evidence)
+    # ------------------------------------------------------------------
+    if a_phone and b_phone and phones_match(a_phone, b_phone):
+        score += _W_PHONE_MATCH
+        reasons.append(f"Same person phone ({a_phone!r}).")
+
+    # ------------------------------------------------------------------
+    # Age evidence
+    # ------------------------------------------------------------------
+    if ages_overlap(a_min, a_max, b_min, b_max):
+        # Only add score when at least one side has a stated age
+        if not (a_min is None and a_max is None and b_min is None and b_max is None):
+            score += _W_AGE_OVERLAP
+            reasons.append(
+                f"Age ranges overlap ({a_min}-{a_max} vs {b_min}-{b_max})."
+            )
+    # (non-overlap below hard-block threshold: no extra penalty)
+
+    # ------------------------------------------------------------------
+    # Address evidence
+    # (address_text is home address; last_seen_text is NOT compared to address)
+    # ------------------------------------------------------------------
+    addr_a = normalize_address(stated_a.get("address_text"))
+    addr_b = normalize_address(stated_b.get("address_text"))
+
+    if addr_a and addr_b:
+        house_match = (
+            addr_a.house_number
+            and addr_b.house_number
+            and addr_a.house_number == addr_b.house_number
+        )
+        street_match = (
+            addr_a.street_name
+            and addr_b.street_name
+            and addr_a.street_name == addr_b.street_name
+        )
+        town_match = (
+            addr_a.town
+            and addr_b.town
+            and addr_a.town == addr_b.town
+        )
+
+        if house_match and street_match:
+            score += _W_ADDR_HOUSENUMBER_STREET
+            reasons.append(
+                f"Same house number and street "
+                f"({addr_a.house_number} {addr_a.street_name})."
+            )
+        elif street_match:
+            score += _W_ADDR_STREET
+            reasons.append(f"Same street ({addr_a.street_name}).")
+        elif house_match:
+            score += _W_ADDR_STREET * 0.5
+            reasons.append(f"Same house number ({addr_a.house_number}).")
+        else:
+            # Concrete address mismatch: both have house number but different streets
+            if addr_a.house_number and addr_b.house_number:
+                score += _W_ADDR_MISMATCH
+                reasons.append(
+                    f"Address mismatch: {addr_a.house_number} {addr_a.street_name!r} "
+                    f"vs {addr_b.house_number} {addr_b.street_name!r}."
+                )
+
+        if town_match and not (house_match and street_match):
+            score += _W_ADDR_TOWN
+            reasons.append(f"Same town ({addr_a.town}).")
+        elif addr_a.town and addr_b.town and addr_a.town != addr_b.town:
+            score += _W_ADDR_MISMATCH * 0.5
+            reasons.append(
+                f"Town mismatch ({addr_a.town!r} vs {addr_b.town!r})."
+            )
+
+    # Clamp score to [0, 1]
+    score = max(0.0, min(1.0, score))
+
+    # ------------------------------------------------------------------
+    # Decision
+    # ------------------------------------------------------------------
+    if score >= MERGE_THRESHOLD:
+        decision = "merge"
+    elif score >= REVIEW_THRESHOLD:
+        decision = "review"
+    else:
+        decision = "keep_apart"
+
+    # TODO(#21): LLM tie-break hook
+    # if decision == "review":
+    #     llm_result = _llm_tiebreak(a, b, reasons)
+    #     if llm_result is not None:
+    #         return llm_result
+
+    if not reasons:
+        reasons.append("No matching evidence found.")
+
+    return {
+        "decision": decision,
+        "hard_block": False,
+        "reasons": reasons,
+        "score": round(score, 4),
+    }
