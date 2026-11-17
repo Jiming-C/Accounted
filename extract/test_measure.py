@@ -248,3 +248,77 @@ def test_reporter_knows_person_false_counts_in_recall_nonnull() -> None:
     kp = result["reporter"]["knows_person"]
     assert kp["n"] == 1, f"expected n==1, got {kp['n']}"
     assert kp["recall_nonnull"] == 1.0, f"expected recall_nonnull==1.0, got {kp['recall_nonnull']}"
+
+
+# ---------------------------------------------------------------------------
+# Contained-metric tests
+# ---------------------------------------------------------------------------
+
+def test_contained_name_weaver_girl() -> None:
+    """True name 'Weaver', predicted 'the Weaver girl': recall_nonnull 0.0, contained_nonnull 1.0."""
+    pred = _make_mention(name="the Weaver girl", claim="missing")
+    record = _make_record("r-c01", [pred])
+    true_m = _make_key_mention("r-c01", n=1, name="Weaver", claim="missing")
+    answer_key = _make_answer_key([true_m])
+    result = measure([record], answer_key)
+
+    name_stats = result["fields"]["name"]
+    assert name_stats["recall_nonnull"] == 0.0, f"expected 0.0 got {name_stats['recall_nonnull']}"
+    assert name_stats["contained_nonnull"] == 1.0, f"expected 1.0 got {name_stats['contained_nonnull']}"
+
+
+def test_contained_last_seen_substring() -> None:
+    """True last_seen 'last seen at school, X High School', predicted 'school, X High School': contained 1.0."""
+    pred = _make_mention(name="X", last_seen_text="school, X High School", claim="missing")
+    record = _make_record("r-c02", [pred])
+    true_m = _make_key_mention("r-c02", n=1, name="X", last_seen_text="last seen at school, X High School", claim="missing")
+    answer_key = _make_answer_key([true_m])
+    result = measure([record], answer_key)
+
+    ls_stats = result["fields"]["last_seen_text"]
+    assert ls_stats["contained_nonnull"] == 1.0, f"expected 1.0 got {ls_stats['contained_nonnull']}"
+
+
+def test_contained_address_no_overlap() -> None:
+    """True address '12 Oak St', predicted '99 Elm Rd': contained 0.0."""
+    pred = _make_mention(name="X", address_text="99 Elm Rd", claim="missing")
+    record = _make_record("r-c03", [pred])
+    true_m = _make_key_mention("r-c03", n=1, name="X", address_text="12 Oak St", claim="missing")
+    answer_key = _make_answer_key([true_m])
+    result = measure([record], answer_key)
+
+    addr_stats = result["fields"]["address_text"]
+    assert addr_stats["contained_nonnull"] == 0.0, f"expected 0.0 got {addr_stats['contained_nonnull']}"
+
+
+def test_align_contains_prefers_containing_name() -> None:
+    """align pairs 'the Carrera boy' with 'Carrera' over a different name in the other slot."""
+    # Two true: "Carrera" and "Smith". Two predicted: "Smith" and "the Carrera boy" (swapped).
+    pred_a = _make_mention(name="Smith", claim="missing")
+    pred_b = _make_mention(name="the Carrera boy", claim="missing")
+    record = _make_record("r-c04", [pred_a, pred_b])  # pred index 0=Smith, 1=Carrera boy
+
+    true_carrera = _make_key_mention("r-c04", n=1, name="Carrera", claim="missing")
+    true_smith = _make_key_mention("r-c04", n=2, name="Smith", claim="missing")
+    answer_key = _make_answer_key([true_carrera, true_smith])
+    result = measure([record], answer_key)
+
+    # Both should be aligned, not missed or spurious
+    assert result["mentions"]["aligned"] == 2
+    assert result["mentions"]["missed"] == 0
+    assert result["mentions"]["spurious"] == 0
+
+
+def test_contained_nonnull_none_for_non_contained_fields() -> None:
+    """contained_nonnull is None for age, needs, and claim (not in CONTAINED_FIELDS)."""
+    pred = _make_mention(name="X", age_text="30", age_min=30, age_max=30, needs=["food"], claim="missing")
+    record = _make_record("r-c05", [pred])
+    true_m = _make_key_mention("r-c05", n=1, name="X", age_text="30", age_min=30, age_max=30, needs=["food"], claim="missing")
+    answer_key = _make_answer_key([true_m])
+    result = measure([record], answer_key)
+
+    for field in ("age", "needs", "claim"):
+        stats = result["fields"][field]
+        assert stats.get("contained_nonnull") is None, (
+            f"expected contained_nonnull=None for {field}, got {stats.get('contained_nonnull')}"
+        )
