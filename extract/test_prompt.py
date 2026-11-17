@@ -6,7 +6,7 @@ import json
 import jsonschema
 import pytest
 
-from extract.prompt import LLM_SCHEMA, _reduce_record, system_prompt, user_prompt
+from extract.prompt import LLM_SCHEMA, PROMPT_VERSION, _reduce_record, system_prompt, user_prompt
 from extract.schema import CONTRACTS
 
 _CHANNELS = ("hotline", "sheet", "social", "211")
@@ -59,3 +59,9 @@ def test_user_prompt_includes_fields_when_set():
     result = user_prompt(raw)
     assert "Fields:" in result
     assert raw["raw_text"] in result
+
+
+def test_system_prompt_phone_rules_and_version():
+    prompt = system_prompt()
+    assert "A wrong person_phone is worse than a missing one" in prompt
+    assert PROMPT_VERSION == "v2"

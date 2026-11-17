@@ -217,6 +217,19 @@ def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache") -> 
             flags.append(f"ungrounded:m{i}.aliases")
         mentions_no_ids.append(m)
 
+    # Guard: a phone written exactly once can't serve double duty as both reporter's and person's.
+    # If the text repeats the phone (e.g. two occurrences), leave it alone.
+    for i, m in enumerate(mentions_no_ids, start=1):
+        phone = m.get("person_phone")
+        if (
+            isinstance(phone, str)
+            and phone
+            and phone == reporter.get("phone")
+            and raw_text.count(phone) == 1
+        ):
+            m["person_phone"] = None
+            flags.append(f"phone_both_roles:m{i}")
+
     # Step 4: build record
     record = _build_record(raw, reporter, mentions_no_ids, flags, "llm", client.name)
     _apply_no_mentions_and_empty_flags(record)

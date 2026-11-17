@@ -251,3 +251,83 @@ def test_no_mentions_flag() -> None:
     record = extract_report(raw, fake, cache)
 
     assert "no_mentions" in record["extraction"]["flags"]
+
+
+def test_phone_both_roles_single_occurrence_cleared() -> None:
+    """If person_phone == reporter.phone and the number appears once in raw_text, person_phone is cleared."""
+    raw = {
+        "report_id": "r-900001",
+        "channel": "hotline",
+        "received_at": "2026-09-12T05:30:00-05:00",
+        "raw_text": "Caller, her dad, (334) 555-0123. Reporting Mia Cole, 54.",
+        "channel_fields": None,
+    }
+
+    def fn(system: str, user: str, schema: dict) -> str:
+        return json.dumps({
+            "reporter": {
+                "name": None,
+                "relationship": "family",
+                "knows_person": True,
+                "phone": "(334) 555-0123",
+            },
+            "mentions": [{
+                "name": "Mia Cole",
+                "aliases": [],
+                "age_text": "54",
+                "sex": "unknown",
+                "person_phone": "(334) 555-0123",
+                "address_text": None,
+                "last_seen_text": None,
+                "needs": [],
+                "claim": "missing",
+                "description": None,
+            }],
+        })
+
+    fake = FakeClient(fn)
+    cache = JsonlCache(None)
+    record = extract_report(raw, fake, cache)
+
+    assert record["mentions"][0]["person_phone"] is None
+    assert "phone_both_roles:m1" in record["extraction"]["flags"]
+
+
+def test_phone_both_roles_repeated_occurrence_kept() -> None:
+    """If person_phone == reporter.phone but the number appears twice in raw_text, person_phone is kept."""
+    raw = {
+        "report_id": "r-900001",
+        "channel": "hotline",
+        "received_at": "2026-09-12T05:30:00-05:00",
+        "raw_text": "RP=Ann Lee ph=(303) 555-0146. Ben Lee/12, her number: (303) 555-0146.",
+        "channel_fields": None,
+    }
+
+    def fn(system: str, user: str, schema: dict) -> str:
+        return json.dumps({
+            "reporter": {
+                "name": "Ann Lee",
+                "relationship": "family",
+                "knows_person": True,
+                "phone": "(303) 555-0146",
+            },
+            "mentions": [{
+                "name": "Ben Lee",
+                "aliases": [],
+                "age_text": "12",
+                "sex": "unknown",
+                "person_phone": "(303) 555-0146",
+                "address_text": None,
+                "last_seen_text": None,
+                "needs": [],
+                "claim": "missing",
+                "description": None,
+            }],
+        })
+
+    fake = FakeClient(fn)
+    cache = JsonlCache(None)
+    record = extract_report(raw, fake, cache)
+
+    assert record["mentions"][0]["person_phone"] == "(303) 555-0146"
+    assert not any(f.startswith("phone_both_roles") for f in record["extraction"]["flags"])
