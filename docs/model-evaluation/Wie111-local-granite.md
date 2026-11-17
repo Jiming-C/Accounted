@@ -1,7 +1,8 @@
 # Local Granite pilot — Wie111 (issue #21)
 
-**Status: five-report pilot complete. Issue #21 is not closed.**
-Jiming subsequently decided to prioritise hosted models; see [#21 comments](https://github.com/Jiming-C/Accounted/issues/21).
+**Status: five-report pilot complete.**
+Issue #21 was subsequently closed by [PR #57](https://github.com/Jiming-C/Accounted/pull/57),
+which added the watsonx.ai Granite client and setup docs.
 
 ---
 
@@ -173,20 +174,23 @@ ground-truth metadata that is not present in the report text, is an **open
 question** raised in a [#21 comment](https://github.com/Jiming-C/Accounted/issues/21)
 and not yet answered by @sidalicharles.
 
-### Scorer note (unresolved, not a bug in this pilot's numbers)
+### Scorer note (historical finding — fixed in PR #57)
 
-`_accumulate_reporter` in `extract/measure.py` excludes `false` from
-`nonnull_total` via `tv is not False`. This means reports where the answer
-key says `knows_person: false` are not counted in `recall_nonnull`. This does
-not affect the current pilot's scores (all five true values are `true`), but
-it excludes valid false-valued cases from the denominator and therefore
-changes the population being evaluated; the direction of any change
-in the resulting ratio depends on predictions for those cases.
-Raised in the #21 comment; not fixed here.
+At the time of this pilot, `_accumulate_reporter` in `extract/measure.py`
+excluded `false` from `nonnull_total` via `tv is not False`. This meant
+reports where the answer key says `knows_person: false` were not counted in
+`recall_nonnull`, excluding valid false-valued cases from the denominator and
+therefore changing the population being evaluated; the direction of any change
+in the resulting ratio depended on predictions for those cases. This did not
+affect the pilot scores (all five true values were `true`).
+
+This was raised in a [#21 comment](https://github.com/Jiming-C/Accounted/issues/21)
+and subsequently fixed in [PR #57](https://github.com/Jiming-C/Accounted/pull/57),
+which changed the guard to `tv is not None`.
 
 ---
 
-## Jiming's decision
+## Subsequent developments
 
 After seeing the pilot numbers, Jiming [commented on #21](https://github.com/Jiming-C/Accounted/issues/21#issuecomment-6900144978):
 
@@ -199,8 +203,11 @@ A [subsequent comment](https://github.com/Jiming-C/Accounted/issues/21#issuecomm
 assigned @sidalicharles to add a hosted client
 (preferably Granite on watsonx.ai) with a fallback deadline of Wed Nov 18.
 
-This pilot's local-speed measurement is the contribution from @Wie111 to
-issue #21. The issue remains open; the hosted-model work is @sidalicharles's.
+[PR #57](https://github.com/Jiming-C/Accounted/pull/57) (merged 2026-11-17)
+delivered the watsonx.ai Granite client and setup docs, and also fixed the
+`recall_nonnull` scorer issue noted above. It closed issue #21.
+
+This pilot's local-speed measurement was @Wie111's contribution to issue #21.
 
 ---
 
