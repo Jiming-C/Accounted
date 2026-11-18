@@ -80,7 +80,7 @@ import urllib.error
 
 import pytest
 
-from extract.llm import WatsonxClient, make_client, load_env
+from extract.llm import QuotaExceeded, WatsonxClient, make_client, load_env
 
 _SCHEMA2 = {"type": "object", "properties": {"a": {"type": "integer"}}}
 
@@ -223,3 +223,25 @@ def test_make_client_watsonx_name(monkeypatch):
     client = make_client("watsonx:ibm/granite-4-h-small")
     assert client is not None
     assert client.name == "watsonx:ibm/granite-4-h-small"
+
+
+def test_watsonx_403_quota_raises_quota_exceeded(monkeypatch):
+    """HTTP 403 with token_quota_reached body raises QuotaExceeded."""
+    _QUOTA_BODY = json.dumps({"errors": [{"code": "token_quota_reached"}]}).encode()
+
+    def fake_urlopen(req, timeout=None):
+        url = req.full_url if hasattr(req, "full_url") else req.get_full_url()
+        if "iam.cloud.ibm.com" in url:
+            return _FakeResponse2(_TOKEN_BODY)
+        raise urllib.error.HTTPError(url, 403, "Forbidden", {}, io.BytesIO(_QUOTA_BODY))
+
+    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+
+    client = WatsonxClient(
+        "ibm/granite-4-h-small",
+        url="https://x",
+        project_id="p",
+        apikey="k",
+    )
+    with pytest.raises(QuotaExceeded, match="token_quota_reached"):
+        client.complete("sys", "usr", _SCHEMA2)

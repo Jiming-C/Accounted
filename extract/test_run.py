@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from extract.llm import FakeClient
+from extract.llm import FakeClient, QuotaExceeded
 from extract.measure import measure
 from extract.prompt import LLM_SCHEMA, user_prompt
-from extract.run import JsonlCache, extract_dataset, extract_report
+from extract.run import JsonlCache, cache_key, extract_dataset, extract_report
 from extract.schema import age_range, validate_record
 
 # ---------------------------------------------------------------------------
@@ -331,3 +331,56 @@ def test_phone_both_roles_repeated_occurrence_kept() -> None:
 
     assert record["mentions"][0]["person_phone"] == "(303) 555-0146"
     assert not any(f.startswith("phone_both_roles") for f in record["extraction"]["flags"])
+
+
+def test_cache_key_differs_by_n_examples() -> None:
+    """cache_key with n_examples=1 must differ from n_examples=4."""
+    reports = _load_reports()
+    raw = reports[0]
+    key1 = cache_key("fake", raw, n_examples=1)
+    key4 = cache_key("fake", raw, n_examples=4)
+    assert key1 != key4
+
+
+def test_fake_client_n_examples_1_no_sheet_in_system_prompt() -> None:
+    """With n_examples=1, the system prompt passed to the fake must not contain the sheet raw_text."""
+    from extract.schema import CONTRACTS
+    import json as _json
+
+    sheet_raw = _json.loads(
+        (CONTRACTS / "examples" / "raw_report_sheet.json").read_text(encoding="utf-8")
+    )
+    sheet_text = sheet_raw["raw_text"]
+
+    reports = _load_reports()
+    raw = reports[0]
+    seen_system: list[str] = []
+
+    def capture_fn(system: str, user: str, schema: dict) -> str:
+        seen_system.append(system)
+        return _json.dumps({
+            "reporter": {"name": None, "relationship": "unknown", "knows_person": False, "phone": None},
+            "mentions": [],
+        })
+
+    fake = FakeClient(capture_fn)
+    cache = JsonlCache(None)
+    extract_report(raw, fake, cache, n_examples=1)
+
+    assert seen_system, "FakeClient was never called"
+    assert sheet_text not in seen_system[0]
+
+
+def test_quota_exceeded_propagates_from_extract_report() -> None:
+    """A FakeClient whose fn raises QuotaExceeded makes extract_report re-raise it, not return a fallback."""
+    reports = _load_reports()
+    raw = reports[0]
+
+    def quota_fn(system: str, user: str, schema: dict) -> str:
+        raise QuotaExceeded("x")
+
+    fake = FakeClient(quota_fn)
+    cache = JsonlCache(None)
+
+    with pytest.raises(QuotaExceeded):
+        extract_report(raw, fake, cache)
