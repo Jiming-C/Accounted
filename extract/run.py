@@ -12,8 +12,8 @@ from typing import Optional
 import jsonschema
 
 from extract.fallback import fallback_parts
-from extract.llm import Client, make_client
-from extract.prompt import LLM_SCHEMA, PROMPT_VERSION, system_prompt, user_prompt
+from extract.llm import Client, QuotaExceeded, make_client
+from extract.prompt import LLM_SCHEMA, prompt_id, system_prompt, user_prompt
 from extract.schema import age_range, grounded, validate_record
 
 
@@ -46,9 +46,9 @@ class JsonlCache:
                 fh.write(json.dumps({"key": key, "response": response}, ensure_ascii=False) + "\n")
 
 
-def cache_key(client_name: str, raw: dict) -> str:
+def cache_key(client_name: str, raw: dict, n_examples: int = 4) -> str:
     payload = json.dumps(
-        [client_name, PROMPT_VERSION, raw["channel"], raw["raw_text"], raw.get("channel_fields")],
+        [client_name, prompt_id(n_examples), raw["channel"], raw["raw_text"], raw.get("channel_fields")],
         ensure_ascii=False,
         sort_keys=True,
     )
@@ -131,8 +131,8 @@ def _apply_no_mentions_and_empty_flags(record: dict) -> None:
                 flags.append(flag)
 
 
-def _llm_call(client: Client, raw: dict) -> str:
-    return client.complete(system_prompt(), user_prompt(raw), LLM_SCHEMA)
+def _llm_call(client: Client, raw: dict, n_examples: int = 4) -> str:
+    return client.complete(system_prompt(n_examples), user_prompt(raw), LLM_SCHEMA)
 
 
 def _try_parse_and_validate(response: str) -> Optional[dict]:
@@ -148,7 +148,7 @@ def _try_parse_and_validate(response: str) -> Optional[dict]:
     return obj
 
 
-def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache") -> dict:  # noqa: F821
+def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache", n_examples: int = 4) -> dict:  # noqa: F821
     flags: list[str] = []
 
     # Step 1: no client → fallback
@@ -156,7 +156,7 @@ def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache") -> 
         return _make_fallback_record(raw, [])
 
     # Step 2: try LLM (with one retry)
-    key = cache_key(client.name, raw)
+    key = cache_key(client.name, raw, n_examples)
     response = cache.get(key)
     parsed: Optional[dict] = None
 
@@ -168,8 +168,10 @@ def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache") -> 
     if parsed is None:
         # first attempt
         try:
-            response = _llm_call(client, raw)
+            response = _llm_call(client, raw, n_examples)
             parsed = _try_parse_and_validate(response)
+        except QuotaExceeded:
+            raise
         except Exception:
             parsed = None
             response = None
@@ -177,8 +179,10 @@ def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache") -> 
         if parsed is None:
             # one retry
             try:
-                response = _llm_call(client, raw)
+                response = _llm_call(client, raw, n_examples)
                 parsed = _try_parse_and_validate(response)
+            except QuotaExceeded:
+                raise
             except Exception:
                 parsed = None
                 response = None
@@ -258,9 +262,10 @@ def extract_dataset(
     client: Optional[Client],
     cache: "JsonlCache",
     limit: Optional[int] = None,
+    n_examples: int = 4,
 ) -> list[dict]:
     subset = reports[:limit] if limit is not None else reports
-    return [extract_report(raw, client, cache) for raw in subset]
+    return [extract_report(raw, client, cache, n_examples) for raw in subset]
 
 
 def main(argv=None) -> None:
@@ -274,6 +279,7 @@ def main(argv=None) -> None:
         help='ollama:<model> or "fallback"',
     )
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--examples", type=int, default=4)
     parser.add_argument("--out", default=None)
     args = parser.parse_args(argv)
 
@@ -297,8 +303,19 @@ def main(argv=None) -> None:
     start = time.time()
     records = []
     subset = reports[: args.limit] if args.limit is not None else reports
-    for raw in subset:
-        records.append(extract_report(raw, client, cache))
+    try:
+        for raw in subset:
+            records.append(extract_report(raw, client, cache, args.examples))
+    except QuotaExceeded:
+        with out_path.open("w", encoding="utf-8") as fh:
+            for rec in records:
+                fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        print(
+            f"Stopped: token quota reached after {len(records)} reports. "
+            "Finished responses are cached; rerun later or use --client ollama:<model>.",
+            file=sys.stderr,
+        )
+        sys.exit(2)
     elapsed = time.time() - start
 
     with out_path.open("w", encoding="utf-8") as fh:

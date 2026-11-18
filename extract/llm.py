@@ -12,6 +12,10 @@ from typing import Callable, Protocol, runtime_checkable
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
+class QuotaExceeded(RuntimeError):
+    """The provider refused the call because the token quota is used up."""
+
+
 @runtime_checkable
 class Client(Protocol):
     name: str
@@ -198,6 +202,10 @@ class WatsonxClient:
                         f"watsonx HTTP {exc.code} after retries: {body_text}"
                     ) from exc
                 body_text = exc.read().decode(errors="replace")
+                if exc.code == 403 and "token_quota_reached" in body_text:
+                    raise QuotaExceeded(
+                        f"watsonx token quota reached: {body_text}"
+                    ) from exc
                 raise RuntimeError(f"watsonx HTTP {exc.code}: {body_text}") from exc
         raise RuntimeError("watsonx: exhausted retries") from last_exc
 

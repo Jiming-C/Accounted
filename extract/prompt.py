@@ -116,7 +116,14 @@ def _load_example(channel: str) -> tuple[dict, dict]:
     return raw, _reduce_record(record)
 
 
-def system_prompt() -> str:
+_EXAMPLE_CHANNELS = ("hotline", "sheet", "social", "211")
+
+
+def prompt_id(n_examples: int = 4) -> str:
+    return f"{PROMPT_VERSION}-ex{n_examples}"
+
+
+def system_prompt(n_examples: int = 4) -> str:
     lines: list[str] = []
     lines.append(
         "You extract missing-person information from disaster-relief reports and return JSON."
@@ -168,16 +175,18 @@ def system_prompt() -> str:
         f"- needs: only values from the allowed list: {list(NEEDS)}. "
         "Anything else useful goes in description."
     )
-    lines.append("")
-    lines.append("Examples:")
 
-    for channel in ("hotline", "sheet", "social", "211"):
-        raw, reduced = _load_example(channel)
+    channels = _EXAMPLE_CHANNELS[:n_examples]
+    if channels:
         lines.append("")
-        lines.append(f"Channel: {raw['channel']}")
-        lines.append(f"Report:\n{raw['raw_text']}")
-        lines.append("Output:")
-        lines.append(json.dumps(reduced, indent=2, ensure_ascii=False))
+        lines.append("Examples:")
+        for channel in channels:
+            raw, reduced = _load_example(channel)
+            lines.append("")
+            lines.append(f"Channel: {raw['channel']}")
+            lines.append(f"Report:\n{raw['raw_text']}")
+            lines.append("Output:")
+            lines.append(json.dumps(reduced, indent=2, ensure_ascii=False))
 
     return "\n".join(lines)
 
