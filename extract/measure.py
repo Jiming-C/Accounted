@@ -85,6 +85,33 @@ def align(
     return pairs, unmatched_pred, unmatched_true
 
 
+def mention_id_map(records: list[dict], answer_key: dict) -> dict[str, str | None]:
+    """Extracted mention_id -> answer-key mention id "<report_id>#<n>", using align().
+    Extracted mentions with no partner (spurious) map to None. Answer-key mentions with no
+    partner are simply absent from the values. Reports with no answer-key mentions map all
+    their mentions to None."""
+    true_by_report: dict[str, list[dict]] = defaultdict(list)
+    for m in answer_key.get("mentions", []):
+        true_by_report[m["report_id"]].append(m)
+    for rid in true_by_report:
+        true_by_report[rid].sort(key=lambda x: x["n"])
+
+    result: dict[str, str | None] = {}
+    for record in records:
+        pred_mentions = record.get("mentions", [])
+        true_list = true_by_report.get(record["report_id"], [])
+        pairs, unmatched_pred, _ = align(pred_mentions, true_list)
+        for pi, ti in pairs:
+            mid = pred_mentions[pi].get("mention_id")
+            if mid is not None:
+                result[mid] = f'{true_list[ti]["report_id"]}#{true_list[ti]["n"]}'
+        for pi in unmatched_pred:
+            mid = pred_mentions[pi].get("mention_id")
+            if mid is not None:
+                result[mid] = None
+    return result
+
+
 def _field_correct(field: str, pred_mention: dict, true_stated: dict) -> bool:
     """Check if a field is correct for a matched pair."""
     if field == "age":
@@ -320,6 +347,7 @@ def main(argv=None) -> None:
     parser.add_argument("--records", required=True, help="Path to records.jsonl")
     parser.add_argument("--out", default=None, help="Write JSON result here")
     parser.add_argument("--only-records", action="store_true", help="Score only reports that have a record")
+    parser.add_argument("--id-map", default=None, metavar="PATH", help="Write mention_id_map JSON here")
     args = parser.parse_args(argv)
 
     dataset_dir = Path(args.dataset)
@@ -365,6 +393,17 @@ def main(argv=None) -> None:
         with out_path.open("w", encoding="utf-8") as fh:
             json.dump(result, fh, indent=2, ensure_ascii=False)
         print(f"JSON written to {out_path}")
+
+    if args.id_map:
+        id_map = mention_id_map(records, answer_key)
+        id_map_path = Path(args.id_map)
+        id_map_path.parent.mkdir(parents=True, exist_ok=True)
+        with id_map_path.open("w", encoding="utf-8") as fh:
+            json.dump(id_map, fh, indent=2, sort_keys=True, ensure_ascii=False)
+        total = len(id_map)
+        none_count = sum(1 for v in id_map.values() if v is None)
+        differ_count = sum(1 for k, v in id_map.items() if v is not None and k != v)
+        print(f"id-map: {total} mentions mapped, {none_count} spurious (None), {differ_count} id differs from mapped")
 
 
 if __name__ == "__main__":

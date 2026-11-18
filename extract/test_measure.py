@@ -1,8 +1,10 @@
 """Tests for extract/measure.py"""
 from __future__ import annotations
 
+import json
+
 import pytest
-from extract.measure import measure
+from extract.measure import measure, mention_id_map
 
 
 # ---------------------------------------------------------------------------
@@ -35,9 +37,11 @@ def _make_mention(
     last_seen_text: str | None = None,
     needs: list[str] | None = None,
     claim: str = "missing",
+    mention_id: str | None = None,
 ) -> dict:
     return {
         "name": name,
+        "aliases": [],
         "age_text": age_text,
         "age_min": age_min,
         "age_max": age_max,
@@ -48,7 +52,7 @@ def _make_mention(
         "needs": needs or [],
         "claim": claim,
         "description": None,
-        "aliases": [],
+        "mention_id": mention_id,
     }
 
 
@@ -322,3 +326,134 @@ def test_contained_nonnull_none_for_non_contained_fields() -> None:
         assert stats.get("contained_nonnull") is None, (
             f"expected contained_nonnull=None for {field}, got {stats.get('contained_nonnull')}"
         )
+
+
+# ---------------------------------------------------------------------------
+# mention_id_map tests
+# ---------------------------------------------------------------------------
+
+def _mid_mention(mid: str, name: str, **kwargs) -> dict:
+    """Shorthand: _make_mention with a mention_id."""
+    return _make_mention(name=name, mention_id=mid, **kwargs)
+
+
+def _mid_key_mention(report_id: str, n: int, name: str, **kwargs) -> dict:
+    """Shorthand: _make_key_mention."""
+    return _make_key_mention(report_id=report_id, n=n, name=name, **kwargs)
+
+
+def _mid_record(report_id: str, mentions: list[dict]) -> dict:
+    """Minimal record for mention_id_map()."""
+    return _make_record(report_id, mentions)
+
+
+def test_mention_id_map_swapped_order() -> None:
+    """Two answer-key mentions and a record listing them in swapped order produce the correct cross-mapping."""
+    # answer key: n=1 "Ana Ruiz", n=2 "Ben Ruiz"
+    ak_ana = _mid_key_mention("r-1", 1, "Ana Ruiz")
+    ak_ben = _mid_key_mention("r-1", 2, "Ben Ruiz")
+    answer_key = _make_answer_key([ak_ana, ak_ben])
+
+    # record: #1 "Ben Ruiz", #2 "Ana Ruiz" (swapped)
+    pred_ben = _mid_mention("r-1#1", "Ben Ruiz")
+    pred_ana = _mid_mention("r-1#2", "Ana Ruiz")
+    record = _mid_record("r-1", [pred_ben, pred_ana])
+
+    id_map = mention_id_map([record], answer_key)
+
+    # "r-1#1" (Ben in record) should map to answer-key n=2 "Ben Ruiz"
+    assert id_map["r-1#1"] == "r-1#2", f"got {id_map['r-1#1']!r}"
+    # "r-1#2" (Ana in record) should map to answer-key n=1 "Ana Ruiz"
+    assert id_map["r-1#2"] == "r-1#1", f"got {id_map['r-1#2']!r}"
+
+
+def test_mention_id_map_unrelated_name_maps_to_none() -> None:
+    """An extracted mention with a name that matches no answer-key mention maps to None."""
+    ak_ana = _mid_key_mention("r-1", 1, "Ana Ruiz")
+    answer_key = _make_answer_key([ak_ana])
+
+    pred_ana = _mid_mention("r-1#1", "Ana Ruiz")
+    pred_extra = _mid_mention("r-1#2", "Carlos Vega")  # unrelated
+    record = _mid_record("r-1", [pred_ana, pred_extra])
+
+    id_map = mention_id_map([record], answer_key)
+
+    assert id_map.get("r-1#1") == "r-1#1", f"Ana should match; got {id_map.get('r-1#1')!r}"
+    assert id_map.get("r-1#2") is None, f"Carlos Vega should be None; got {id_map.get('r-1#2')!r}"
+
+
+def test_mention_id_map_no_answer_key_mentions_for_report() -> None:
+    """A record for a report that has no answer-key mentions maps every mention to None."""
+    answer_key = _make_answer_key([])  # no mentions at all
+
+    pred = _mid_mention("r-9#1", "Dana Cruz")
+    record = _mid_record("r-9", [pred])
+
+    id_map = mention_id_map([record], answer_key)
+
+    assert "r-9#1" in id_map, "mention_id should be a key even when no answer-key mentions"
+    assert id_map["r-9#1"] is None, f"expected None, got {id_map['r-9#1']!r}"
+
+
+def test_mention_id_map_all_extracted_are_keys() -> None:
+    """Every extracted mention_id is a key, and no answer-key id appears twice among non-None values."""
+    ak1 = _mid_key_mention("r-2", 1, "Eve")
+    ak2 = _mid_key_mention("r-2", 2, "Frank")
+    answer_key = _make_answer_key([ak1, ak2])
+
+    pred_eve = _mid_mention("r-2#1", "Eve")
+    pred_frank = _mid_mention("r-2#2", "Frank")
+    pred_ghost = _mid_mention("r-2#3", "Ghost Nobody")  # spurious
+    record = _mid_record("r-2", [pred_eve, pred_frank, pred_ghost])
+
+    id_map = mention_id_map([record], answer_key)
+
+    # All three extracted ids are present as keys
+    assert "r-2#1" in id_map
+    assert "r-2#2" in id_map
+    assert "r-2#3" in id_map
+
+    # No answer-key id appears twice among non-None values
+    non_none_values = [v for v in id_map.values() if v is not None]
+    assert len(non_none_values) == len(set(non_none_values)), "duplicate answer-key id in non-None values"
+
+
+def test_mention_id_map_main_writes_valid_json(tmp_path) -> None:
+    """main([...,'--id-map', path]) writes a valid JSON file containing the expected keys."""
+    from extract.measure import main
+
+    # Build temp dataset dir with answer_key.json
+    dataset_dir = tmp_path / "ds"
+    dataset_dir.mkdir()
+    ak_ana = _mid_key_mention("r-1", 1, "Ana Ruiz")
+    ak_ben = _mid_key_mention("r-1", 2, "Ben Ruiz")
+    answer_key = _make_answer_key([ak_ana, ak_ben])
+    (dataset_dir / "answer_key.json").write_text(json.dumps(answer_key), encoding="utf-8")
+
+    # Build temp records.jsonl
+    pred_ben = _mid_mention("r-1#1", "Ben Ruiz")
+    pred_ana = _mid_mention("r-1#2", "Ana Ruiz")
+    record = _mid_record("r-1", [pred_ben, pred_ana])
+    records_path = tmp_path / "records.jsonl"
+    records_path.write_text(json.dumps(record) + "\n", encoding="utf-8")
+
+    id_map_path = tmp_path / "m.json"
+
+    main([
+        "--dataset", str(dataset_dir),
+        "--records", str(records_path),
+        "--id-map", str(id_map_path),
+    ])
+
+    assert id_map_path.exists(), "id-map file not created"
+    with id_map_path.open(encoding="utf-8") as fh:
+        written = json.load(fh)
+
+    # Must be a dict
+    assert isinstance(written, dict), f"expected dict, got {type(written)}"
+    # Both extracted mention_ids must be present
+    assert "r-1#1" in written, f"'r-1#1' missing from {list(written.keys())}"
+    assert "r-1#2" in written, f"'r-1#2' missing from {list(written.keys())}"
+    # Cross-mapping (swapped order)
+    assert written["r-1#1"] == "r-1#2", f"got {written['r-1#1']!r}"
+    assert written["r-1#2"] == "r-1#1", f"got {written['r-1#2']!r}"
