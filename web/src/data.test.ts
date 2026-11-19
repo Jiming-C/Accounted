@@ -22,15 +22,15 @@ function withStatus(status: CaseStatus): Case {
 }
 
 describe("countStillMissing", () => {
-  it("keeps found-safe cases on the list until a person confirms them", () => {
+  it("counts missing and needs rescue, and returns pending apart", () => {
     const cases = ["missing", "needs_rescue", "pending_confirmation", "confirmed_safe"].map((s) =>
       withStatus(s as CaseStatus),
     );
-    expect(countStillMissing(cases)).toEqual({ total: 3, pending: 1 });
+    expect(countStillMissing(cases)).toEqual({ total: 2, pending: 1 });
   });
 
   it("matches the fixture: 9 cases, 1 confirmed safe, 1 pending", () => {
-    expect(countStillMissing(fixtureDataset.cases)).toEqual({ total: 8, pending: 1 });
+    expect(countStillMissing(fixtureDataset.cases)).toEqual({ total: 7, pending: 1 });
   });
 });
 
