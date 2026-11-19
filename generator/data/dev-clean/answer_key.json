@@ -20398,10 +20398,7 @@
         "person_phone": "(313) 555-0173",
         "address_text": "9760 Johnston Hollow, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin",
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -20449,9 +20446,7 @@
         "person_phone": "(224) 555-0130",
         "address_text": "9814 Tyler View, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -20483,9 +20478,7 @@
         "person_phone": "(215) 555-0160",
         "address_text": "1439 Ward Brook, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -20597,9 +20590,7 @@
         "person_phone": "(205) 555-0105",
         "address_text": "4462 Perez Union, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -20809,9 +20800,7 @@
         "person_phone": "(218) 555-0199",
         "address_text": "3210 Donna Rue, Elmhaven",
         "last_seen_text": "last seen at work at Cedarford Lumber Yard",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -20939,9 +20928,7 @@
         "person_phone": "(216) 555-0131",
         "address_text": "6361 Rodney Drive, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -22121,9 +22108,7 @@
         "person_phone": null,
         "address_text": "2766 Morris Shore, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -23403,9 +23388,7 @@
         "person_phone": "(205) 555-0105",
         "address_text": "4462 Perez Union, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -23797,9 +23780,7 @@
         "person_phone": "(979) 555-0117",
         "address_text": "7670 Hunter Ville, Harlow Springs",
         "last_seen_text": "was staying at Cedarford Motor Inn",
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -23865,9 +23846,7 @@
         "person_phone": "(253) 555-0116",
         "address_text": "7598 Donna Rue, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -23899,9 +23878,7 @@
         "person_phone": "(224) 555-0130",
         "address_text": "9814 Tyler View, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -23983,9 +23960,7 @@
         "person_phone": "(260) 555-0186",
         "address_text": "9146 Suzanne Falls, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -24279,9 +24254,7 @@
         "person_phone": "(320) 555-0153",
         "address_text": "8168 Amy Locks, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -24427,9 +24400,7 @@
         "person_phone": "(260) 555-0186",
         "address_text": "9146 Suzanne Falls, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -24527,9 +24498,7 @@
         "person_phone": "(432) 555-0194",
         "address_text": "5761 Teresa Key, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -24677,9 +24646,7 @@
         "person_phone": "(317) 555-0131",
         "address_text": "4406 Morris Shore, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -25317,9 +25284,7 @@
         "person_phone": "(305) 555-0173",
         "address_text": "863 Ward Brook, Cedarford",
         "last_seen_text": "last seen at work at Elmhaven Medical Clinic",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -25447,9 +25412,7 @@
         "person_phone": "(216) 555-0131",
         "address_text": "6361 Rodney Drive, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -25613,9 +25576,7 @@
         "person_phone": null,
         "address_text": "6708 Tyler View, Pinehollow",
         "last_seen_text": "last seen at work at Mapleridge Lumber Yard",
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -25631,9 +25592,7 @@
         "person_phone": null,
         "address_text": "3810 Dustin Turnpike, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -26468,9 +26427,7 @@
         "person_phone": null,
         "address_text": "8792 Terry Lake, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -26616,9 +26573,7 @@
         "person_phone": null,
         "address_text": "8121 Tyler View, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -26719,9 +26674,7 @@
         "person_phone": "(219) 555-0113",
         "address_text": "6425 Marcus Spurs, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -26833,9 +26786,7 @@
         "person_phone": null,
         "address_text": "4471 Amy Locks, Birchgrove",
         "last_seen_text": "last seen at work at Elmhaven Feed & Supply",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -28160,9 +28111,7 @@
         "person_phone": "(253) 555-0116",
         "address_text": "7598 Donna Rue, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -28194,9 +28143,7 @@
         "person_phone": "(830) 555-0104",
         "address_text": "9574 Dustin Turnpike, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -28276,9 +28223,7 @@
         "person_phone": "(305) 555-0173",
         "address_text": "863 Ward Brook, Cedarford",
         "last_seen_text": "last seen at work at Elmhaven Medical Clinic",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -28892,10 +28837,7 @@
         "person_phone": null,
         "address_text": "7612 Suzanne Falls, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "heart_condition",
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -28911,9 +28853,7 @@
         "person_phone": "(830) 555-0104",
         "address_text": "9574 Dustin Turnpike, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -29061,9 +29001,7 @@
         "person_phone": "(240) 555-0124",
         "address_text": "7959 Tyler View, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -29243,9 +29181,7 @@
         "person_phone": "(312) 555-0141",
         "address_text": "8078 Samantha Stravenue, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -29669,9 +29605,7 @@
         "person_phone": "(201) 555-0113",
         "address_text": "9375 Warner Via, Cedarford",
         "last_seen_text": "last seen at work at Pinehollow Lumber Yard",
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -30077,9 +30011,7 @@
         "person_phone": "(201) 555-0113",
         "address_text": "9375 Warner Via, Cedarford",
         "last_seen_text": "last seen at work at Pinehollow Lumber Yard",
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -30225,9 +30157,7 @@
         "person_phone": null,
         "address_text": "4883 Ramsey Islands, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -31038,9 +30968,7 @@
         "person_phone": null,
         "address_text": "4883 Ramsey Islands, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -31312,9 +31240,7 @@
         "person_phone": null,
         "address_text": "7991 Dustin Turnpike, Fallon City",
         "last_seen_text": "was staying at Birchgrove River Camp",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -32174,9 +32100,7 @@
         "person_phone": "(260) 555-0193",
         "address_text": "3037 Dustin Turnpike, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -32497,9 +32421,7 @@
         "person_phone": "(314) 555-0108",
         "address_text": "4536 Kimberly Brooks, Port Ellis",
         "last_seen_text": "was staying at Elmhaven RV Park",
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -32843,9 +32765,7 @@
         "person_phone": null,
         "address_text": "6708 Tyler View, Pinehollow",
         "last_seen_text": "last seen at work at Mapleridge Lumber Yard",
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -33588,9 +33508,7 @@
         "person_phone": "(337) 555-0104",
         "address_text": "4883 Ramsey Islands, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -33787,9 +33705,7 @@
         "person_phone": null,
         "address_text": "3848 Karen Dam, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -34035,9 +33951,7 @@
         "person_phone": "(309) 555-0100",
         "address_text": "610 Allen Manors, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -34509,9 +34423,7 @@
         "person_phone": "(323) 555-0141",
         "address_text": "7755 Allen Manors, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -34575,9 +34487,7 @@
         "person_phone": "(260) 555-0193",
         "address_text": "3037 Dustin Turnpike, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -34709,9 +34619,7 @@
         "person_phone": "(312) 555-0141",
         "address_text": "8078 Samantha Stravenue, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -34857,9 +34765,7 @@
         "person_phone": "(218) 555-0199",
         "address_text": "3210 Donna Rue, Elmhaven",
         "last_seen_text": "last seen at work at Cedarford Lumber Yard",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -35841,9 +35747,7 @@
         "person_phone": null,
         "address_text": "2727 Warner Via, Pinehollow",
         "last_seen_text": "last seen at school, Birchgrove Elementary School",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -35989,9 +35893,7 @@
         "person_phone": null,
         "address_text": "2727 Warner Via, Pinehollow",
         "last_seen_text": "last seen at school, Birchgrove Elementary School",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -36381,9 +36283,7 @@
         "person_phone": "(216) 555-0106",
         "address_text": "5274 John Common, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -36527,9 +36427,7 @@
         "person_phone": "(253) 555-0139",
         "address_text": "4004 Ramsey Islands, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -36893,9 +36791,7 @@
         "person_phone": "(903) 555-0103",
         "address_text": "2716 Thompson Path, Mapleridge",
         "last_seen_text": "last seen at work at Mapleridge Feed & Supply",
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -36959,10 +36855,7 @@
         "person_phone": "(215) 555-0166",
         "address_text": "1635 Thompson Path, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "insulin",
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -37028,9 +36921,7 @@
         "person_phone": "(239) 555-0119",
         "address_text": "2138 Karen Dam, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -37062,9 +36953,7 @@
         "person_phone": null,
         "address_text": "3810 Dustin Turnpike, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -37130,9 +37019,7 @@
         "person_phone": "(361) 555-0164",
         "address_text": "6003 Pena Fields, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -37379,9 +37266,7 @@
         "person_phone": null,
         "address_text": "2110 Marcus Spurs, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -38333,9 +38218,7 @@
         "person_phone": null,
         "address_text": "989 Martin Branch, Pinehollow",
         "last_seen_text": "last seen at school, Mapleridge Elementary School",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -38483,9 +38366,7 @@
         "person_phone": "(251) 555-0108",
         "address_text": "7224 Morris Shore, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -38989,9 +38870,7 @@
         "person_phone": "(469) 555-0111",
         "address_text": "7841 Kimberly Brooks, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -39055,9 +38934,7 @@
         "person_phone": "(209) 555-0130",
         "address_text": "7800 Terry Lake, Pinehollow",
         "last_seen_text": "last seen at work at Pinehollow Feed & Supply",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -39805,9 +39682,7 @@
         "person_phone": "(940) 555-0110",
         "address_text": "6546 Thompson Path, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -40175,9 +40050,7 @@
         "person_phone": "(940) 555-0197",
         "address_text": "9152 Hanna Canyon, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -40417,9 +40290,7 @@
         "person_phone": "(209) 555-0130",
         "address_text": "7800 Terry Lake, Pinehollow",
         "last_seen_text": "last seen at work at Pinehollow Feed & Supply",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -40515,9 +40386,7 @@
         "person_phone": null,
         "address_text": "5314 Ward Brook, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -40741,9 +40610,7 @@
         "person_phone": "(214) 555-0134",
         "address_text": "4000 Morris Shore, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -40791,10 +40658,7 @@
         "person_phone": "(313) 555-0173",
         "address_text": "9760 Johnston Hollow, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin",
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -40988,9 +40852,7 @@
         "person_phone": "(219) 555-0113",
         "address_text": "6425 Marcus Spurs, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -41772,9 +41634,7 @@
         "person_phone": null,
         "address_text": "9418 Pena Fields, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -41982,9 +41842,7 @@
         "person_phone": "(432) 555-0194",
         "address_text": "5761 Teresa Key, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -42418,9 +42276,7 @@
         "person_phone": "(252) 555-0151",
         "address_text": "5327 Perez Union, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -42520,9 +42376,7 @@
         "person_phone": "(308) 555-0132",
         "address_text": "7537 Rodney Drive, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -42732,9 +42586,7 @@
         "person_phone": "(309) 555-0100",
         "address_text": "610 Allen Manors, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -43142,9 +42994,7 @@
         "person_phone": "(940) 555-0197",
         "address_text": "9152 Hanna Canyon, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -43160,9 +43010,7 @@
         "person_phone": "(320) 555-0153",
         "address_text": "8168 Amy Locks, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -43746,10 +43594,7 @@
         "person_phone": "(215) 555-0166",
         "address_text": "1635 Thompson Path, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "insulin",
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -43879,9 +43724,7 @@
         "person_phone": "(619) 555-0143",
         "address_text": "2011 Martin Branch, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -44689,9 +44532,7 @@
         "person_phone": "(903) 555-0103",
         "address_text": "2716 Thompson Path, Mapleridge",
         "last_seen_text": "last seen at work at Mapleridge Feed & Supply",
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -45495,9 +45336,7 @@
         "person_phone": null,
         "address_text": "4628 John Common, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "dementia"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -45593,9 +45432,7 @@
         "person_phone": "(218) 555-0199",
         "address_text": "3210 Donna Rue, Elmhaven",
         "last_seen_text": "last seen at work at Cedarford Lumber Yard",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -46399,9 +46236,7 @@
         "person_phone": "(940) 555-0197",
         "address_text": "9152 Hanna Canyon, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -47145,9 +46980,7 @@
         "person_phone": "(219) 555-0185",
         "address_text": "5168 Warner Via, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -47197,9 +47030,7 @@
         "person_phone": "(314) 555-0167",
         "address_text": "6797 Dustin Turnpike, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -47519,9 +47350,7 @@
         "person_phone": "(320) 555-0153",
         "address_text": "8168 Amy Locks, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -47553,9 +47382,7 @@
         "person_phone": "(309) 555-0100",
         "address_text": "610 Allen Manors, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -47731,9 +47558,7 @@
         "person_phone": "(253) 555-0139",
         "address_text": "4004 Ramsey Islands, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -48631,9 +48456,7 @@
         "person_phone": "(323) 555-0141",
         "address_text": "7755 Allen Manors, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -48825,9 +48648,7 @@
         "person_phone": "(215) 555-0160",
         "address_text": "1439 Ward Brook, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -48891,9 +48712,7 @@
         "person_phone": null,
         "address_text": "8792 Terry Lake, Cedarford",
         "last_seen_text": "last seen at school, Cedarford Elementary School",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
