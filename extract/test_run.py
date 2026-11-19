@@ -253,30 +253,21 @@ def test_no_mentions_flag() -> None:
     assert "no_mentions" in record["extraction"]["flags"]
 
 
-def test_phone_both_roles_single_occurrence_cleared() -> None:
-    """If person_phone == reporter.phone and the number appears once in raw_text, person_phone is cleared."""
-    raw = {
-        "report_id": "r-900001",
-        "channel": "hotline",
-        "received_at": "2026-09-12T05:30:00-05:00",
-        "raw_text": "Caller, her dad, (334) 555-0123. Reporting Mia Cole, 54.",
-        "channel_fields": None,
-    }
-
+def _make_phone_fn(reporter_phone: str, person_phone: str, name: str = "Mia Cole", age_text: str = "54"):
     def fn(system: str, user: str, schema: dict) -> str:
         return json.dumps({
             "reporter": {
                 "name": None,
                 "relationship": "family",
                 "knows_person": True,
-                "phone": "(334) 555-0123",
+                "phone": reporter_phone,
             },
             "mentions": [{
-                "name": "Mia Cole",
+                "name": name,
                 "aliases": [],
-                "age_text": "54",
+                "age_text": age_text,
                 "sex": "unknown",
-                "person_phone": "(334) 555-0123",
+                "person_phone": person_phone,
                 "address_text": None,
                 "last_seen_text": None,
                 "needs": [],
@@ -284,19 +275,65 @@ def test_phone_both_roles_single_occurrence_cleared() -> None:
                 "description": None,
             }],
         })
+    return fn
 
-    fake = FakeClient(fn)
+
+def test_phone_both_roles_reporter_cue() -> None:
+    """'Caller' cue before phone → owner=reporter, person_phone cleared, flag ...:reporter."""
+    raw = {
+        "report_id": "r-900001",
+        "channel": "hotline",
+        "received_at": "2026-09-12T05:30:00-05:00",
+        "raw_text": "Caller, her dad, (334) 555-0123. Reporting Mia Cole, 54.",
+        "channel_fields": None,
+    }
+    fake = FakeClient(_make_phone_fn("(334) 555-0123", "(334) 555-0123"))
     cache = JsonlCache(None)
     record = extract_report(raw, fake, cache)
 
     assert record["mentions"][0]["person_phone"] is None
-    assert "phone_both_roles:m1" in record["extraction"]["flags"]
+    assert "phone_both_roles:m1:reporter" in record["extraction"]["flags"]
+
+
+def test_phone_both_roles_person_cue() -> None:
+    """'phone:' cue before the number → owner=person, reporter.phone cleared, person_phone kept."""
+    raw = {
+        "report_id": "r-900002",
+        "channel": "hotline",
+        "received_at": "2026-09-12T05:30:00-05:00",
+        "raw_text": "Name: Jose Durham\nPhone: (310) 555-0164\nStatus: missing",
+        "channel_fields": None,
+    }
+    fake = FakeClient(_make_phone_fn("(310) 555-0164", "(310) 555-0164", name="Jose Durham", age_text=None))
+    cache = JsonlCache(None)
+    record = extract_report(raw, fake, cache)
+
+    assert record["mentions"][0]["person_phone"] == "(310) 555-0164"
+    assert record["reporter"]["phone"] is None
+    assert "phone_both_roles:m1:person" in record["extraction"]["flags"]
+
+
+def test_phone_both_roles_unclear_cue() -> None:
+    """No recognisable cue near the phone → owner=unclear, person_phone cleared, flag ...:unclear."""
+    raw = {
+        "report_id": "r-900003",
+        "channel": "hotline",
+        "received_at": "2026-09-12T05:30:00-05:00",
+        "raw_text": "Mia Cole, 54, needs help (334) 555-0123",
+        "channel_fields": None,
+    }
+    fake = FakeClient(_make_phone_fn("(334) 555-0123", "(334) 555-0123"))
+    cache = JsonlCache(None)
+    record = extract_report(raw, fake, cache)
+
+    assert record["mentions"][0]["person_phone"] is None
+    assert "phone_both_roles:m1:unclear" in record["extraction"]["flags"]
 
 
 def test_phone_both_roles_repeated_occurrence_kept() -> None:
-    """If person_phone == reporter.phone but the number appears twice in raw_text, person_phone is kept."""
+    """Phone written twice in raw_text → guard skipped, both fields kept, no flag."""
     raw = {
-        "report_id": "r-900001",
+        "report_id": "r-900004",
         "channel": "hotline",
         "received_at": "2026-09-12T05:30:00-05:00",
         "raw_text": "RP=Ann Lee ph=(303) 555-0146. Ben Lee/12, her number: (303) 555-0146.",
@@ -331,6 +368,41 @@ def test_phone_both_roles_repeated_occurrence_kept() -> None:
 
     assert record["mentions"][0]["person_phone"] == "(303) 555-0146"
     assert not any(f.startswith("phone_both_roles") for f in record["extraction"]["flags"])
+
+
+def test_needs_ungrounded_dropped_and_flagged() -> None:
+    """LLM returns needs=['walker','insulin'] for text with 'walker' only → insulin dropped, flag set."""
+    raw = {
+        "report_id": "r-900005",
+        "channel": "hotline",
+        "received_at": "2026-09-12T05:30:00-05:00",
+        "raw_text": "Mia Cole uses a walker.",
+        "channel_fields": None,
+    }
+
+    def fn(system: str, user: str, schema: dict) -> str:
+        return json.dumps({
+            "reporter": {"name": None, "relationship": "unknown", "knows_person": False, "phone": None},
+            "mentions": [{
+                "name": "Mia Cole",
+                "aliases": [],
+                "age_text": None,
+                "sex": "unknown",
+                "person_phone": None,
+                "address_text": None,
+                "last_seen_text": None,
+                "needs": ["walker", "insulin"],
+                "claim": "missing",
+                "description": None,
+            }],
+        })
+
+    fake = FakeClient(fn)
+    cache = JsonlCache(None)
+    record = extract_report(raw, fake, cache)
+
+    assert record["mentions"][0]["needs"] == ["walker"]
+    assert "ungrounded:m1.needs" in record["extraction"]["flags"]
 
 
 def test_cache_key_differs_by_n_examples() -> None:

@@ -37,13 +37,13 @@ The fallback parser uses generic heuristics: capitalized-name runs for names, ag
 |---|---|
 | `llm_failed` | The LLM call failed or returned output that didn't match the schema, twice |
 | `schema_invalid` | The assembled record failed `report_record` validation, so the fallback record was used |
-| `ungrounded:<field>` | Extracted string not found in raw_text |
+| `ungrounded:<field>` | Extracted string not found in raw_text; for `ungrounded:m<i>.needs`, one or more needs values were not supported by any keyword in raw_text and were dropped |
 | `no_mentions` | No missing-person mentions found |
 | `empty_mention:m<i>` | Mention `i` has no usable fields |
 | `fallback` | Record produced by fallback parser |
 | `fallback_reporter_guess` | Reporter fields are defaults (relationship unknown, knows_person true), not extracted |
 | `fallback_phone_unassigned` | Phone found but not assigned to a person |
-| `phone_both_roles:m<i>` | The same phone, written once, was given as both the reporter's and the person's; person_phone was cleared |
+| `phone_both_roles:m<i>:<owner>` | The same phone, written once, was given as both the reporter's and the person's; ownership decided by words in the 40 chars before the phone: `person` keeps person_phone and clears reporter.phone, `reporter` clears person_phone, `unclear` clears person_phone |
 
 ## Reading measure output
 
