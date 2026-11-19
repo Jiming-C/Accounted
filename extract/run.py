@@ -14,7 +14,42 @@ import jsonschema
 from extract.fallback import fallback_parts
 from extract.llm import Client, QuotaExceeded, make_client
 from extract.prompt import LLM_SCHEMA, prompt_id, system_prompt, user_prompt
-from extract.schema import age_range, grounded, validate_record
+from extract.schema import age_range, grounded, map_needs, validate_record
+
+_PERSON_CUES = (
+    "her number", "his number", "her phone", "his phone", "her cell", "his cell",
+    "su número", "su numero", "su teléfono", "su telefono", "phone:",
+)
+_REPORTER_CUES = (
+    "callback", "call back", "cb ", "cb:", "call me", "contact", "reach me",
+    "dm or call", "ph=", "caller", "reported by", "rp ", "rp=",
+)
+
+
+def _phone_owner(raw_text: str, phone: str) -> str:
+    """'person', 'reporter' or 'unclear', from the 40 characters before the phone."""
+    i = raw_text.find(phone)
+    if i < 0:
+        return "unclear"
+    window = raw_text[max(0, i - 40):i].casefold()
+
+    has_person = any(c in window for c in _PERSON_CUES)
+    has_reporter = any(c in window for c in _REPORTER_CUES)
+
+    if has_person and not has_reporter:
+        return "person"
+    if has_reporter and not has_person:
+        return "reporter"
+
+    # Both or neither: pick the cue whose last occurrence is closest to the phone
+    last_person = max((window.rfind(c) for c in _PERSON_CUES), default=-1)
+    last_reporter = max((window.rfind(c) for c in _REPORTER_CUES), default=-1)
+
+    if last_person > last_reporter:
+        return "person"
+    if last_reporter > last_person:
+        return "reporter"
+    return "unclear"
 
 
 class JsonlCache:
@@ -219,10 +254,19 @@ def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache", n_e
         if len(grounded_aliases) < len(orig_aliases):
             m["aliases"] = grounded_aliases
             flags.append(f"ungrounded:m{i}.aliases")
+        # needs grounding: drop any value not supported by the raw_text
+        orig_needs = m.get("needs", [])
+        allowed_needs = map_needs([raw_text])
+        grounded_needs = [n for n in orig_needs if n in allowed_needs]
+        if len(grounded_needs) < len(orig_needs):
+            m["needs"] = grounded_needs
+            flags.append(f"ungrounded:m{i}.needs")
         mentions_no_ids.append(m)
 
     # Guard: a phone written exactly once can't serve double duty as both reporter's and person's.
     # If the text repeats the phone (e.g. two occurrences), leave it alone.
+    # Decide ownership by words in the 40 characters before the phone in raw_text.
+    reporter_phone_to_clear = False
     for i, m in enumerate(mentions_no_ids, start=1):
         phone = m.get("person_phone")
         if (
@@ -231,8 +275,18 @@ def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache", n_e
             and phone == reporter.get("phone")
             and raw_text.count(phone) == 1
         ):
-            m["person_phone"] = None
-            flags.append(f"phone_both_roles:m{i}")
+            owner = _phone_owner(raw_text, phone)
+            if owner == "person":
+                reporter_phone_to_clear = True
+                flags.append(f"phone_both_roles:m{i}:person")
+            elif owner == "reporter":
+                m["person_phone"] = None
+                flags.append(f"phone_both_roles:m{i}:reporter")
+            else:
+                m["person_phone"] = None
+                flags.append(f"phone_both_roles:m{i}:unclear")
+    if reporter_phone_to_clear:
+        reporter["phone"] = None
 
     # Step 4: build record
     record = _build_record(raw, reporter, mentions_no_ids, flags, "llm", client.name)
