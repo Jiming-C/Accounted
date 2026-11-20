@@ -53,7 +53,17 @@ jobs:
             echo "No tests yet."
           fi
 
-      # The scoreboard gate goes here once eval/ has a scoreboard (AGENTS.md section 6).
+      # The scoreboard gate (AGENTS.md section 6): run the matcher on the dev
+      # sets, post the numbers, and block the merge when wrong merges go up
+      # compared to eval/baseline_score.json.
+      - name: Scoreboard
+        id: scoreboard
+        if: hashFiles('eval/baseline_score.json') != ''
+        run: python -m eval.gate --comment out/gate/comment.md --base-ref "origin/$BASE_REF"
+
+      - name: Post scoreboard
+        if: always() && steps.scoreboard.outcome != 'skipped' && hashFiles('out/gate/comment.md') != ''
+        run: python3 .github/scripts/scoreboard_comment.py out/gate/comment.md
 
       - name: Merge
         if: steps.rules.outputs.decision == 'merge'
