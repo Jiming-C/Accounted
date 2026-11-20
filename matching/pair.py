@@ -53,7 +53,7 @@ from .normalize import (
 # Thresholds  (tune on dev sets; keep as named constants)
 # ---------------------------------------------------------------------------
 
-MERGE_THRESHOLD = 0.50   # score >= this -> merge
+MERGE_THRESHOLD = 0.45   # score >= this -> merge
 REVIEW_THRESHOLD = 0.25  # score >= this (and < MERGE_THRESHOLD) -> review
 
 # Score weights
