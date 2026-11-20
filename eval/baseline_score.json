@@ -1,0 +1,115 @@
+{
+  "about": "Matcher scoreboards on the dev sets in oracle mode. The scoreboard gate (eval/gate.py) blocks a PR whose wrong merges go above these. Refresh with: python -m eval.gate --write-baseline",
+  "system": "matcher",
+  "mode": "oracle",
+  "datasets": {
+    "dev-clean": {
+      "contract_version": "1.0",
+      "dataset": "dev-clean",
+      "system": "matcher",
+      "mode": "oracle",
+      "git_sha": "d62c36f",
+      "counts": {
+        "reports": 1590,
+        "mentions": 1772,
+        "true_people": 500,
+        "cases": 499
+      },
+      "wrong_merges": 4,
+      "wrong_merge_pairs": 21,
+      "missed_duplicate_pairs": 9,
+      "pairwise": {
+        "precision": 0.9925,
+        "recall": 0.9968,
+        "f1": 0.9947
+      },
+      "bcubed": {
+        "precision": 0.9957,
+        "recall": 0.9976,
+        "f1": 0.9967
+      },
+      "still_missing": {
+        "predicted": 87,
+        "true": 85,
+        "error": 2
+      },
+      "review_load": {
+        "open_items": 451,
+        "share_of_candidate_pairs": 0.0197
+      },
+      "extraction": null
+    },
+    "dev-messy": {
+      "contract_version": "1.0",
+      "dataset": "dev-messy",
+      "system": "matcher",
+      "mode": "oracle",
+      "git_sha": "d62c36f",
+      "counts": {
+        "reports": 1590,
+        "mentions": 1772,
+        "true_people": 500,
+        "cases": 834
+      },
+      "wrong_merges": 8,
+      "wrong_merge_pairs": 23,
+      "missed_duplicate_pairs": 986,
+      "pairwise": {
+        "precision": 0.9875,
+        "recall": 0.6481,
+        "f1": 0.7826
+      },
+      "bcubed": {
+        "precision": 0.9933,
+        "recall": 0.7439,
+        "f1": 0.8507
+      },
+      "still_missing": {
+        "predicted": 421,
+        "true": 85,
+        "error": 336
+      },
+      "review_load": {
+        "open_items": 1228,
+        "share_of_candidate_pairs": 0.0617
+      },
+      "extraction": null
+    },
+    "dev-very-messy": {
+      "contract_version": "1.0",
+      "dataset": "dev-very-messy",
+      "system": "matcher",
+      "mode": "oracle",
+      "git_sha": "d62c36f",
+      "counts": {
+        "reports": 1590,
+        "mentions": 1772,
+        "true_people": 500,
+        "cases": 1064
+      },
+      "wrong_merges": 5,
+      "wrong_merge_pairs": 14,
+      "missed_duplicate_pairs": 1513,
+      "pairwise": {
+        "precision": 0.9893,
+        "recall": 0.46,
+        "f1": 0.628
+      },
+      "bcubed": {
+        "precision": 0.9958,
+        "recall": 0.6053,
+        "f1": 0.753
+      },
+      "still_missing": {
+        "predicted": 650,
+        "true": 85,
+        "error": 565
+      },
+      "review_load": {
+        "open_items": 1989,
+        "share_of_candidate_pairs": 0.1068
+      },
+      "extraction": null
+    }
+  }
+}
