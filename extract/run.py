@@ -12,9 +12,44 @@ from typing import Optional
 import jsonschema
 
 from extract.fallback import fallback_parts
-from extract.llm import Client, make_client
-from extract.prompt import LLM_SCHEMA, PROMPT_VERSION, system_prompt, user_prompt
-from extract.schema import age_range, grounded, validate_record
+from extract.llm import Client, QuotaExceeded, make_client
+from extract.prompt import LLM_SCHEMA, prompt_id, system_prompt, user_prompt
+from extract.schema import age_range, grounded, map_needs, validate_record
+
+_PERSON_CUES = (
+    "her number", "his number", "her phone", "his phone", "her cell", "his cell",
+    "su número", "su numero", "su teléfono", "su telefono", "phone:",
+)
+_REPORTER_CUES = (
+    "callback", "call back", "cb ", "cb:", "call me", "contact", "reach me",
+    "dm or call", "ph=", "caller", "reported by", "rp ", "rp=",
+)
+
+
+def _phone_owner(raw_text: str, phone: str) -> str:
+    """'person', 'reporter' or 'unclear', from the 40 characters before the phone."""
+    i = raw_text.find(phone)
+    if i < 0:
+        return "unclear"
+    window = raw_text[max(0, i - 40):i].casefold()
+
+    has_person = any(c in window for c in _PERSON_CUES)
+    has_reporter = any(c in window for c in _REPORTER_CUES)
+
+    if has_person and not has_reporter:
+        return "person"
+    if has_reporter and not has_person:
+        return "reporter"
+
+    # Both or neither: pick the cue whose last occurrence is closest to the phone
+    last_person = max((window.rfind(c) for c in _PERSON_CUES), default=-1)
+    last_reporter = max((window.rfind(c) for c in _REPORTER_CUES), default=-1)
+
+    if last_person > last_reporter:
+        return "person"
+    if last_reporter > last_person:
+        return "reporter"
+    return "unclear"
 
 
 class JsonlCache:
@@ -46,9 +81,9 @@ class JsonlCache:
                 fh.write(json.dumps({"key": key, "response": response}, ensure_ascii=False) + "\n")
 
 
-def cache_key(client_name: str, raw: dict) -> str:
+def cache_key(client_name: str, raw: dict, n_examples: int = 4) -> str:
     payload = json.dumps(
-        [client_name, PROMPT_VERSION, raw["channel"], raw["raw_text"], raw.get("channel_fields")],
+        [client_name, prompt_id(n_examples), raw["channel"], raw["raw_text"], raw.get("channel_fields")],
         ensure_ascii=False,
         sort_keys=True,
     )
@@ -131,8 +166,8 @@ def _apply_no_mentions_and_empty_flags(record: dict) -> None:
                 flags.append(flag)
 
 
-def _llm_call(client: Client, raw: dict) -> str:
-    return client.complete(system_prompt(), user_prompt(raw), LLM_SCHEMA)
+def _llm_call(client: Client, raw: dict, n_examples: int = 4) -> str:
+    return client.complete(system_prompt(n_examples), user_prompt(raw), LLM_SCHEMA)
 
 
 def _try_parse_and_validate(response: str) -> Optional[dict]:
@@ -148,7 +183,7 @@ def _try_parse_and_validate(response: str) -> Optional[dict]:
     return obj
 
 
-def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache") -> dict:  # noqa: F821
+def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache", n_examples: int = 4) -> dict:  # noqa: F821
     flags: list[str] = []
 
     # Step 1: no client → fallback
@@ -156,7 +191,7 @@ def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache") -> 
         return _make_fallback_record(raw, [])
 
     # Step 2: try LLM (with one retry)
-    key = cache_key(client.name, raw)
+    key = cache_key(client.name, raw, n_examples)
     response = cache.get(key)
     parsed: Optional[dict] = None
 
@@ -168,8 +203,10 @@ def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache") -> 
     if parsed is None:
         # first attempt
         try:
-            response = _llm_call(client, raw)
+            response = _llm_call(client, raw, n_examples)
             parsed = _try_parse_and_validate(response)
+        except QuotaExceeded:
+            raise
         except Exception:
             parsed = None
             response = None
@@ -177,8 +214,10 @@ def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache") -> 
         if parsed is None:
             # one retry
             try:
-                response = _llm_call(client, raw)
+                response = _llm_call(client, raw, n_examples)
                 parsed = _try_parse_and_validate(response)
+            except QuotaExceeded:
+                raise
             except Exception:
                 parsed = None
                 response = None
@@ -215,7 +254,39 @@ def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache") -> 
         if len(grounded_aliases) < len(orig_aliases):
             m["aliases"] = grounded_aliases
             flags.append(f"ungrounded:m{i}.aliases")
+        # needs grounding: drop any value not supported by the raw_text
+        orig_needs = m.get("needs", [])
+        allowed_needs = map_needs([raw_text])
+        grounded_needs = [n for n in orig_needs if n in allowed_needs]
+        if len(grounded_needs) < len(orig_needs):
+            m["needs"] = grounded_needs
+            flags.append(f"ungrounded:m{i}.needs")
         mentions_no_ids.append(m)
+
+    # Guard: a phone written exactly once can't serve double duty as both reporter's and person's.
+    # If the text repeats the phone (e.g. two occurrences), leave it alone.
+    # Decide ownership by words in the 40 characters before the phone in raw_text.
+    reporter_phone_to_clear = False
+    for i, m in enumerate(mentions_no_ids, start=1):
+        phone = m.get("person_phone")
+        if (
+            isinstance(phone, str)
+            and phone
+            and phone == reporter.get("phone")
+            and raw_text.count(phone) == 1
+        ):
+            owner = _phone_owner(raw_text, phone)
+            if owner == "person":
+                reporter_phone_to_clear = True
+                flags.append(f"phone_both_roles:m{i}:person")
+            elif owner == "reporter":
+                m["person_phone"] = None
+                flags.append(f"phone_both_roles:m{i}:reporter")
+            else:
+                m["person_phone"] = None
+                flags.append(f"phone_both_roles:m{i}:unclear")
+    if reporter_phone_to_clear:
+        reporter["phone"] = None
 
     # Step 4: build record
     record = _build_record(raw, reporter, mentions_no_ids, flags, "llm", client.name)
@@ -245,9 +316,10 @@ def extract_dataset(
     client: Optional[Client],
     cache: "JsonlCache",
     limit: Optional[int] = None,
+    n_examples: int = 4,
 ) -> list[dict]:
     subset = reports[:limit] if limit is not None else reports
-    return [extract_report(raw, client, cache) for raw in subset]
+    return [extract_report(raw, client, cache, n_examples) for raw in subset]
 
 
 def main(argv=None) -> None:
@@ -261,6 +333,7 @@ def main(argv=None) -> None:
         help='ollama:<model> or "fallback"',
     )
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--examples", type=int, default=4)
     parser.add_argument("--out", default=None)
     args = parser.parse_args(argv)
 
@@ -284,8 +357,19 @@ def main(argv=None) -> None:
     start = time.time()
     records = []
     subset = reports[: args.limit] if args.limit is not None else reports
-    for raw in subset:
-        records.append(extract_report(raw, client, cache))
+    try:
+        for raw in subset:
+            records.append(extract_report(raw, client, cache, args.examples))
+    except QuotaExceeded:
+        with out_path.open("w", encoding="utf-8") as fh:
+            for rec in records:
+                fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        print(
+            f"Stopped: token quota reached after {len(records)} reports. "
+            "Finished responses are cached; rerun later or use --client ollama:<model>.",
+            file=sys.stderr,
+        )
+        sys.exit(2)
     elapsed = time.time() - start
 
     with out_path.open("w", encoding="utf-8") as fh:
@@ -305,6 +389,8 @@ def main(argv=None) -> None:
     avg_secs = elapsed / n_total if n_total else 0.0
     print(f"Reports: {n_total}  LLM: {n_llm}  Fallback: {n_fallback}")
     print(f"Avg seconds/report: {avg_secs:.3f}")
+    if getattr(client, "tokens_used", None) is not None:
+        print(f"Tokens used: {client.tokens_used}  calls: {client.calls}")
     print("Top flag prefixes:")
     for prefix, count in flag_prefix_counts.most_common(10):
         print(f"  {prefix}: {count}")

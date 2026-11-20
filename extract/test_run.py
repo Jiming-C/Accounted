@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from extract.llm import FakeClient
+from extract.llm import FakeClient, QuotaExceeded
 from extract.measure import measure
 from extract.prompt import LLM_SCHEMA, user_prompt
-from extract.run import JsonlCache, extract_dataset, extract_report
+from extract.run import JsonlCache, cache_key, extract_dataset, extract_report
 from extract.schema import age_range, validate_record
 
 # ---------------------------------------------------------------------------
@@ -251,3 +251,208 @@ def test_no_mentions_flag() -> None:
     record = extract_report(raw, fake, cache)
 
     assert "no_mentions" in record["extraction"]["flags"]
+
+
+def _make_phone_fn(reporter_phone: str, person_phone: str, name: str = "Mia Cole", age_text: str = "54"):
+    def fn(system: str, user: str, schema: dict) -> str:
+        return json.dumps({
+            "reporter": {
+                "name": None,
+                "relationship": "family",
+                "knows_person": True,
+                "phone": reporter_phone,
+            },
+            "mentions": [{
+                "name": name,
+                "aliases": [],
+                "age_text": age_text,
+                "sex": "unknown",
+                "person_phone": person_phone,
+                "address_text": None,
+                "last_seen_text": None,
+                "needs": [],
+                "claim": "missing",
+                "description": None,
+            }],
+        })
+    return fn
+
+
+def test_phone_both_roles_reporter_cue() -> None:
+    """'Caller' cue before phone → owner=reporter, person_phone cleared, flag ...:reporter."""
+    raw = {
+        "report_id": "r-900001",
+        "channel": "hotline",
+        "received_at": "2026-09-12T05:30:00-05:00",
+        "raw_text": "Caller, her dad, (334) 555-0123. Reporting Mia Cole, 54.",
+        "channel_fields": None,
+    }
+    fake = FakeClient(_make_phone_fn("(334) 555-0123", "(334) 555-0123"))
+    cache = JsonlCache(None)
+    record = extract_report(raw, fake, cache)
+
+    assert record["mentions"][0]["person_phone"] is None
+    assert "phone_both_roles:m1:reporter" in record["extraction"]["flags"]
+
+
+def test_phone_both_roles_person_cue() -> None:
+    """'phone:' cue before the number → owner=person, reporter.phone cleared, person_phone kept."""
+    raw = {
+        "report_id": "r-900002",
+        "channel": "hotline",
+        "received_at": "2026-09-12T05:30:00-05:00",
+        "raw_text": "Name: Jose Durham\nPhone: (310) 555-0164\nStatus: missing",
+        "channel_fields": None,
+    }
+    fake = FakeClient(_make_phone_fn("(310) 555-0164", "(310) 555-0164", name="Jose Durham", age_text=None))
+    cache = JsonlCache(None)
+    record = extract_report(raw, fake, cache)
+
+    assert record["mentions"][0]["person_phone"] == "(310) 555-0164"
+    assert record["reporter"]["phone"] is None
+    assert "phone_both_roles:m1:person" in record["extraction"]["flags"]
+
+
+def test_phone_both_roles_unclear_cue() -> None:
+    """No recognisable cue near the phone → owner=unclear, person_phone cleared, flag ...:unclear."""
+    raw = {
+        "report_id": "r-900003",
+        "channel": "hotline",
+        "received_at": "2026-09-12T05:30:00-05:00",
+        "raw_text": "Mia Cole, 54, needs help (334) 555-0123",
+        "channel_fields": None,
+    }
+    fake = FakeClient(_make_phone_fn("(334) 555-0123", "(334) 555-0123"))
+    cache = JsonlCache(None)
+    record = extract_report(raw, fake, cache)
+
+    assert record["mentions"][0]["person_phone"] is None
+    assert "phone_both_roles:m1:unclear" in record["extraction"]["flags"]
+
+
+def test_phone_both_roles_repeated_occurrence_kept() -> None:
+    """Phone written twice in raw_text → guard skipped, both fields kept, no flag."""
+    raw = {
+        "report_id": "r-900004",
+        "channel": "hotline",
+        "received_at": "2026-09-12T05:30:00-05:00",
+        "raw_text": "RP=Ann Lee ph=(303) 555-0146. Ben Lee/12, her number: (303) 555-0146.",
+        "channel_fields": None,
+    }
+
+    def fn(system: str, user: str, schema: dict) -> str:
+        return json.dumps({
+            "reporter": {
+                "name": "Ann Lee",
+                "relationship": "family",
+                "knows_person": True,
+                "phone": "(303) 555-0146",
+            },
+            "mentions": [{
+                "name": "Ben Lee",
+                "aliases": [],
+                "age_text": "12",
+                "sex": "unknown",
+                "person_phone": "(303) 555-0146",
+                "address_text": None,
+                "last_seen_text": None,
+                "needs": [],
+                "claim": "missing",
+                "description": None,
+            }],
+        })
+
+    fake = FakeClient(fn)
+    cache = JsonlCache(None)
+    record = extract_report(raw, fake, cache)
+
+    assert record["mentions"][0]["person_phone"] == "(303) 555-0146"
+    assert not any(f.startswith("phone_both_roles") for f in record["extraction"]["flags"])
+
+
+def test_needs_ungrounded_dropped_and_flagged() -> None:
+    """LLM returns needs=['walker','insulin'] for text with 'walker' only → insulin dropped, flag set."""
+    raw = {
+        "report_id": "r-900005",
+        "channel": "hotline",
+        "received_at": "2026-09-12T05:30:00-05:00",
+        "raw_text": "Mia Cole uses a walker.",
+        "channel_fields": None,
+    }
+
+    def fn(system: str, user: str, schema: dict) -> str:
+        return json.dumps({
+            "reporter": {"name": None, "relationship": "unknown", "knows_person": False, "phone": None},
+            "mentions": [{
+                "name": "Mia Cole",
+                "aliases": [],
+                "age_text": None,
+                "sex": "unknown",
+                "person_phone": None,
+                "address_text": None,
+                "last_seen_text": None,
+                "needs": ["walker", "insulin"],
+                "claim": "missing",
+                "description": None,
+            }],
+        })
+
+    fake = FakeClient(fn)
+    cache = JsonlCache(None)
+    record = extract_report(raw, fake, cache)
+
+    assert record["mentions"][0]["needs"] == ["walker"]
+    assert "ungrounded:m1.needs" in record["extraction"]["flags"]
+
+
+def test_cache_key_differs_by_n_examples() -> None:
+    """cache_key with n_examples=1 must differ from n_examples=4."""
+    reports = _load_reports()
+    raw = reports[0]
+    key1 = cache_key("fake", raw, n_examples=1)
+    key4 = cache_key("fake", raw, n_examples=4)
+    assert key1 != key4
+
+
+def test_fake_client_n_examples_1_no_sheet_in_system_prompt() -> None:
+    """With n_examples=1, the system prompt passed to the fake must not contain the sheet raw_text."""
+    from extract.schema import CONTRACTS
+    import json as _json
+
+    sheet_raw = _json.loads(
+        (CONTRACTS / "examples" / "raw_report_sheet.json").read_text(encoding="utf-8")
+    )
+    sheet_text = sheet_raw["raw_text"]
+
+    reports = _load_reports()
+    raw = reports[0]
+    seen_system: list[str] = []
+
+    def capture_fn(system: str, user: str, schema: dict) -> str:
+        seen_system.append(system)
+        return _json.dumps({
+            "reporter": {"name": None, "relationship": "unknown", "knows_person": False, "phone": None},
+            "mentions": [],
+        })
+
+    fake = FakeClient(capture_fn)
+    cache = JsonlCache(None)
+    extract_report(raw, fake, cache, n_examples=1)
+
+    assert seen_system, "FakeClient was never called"
+    assert sheet_text not in seen_system[0]
+
+
+def test_quota_exceeded_propagates_from_extract_report() -> None:
+    """A FakeClient whose fn raises QuotaExceeded makes extract_report re-raise it, not return a fallback."""
+    reports = _load_reports()
+    raw = reports[0]
+
+    def quota_fn(system: str, user: str, schema: dict) -> str:
+        raise QuotaExceeded("x")
+
+    fake = FakeClient(quota_fn)
+    cache = JsonlCache(None)
+
+    with pytest.raises(QuotaExceeded):
+        extract_report(raw, fake, cache)

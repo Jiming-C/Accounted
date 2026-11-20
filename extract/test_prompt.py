@@ -6,7 +6,7 @@ import json
 import jsonschema
 import pytest
 
-from extract.prompt import LLM_SCHEMA, _reduce_record, system_prompt, user_prompt
+from extract.prompt import LLM_SCHEMA, PROMPT_VERSION, _reduce_record, prompt_id, system_prompt, user_prompt
 from extract.schema import CONTRACTS
 
 _CHANNELS = ("hotline", "sheet", "social", "211")
@@ -41,6 +41,19 @@ def test_system_prompt_contains_all_raw_texts():
         )
 
 
+def test_system_prompt_zero_examples_no_examples_section():
+    prompt = system_prompt(0)
+    assert "Examples:" not in prompt
+
+
+def test_system_prompt_one_example_has_hotline_not_sheet():
+    hotline_text = _load_raw("hotline")["raw_text"]
+    sheet_text = _load_raw("sheet")["raw_text"]
+    prompt = system_prompt(1)
+    assert hotline_text in prompt
+    assert sheet_text not in prompt
+
+
 def test_user_prompt_includes_channel_and_raw_text():
     raw = _load_raw("hotline")  # channel_fields is null
     result = user_prompt(raw)
@@ -59,3 +72,9 @@ def test_user_prompt_includes_fields_when_set():
     result = user_prompt(raw)
     assert "Fields:" in result
     assert raw["raw_text"] in result
+
+
+def test_system_prompt_phone_rules_and_version():
+    prompt = system_prompt()
+    assert "A wrong person_phone is worse than a missing one" in prompt
+    assert PROMPT_VERSION == "v2"

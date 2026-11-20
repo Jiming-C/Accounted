@@ -5,7 +5,7 @@ import json
 
 from extract.schema import CONTRACTS, NEEDS
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 
 # JSON schema for what the LLM returns.
 LLM_SCHEMA: dict = {
@@ -116,7 +116,14 @@ def _load_example(channel: str) -> tuple[dict, dict]:
     return raw, _reduce_record(record)
 
 
-def system_prompt() -> str:
+_EXAMPLE_CHANNELS = ("hotline", "sheet", "social", "211")
+
+
+def prompt_id(n_examples: int = 4) -> str:
+    return f"{PROMPT_VERSION}-ex{n_examples}"
+
+
+def system_prompt(n_examples: int = 4) -> str:
     lines: list[str] = []
     lines.append(
         "You extract missing-person information from disaster-relief reports and return JSON."
@@ -132,9 +139,25 @@ def system_prompt() -> str:
         "and accents. Never correct, translate or complete a value. Use null when the report "
         "doesn't say."
     )
+    lines.append("- Phones: decide whose each phone is before filling any phone field.")
     lines.append(
-        "- person_phone is the missing person's own phone number. Never put the reporter's or "
-        "caller's phone there; that goes in reporter.phone."
+        "  - reporter.phone: a phone written next to the reporter or caller, or labeled as theirs:"
+        " after the reporter's name, 'callback', 'cb', 'contact', 'call me', 'reach me at', or in"
+        " a 'Reported by'/'Contact' field."
+    )
+    lines.append(
+        "  - person_phone: only a phone the text ties to the missing person: 'her number',"
+        " 'his cell', 'su número', a Phone field in that person's row, or a phone written right"
+        " after that person's details with nothing linking it to the reporter."
+    )
+    lines.append(
+        "  - If a phone could belong to either, or the text doesn't say, put it in reporter.phone"
+        " when it sits next to the reporter, otherwise leave person_phone null."
+        " A wrong person_phone is worse than a missing one."
+    )
+    lines.append(
+        "  - Never copy the same phone into both reporter.phone and person_phone unless the text"
+        " says the person can be reached at the reporter's number."
     )
     lines.append(
         "- address_text is where the person lives. last_seen_text is where they were last seen "
@@ -152,16 +175,18 @@ def system_prompt() -> str:
         f"- needs: only values from the allowed list: {list(NEEDS)}. "
         "Anything else useful goes in description."
     )
-    lines.append("")
-    lines.append("Examples:")
 
-    for channel in ("hotline", "sheet", "social", "211"):
-        raw, reduced = _load_example(channel)
+    channels = _EXAMPLE_CHANNELS[:n_examples]
+    if channels:
         lines.append("")
-        lines.append(f"Channel: {raw['channel']}")
-        lines.append(f"Report:\n{raw['raw_text']}")
-        lines.append("Output:")
-        lines.append(json.dumps(reduced, indent=2, ensure_ascii=False))
+        lines.append("Examples:")
+        for channel in channels:
+            raw, reduced = _load_example(channel)
+            lines.append("")
+            lines.append(f"Channel: {raw['channel']}")
+            lines.append(f"Report:\n{raw['raw_text']}")
+            lines.append("Output:")
+            lines.append(json.dumps(reduced, indent=2, ensure_ascii=False))
 
     return "\n".join(lines)
 

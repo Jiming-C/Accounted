@@ -47,15 +47,14 @@ export function buildDataset(
   };
 }
 
-// A case stays on the list until a person confirms it safe: the system never
-// closes a case on its own, so pending_confirmation still counts.
+// Same rule as still_missing.predicted in contracts/scoreboard.schema.json:
+// missing plus needs_rescue. Pending cases are returned apart, not counted.
 export function countStillMissing(cases: Case[]): { total: number; pending: number } {
   let total = 0;
   let pending = 0;
   for (const c of cases) {
-    if (c.status === "confirmed_safe") continue;
-    total += 1;
-    if (c.status === "pending_confirmation") pending += 1;
+    if (c.status === "missing" || c.status === "needs_rescue") total += 1;
+    else if (c.status === "pending_confirmation") pending += 1;
   }
   return { total, pending };
 }

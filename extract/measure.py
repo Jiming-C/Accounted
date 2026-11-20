@@ -11,6 +11,12 @@ from extract.schema import age_range
 
 FIELDS = ("name", "age", "age_text", "person_phone", "address_text", "last_seen_text", "needs", "claim")
 REPORTER_FIELDS = ("name", "relationship", "knows_person", "phone")
+CONTAINED_FIELDS = ("name", "age_text", "address_text", "last_seen_text")
+
+
+def _contains(p: str, t: str) -> bool:
+    """True when both are non-empty strings and one casefold-contains the other."""
+    return bool(p and t and (p.casefold() in t.casefold() or t.casefold() in p.casefold()))
 
 
 def align(
@@ -35,6 +41,8 @@ def align(
         t_name = t["stated"].get("name")
         if p_name is not None and t_name is not None and p_name.casefold() == t_name.casefold():
             s += 2
+        elif p_name is not None and t_name is not None and _contains(p_name, t_name):
+            s += 1
         p_phone = p.get("person_phone")
         t_phone = t["stated"].get("person_phone")
         if p_phone is not None and t_phone is not None and p_phone == t_phone:
@@ -77,6 +85,33 @@ def align(
     return pairs, unmatched_pred, unmatched_true
 
 
+def mention_id_map(records: list[dict], answer_key: dict) -> dict[str, str | None]:
+    """Extracted mention_id -> answer-key mention id "<report_id>#<n>", using align().
+    Extracted mentions with no partner (spurious) map to None. Answer-key mentions with no
+    partner are simply absent from the values. Reports with no answer-key mentions map all
+    their mentions to None."""
+    true_by_report: dict[str, list[dict]] = defaultdict(list)
+    for m in answer_key.get("mentions", []):
+        true_by_report[m["report_id"]].append(m)
+    for rid in true_by_report:
+        true_by_report[rid].sort(key=lambda x: x["n"])
+
+    result: dict[str, str | None] = {}
+    for record in records:
+        pred_mentions = record.get("mentions", [])
+        true_list = true_by_report.get(record["report_id"], [])
+        pairs, unmatched_pred, _ = align(pred_mentions, true_list)
+        for pi, ti in pairs:
+            mid = pred_mentions[pi].get("mention_id")
+            if mid is not None:
+                result[mid] = f'{true_list[ti]["report_id"]}#{true_list[ti]["n"]}'
+        for pi in unmatched_pred:
+            mid = pred_mentions[pi].get("mention_id")
+            if mid is not None:
+                result[mid] = None
+    return result
+
+
 def _field_correct(field: str, pred_mention: dict, true_stated: dict) -> bool:
     """Check if a field is correct for a matched pair."""
     if field == "age":
@@ -94,7 +129,10 @@ def _field_correct(field: str, pred_mention: dict, true_stated: dict) -> bool:
 
 
 def _empty_field_stats() -> dict:
-    return {f: {"correct": 0, "total": 0, "nonnull_correct": 0, "nonnull_total": 0} for f in FIELDS}
+    base = {f: {"correct": 0, "total": 0, "nonnull_correct": 0, "nonnull_total": 0} for f in FIELDS}
+    for f in CONTAINED_FIELDS:
+        base[f]["contained_correct"] = 0
+    return base
 
 
 def _empty_reporter_stats() -> dict:
@@ -120,6 +158,11 @@ def _accumulate_pair(
         if tv_nonnull:
             field_stats[field]["nonnull_correct"] += int(correct)
             field_stats[field]["nonnull_total"] += 1
+        # contained metric for selected fields
+        if field in CONTAINED_FIELDS and tv_nonnull:
+            pv = pred_mention.get(field)
+            tv = true_stated.get(field)
+            field_stats[field]["contained_correct"] += int(pv == tv or _contains(pv or "", tv or ""))
 
 
 def _finalize_field_stats(field_stats: dict, n_aligned: int) -> dict:
@@ -133,7 +176,11 @@ def _finalize_field_stats(field_stats: dict, n_aligned: int) -> dict:
             recall_nonnull = round(s["nonnull_correct"] / s["nonnull_total"], 4)
         else:
             recall_nonnull = None
-        result[field] = {"accuracy": accuracy, "recall_nonnull": recall_nonnull, "n": s["total"]}
+        if field in CONTAINED_FIELDS and s["nonnull_total"] > 0:
+            contained_nonnull = round(s["contained_correct"] / s["nonnull_total"], 4)
+        else:
+            contained_nonnull = None
+        result[field] = {"accuracy": accuracy, "recall_nonnull": recall_nonnull, "contained_nonnull": contained_nonnull, "n": s["total"]}
     return result
 
 
@@ -159,7 +206,7 @@ def _accumulate_reporter(reporter_stats: dict, pred_reporter: dict, true_reporte
         correct = pv == tv
         reporter_stats[field]["correct"] += int(correct)
         reporter_stats[field]["total"] += 1
-        if tv is not None and tv is not False and tv != []:
+        if tv is not None:
             reporter_stats[field]["nonnull_correct"] += int(correct)
             reporter_stats[field]["nonnull_total"] += 1
 
@@ -300,6 +347,7 @@ def main(argv=None) -> None:
     parser.add_argument("--records", required=True, help="Path to records.jsonl")
     parser.add_argument("--out", default=None, help="Write JSON result here")
     parser.add_argument("--only-records", action="store_true", help="Score only reports that have a record")
+    parser.add_argument("--id-map", default=None, metavar="PATH", help="Write mention_id_map JSON here")
     args = parser.parse_args(argv)
 
     dataset_dir = Path(args.dataset)
@@ -317,14 +365,15 @@ def main(argv=None) -> None:
     result = measure(records, answer_key, only_records=args.only_records)
 
     # Print table
-    print(f"{'Field':<20} {'accuracy':>10} {'recall_nn':>10}  {'llm_acc':>10} {'llm_rnn':>10}  {'fb_acc':>10} {'fb_rnn':>10}")
-    print("-" * 90)
+    print(f"{'Field':<20} {'accuracy':>10} {'recall_nn':>10} {'contained':>10}  {'llm_acc':>10} {'llm_rnn':>10}  {'fb_acc':>10} {'fb_rnn':>10}")
+    print("-" * 100)
     llm_fields = result.get("by_method", {}).get("llm", {}).get("fields", {})
     fb_fields = result.get("by_method", {}).get("fallback", {}).get("fields", {})
     for field in FIELDS:
         overall_f = result["fields"].get(field, {})
         acc = overall_f.get("accuracy")
         rnn = overall_f.get("recall_nonnull")
+        contained = overall_f.get("contained_nonnull")
         llm_acc = llm_fields.get(field, {}).get("accuracy")
         llm_rnn = llm_fields.get(field, {}).get("recall_nonnull")
         fb_acc = fb_fields.get(field, {}).get("accuracy")
@@ -333,7 +382,7 @@ def main(argv=None) -> None:
         def fmt(v):
             return f"{v:.4f}" if v is not None else "     -"
 
-        print(f"{field:<20} {fmt(acc):>10} {fmt(rnn):>10}  {fmt(llm_acc):>10} {fmt(llm_rnn):>10}  {fmt(fb_acc):>10} {fmt(fb_rnn):>10}")
+        print(f"{field:<20} {fmt(acc):>10} {fmt(rnn):>10} {fmt(contained):>10}  {fmt(llm_acc):>10} {fmt(llm_rnn):>10}  {fmt(fb_acc):>10} {fmt(fb_rnn):>10}")
 
     m = result["mentions"]
     print(f"\nMentions: true={m['true']} predicted={m['predicted']} aligned={m['aligned']} missed={m['missed']} spurious={m['spurious']}")
@@ -344,6 +393,17 @@ def main(argv=None) -> None:
         with out_path.open("w", encoding="utf-8") as fh:
             json.dump(result, fh, indent=2, ensure_ascii=False)
         print(f"JSON written to {out_path}")
+
+    if args.id_map:
+        id_map = mention_id_map(records, answer_key)
+        id_map_path = Path(args.id_map)
+        id_map_path.parent.mkdir(parents=True, exist_ok=True)
+        with id_map_path.open("w", encoding="utf-8") as fh:
+            json.dump(id_map, fh, indent=2, sort_keys=True, ensure_ascii=False)
+        total = len(id_map)
+        none_count = sum(1 for v in id_map.values() if v is None)
+        differ_count = sum(1 for k, v in id_map.items() if v is not None and k != v)
+        print(f"id-map: {total} mentions mapped, {none_count} spurious (None), {differ_count} id differs from mapped")
 
 
 if __name__ == "__main__":

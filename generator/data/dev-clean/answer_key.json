@@ -6069,7 +6069,7 @@
       "report_id": "r-000002",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -6078,7 +6078,7 @@
       "report_id": "r-000003",
       "stated": {
         "name": "Dulce Almaraz",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(214) 555-0146"
       }
@@ -6087,7 +6087,7 @@
       "report_id": "r-000004",
       "stated": {
         "name": "Julio César Alva",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(319) 555-0160"
       }
@@ -6096,7 +6096,7 @@
       "report_id": "r-000005",
       "stated": {
         "name": "Martha Vargas",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -6114,8 +6114,8 @@
       "report_id": "r-000007",
       "stated": {
         "name": "Ryan Cook",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -6123,8 +6123,8 @@
       "report_id": "r-000008",
       "stated": {
         "name": "Jennifer Jones",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(682) 555-0113"
       }
     },
@@ -6150,7 +6150,7 @@
       "report_id": "r-000011",
       "stated": {
         "name": "Delia Muro",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(215) 555-0119"
       }
@@ -6177,7 +6177,7 @@
       "report_id": "r-000014",
       "stated": {
         "name": null,
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -6186,8 +6186,8 @@
       "report_id": "r-000015",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -6195,7 +6195,7 @@
       "report_id": "r-000016",
       "stated": {
         "name": "Shelby Eaton",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -6294,7 +6294,7 @@
       "report_id": "r-000027",
       "stated": {
         "name": "Estela Menchaca",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(380) 555-0137"
       }
@@ -6321,7 +6321,7 @@
       "report_id": "r-000030",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -6339,7 +6339,7 @@
       "report_id": "r-000032",
       "stated": {
         "name": "Julio Pacheco",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(760) 555-0158"
       }
@@ -6366,7 +6366,7 @@
       "report_id": "r-000035",
       "stated": {
         "name": "Bernardo Carrera",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -6402,7 +6402,7 @@
       "report_id": "r-000039",
       "stated": {
         "name": "Aldonza Gastélum",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(203) 555-0161"
       }
@@ -6447,7 +6447,7 @@
       "report_id": "r-000044",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -6483,7 +6483,7 @@
       "report_id": "r-000048",
       "stated": {
         "name": null,
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -6492,7 +6492,7 @@
       "report_id": "r-000049",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(301) 555-0130"
       }
@@ -6555,7 +6555,7 @@
       "report_id": "r-000056",
       "stated": {
         "name": "Rebecca Ramirez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(207) 555-0187"
       }
@@ -6564,7 +6564,7 @@
       "report_id": "r-000057",
       "stated": {
         "name": "Andrea Powell",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -6600,7 +6600,7 @@
       "report_id": "r-000061",
       "stated": {
         "name": "Noemí Bonilla",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -6609,7 +6609,7 @@
       "report_id": "r-000062",
       "stated": {
         "name": "Ashley Murphy",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -6618,7 +6618,7 @@
       "report_id": "r-000063",
       "stated": {
         "name": "Luke Jones",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -6636,7 +6636,7 @@
       "report_id": "r-000065",
       "stated": {
         "name": null,
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(310) 555-0164"
       }
@@ -6753,7 +6753,7 @@
       "report_id": "r-000078",
       "stated": {
         "name": "Diana Pratt",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(323) 555-0119"
       }
@@ -6798,7 +6798,7 @@
       "report_id": "r-000083",
       "stated": {
         "name": "Homero Bétancourt",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -6861,7 +6861,7 @@
       "report_id": "r-000090",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -6870,7 +6870,7 @@
       "report_id": "r-000091",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(305) 555-0143"
       }
@@ -6897,8 +6897,8 @@
       "report_id": "r-000094",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(231) 555-0151"
       }
     },
@@ -6942,7 +6942,7 @@
       "report_id": "r-000099",
       "stated": {
         "name": "Jacqueline Elliott",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -6960,7 +6960,7 @@
       "report_id": "r-000101",
       "stated": {
         "name": "Michael Ruiz",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(512) 555-0174"
       }
@@ -6969,7 +6969,7 @@
       "report_id": "r-000102",
       "stated": {
         "name": "Dawn Montes",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(979) 555-0150"
       }
@@ -6978,7 +6978,7 @@
       "report_id": "r-000103",
       "stated": {
         "name": "Cindy Lewis",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -7041,7 +7041,7 @@
       "report_id": "r-000110",
       "stated": {
         "name": "Savannah Garcia",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(251) 555-0162"
       }
@@ -7077,7 +7077,7 @@
       "report_id": "r-000114",
       "stated": {
         "name": "María Elena de la Garza",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(305) 555-0184"
       }
@@ -7122,7 +7122,7 @@
       "report_id": "r-000119",
       "stated": {
         "name": "Tyler Ritter",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -7221,7 +7221,7 @@
       "report_id": "r-000130",
       "stated": {
         "name": "Sharon Kline",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(832) 555-0195"
       }
@@ -7230,8 +7230,8 @@
       "report_id": "r-000131",
       "stated": {
         "name": "Socorro Becerra",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -7257,7 +7257,7 @@
       "report_id": "r-000134",
       "stated": {
         "name": "Sandra Díaz",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -7293,7 +7293,7 @@
       "report_id": "r-000138",
       "stated": {
         "name": "Ramón Zambrano",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(469) 555-0149"
       }
@@ -7338,7 +7338,7 @@
       "report_id": "r-000143",
       "stated": {
         "name": "Gerardo Barreto",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(240) 555-0103"
       }
@@ -7347,8 +7347,8 @@
       "report_id": "r-000144",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(312) 555-0122"
       }
     },
@@ -7419,8 +7419,8 @@
       "report_id": "r-000152",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -7437,7 +7437,7 @@
       "report_id": "r-000154",
       "stated": {
         "name": "Sarah Edwards",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(832) 555-0167"
       }
@@ -7482,7 +7482,7 @@
       "report_id": "r-000159",
       "stated": {
         "name": "Estefanía Tijerina",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -7509,7 +7509,7 @@
       "report_id": "r-000162",
       "stated": {
         "name": "Santiago Negrón",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -7545,7 +7545,7 @@
       "report_id": "r-000166",
       "stated": {
         "name": "Eloy Anaya",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -7626,7 +7626,7 @@
       "report_id": "r-000175",
       "stated": {
         "name": "Keith Delgado",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -7635,7 +7635,7 @@
       "report_id": "r-000176",
       "stated": {
         "name": "James Knight",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(228) 555-0198"
       }
@@ -7653,7 +7653,7 @@
       "report_id": "r-000178",
       "stated": {
         "name": "James Cook",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -7680,7 +7680,7 @@
       "report_id": "r-000181",
       "stated": {
         "name": "Daniel Williams",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(320) 555-0117"
       }
@@ -7716,7 +7716,7 @@
       "report_id": "r-000185",
       "stated": {
         "name": "David Howard",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -7734,7 +7734,7 @@
       "report_id": "r-000187",
       "stated": {
         "name": "Bryan Williams",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -7752,7 +7752,7 @@
       "report_id": "r-000189",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(737) 555-0110"
       }
@@ -7761,7 +7761,7 @@
       "report_id": "r-000190",
       "stated": {
         "name": "Martha Vargas",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(215) 555-0120"
       }
@@ -7788,7 +7788,7 @@
       "report_id": "r-000193",
       "stated": {
         "name": "Sara Mullen",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(256) 555-0145"
       }
@@ -7806,7 +7806,7 @@
       "report_id": "r-000195",
       "stated": {
         "name": null,
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(210) 555-0181"
       }
@@ -7851,8 +7851,8 @@
       "report_id": "r-000200",
       "stated": {
         "name": "Rosario Adame",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(323) 555-0176"
       }
     },
@@ -7878,8 +7878,8 @@
       "report_id": "r-000203",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(323) 555-0192"
       }
     },
@@ -7887,7 +7887,7 @@
       "report_id": "r-000204",
       "stated": {
         "name": "Albert Saunders",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(317) 555-0165"
       }
@@ -7941,7 +7941,7 @@
       "report_id": "r-000210",
       "stated": {
         "name": "Ramiro Treviño",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(303) 555-0146"
       }
@@ -7986,7 +7986,7 @@
       "report_id": "r-000215",
       "stated": {
         "name": "Caleb Bell",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(231) 555-0129"
       }
@@ -7995,7 +7995,7 @@
       "report_id": "r-000216",
       "stated": {
         "name": "Jeff Collins",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(432) 555-0100"
       }
@@ -8013,8 +8013,8 @@
       "report_id": "r-000218",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -8058,7 +8058,7 @@
       "report_id": "r-000223",
       "stated": {
         "name": "Brian Morris",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(216) 555-0110"
       }
@@ -8076,8 +8076,8 @@
       "report_id": "r-000225",
       "stated": {
         "name": "Debra Thomas",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(225) 555-0169"
       }
     },
@@ -8103,7 +8103,7 @@
       "report_id": "r-000228",
       "stated": {
         "name": "Humberto Flórez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(469) 555-0118"
       }
@@ -8121,8 +8121,8 @@
       "report_id": "r-000230",
       "stated": {
         "name": null,
-        "relationship": "stranger",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -8130,7 +8130,7 @@
       "report_id": "r-000231",
       "stated": {
         "name": "Yeni Torres",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(956) 555-0182"
       }
@@ -8139,8 +8139,8 @@
       "report_id": "r-000232",
       "stated": {
         "name": "César Alba",
-        "relationship": "stranger",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -8175,7 +8175,7 @@
       "report_id": "r-000236",
       "stated": {
         "name": "Jaime de la Fuente",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -8193,7 +8193,7 @@
       "report_id": "r-000238",
       "stated": {
         "name": "Jessica Lloyd",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(281) 555-0182"
       }
@@ -8202,7 +8202,7 @@
       "report_id": "r-000239",
       "stated": {
         "name": "Rolando Treviño",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(202) 555-0123"
       }
@@ -8310,7 +8310,7 @@
       "report_id": "r-000251",
       "stated": {
         "name": "Hannah Thomas",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -8337,8 +8337,8 @@
       "report_id": "r-000254",
       "stated": {
         "name": "Joseph Burns",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(713) 555-0121"
       }
     },
@@ -8355,7 +8355,7 @@
       "report_id": "r-000256",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -8391,7 +8391,7 @@
       "report_id": "r-000260",
       "stated": {
         "name": "María Elena Cordero",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(334) 555-0165"
       }
@@ -8409,7 +8409,7 @@
       "report_id": "r-000262",
       "stated": {
         "name": "Chad Lewis",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(229) 555-0172"
       }
@@ -8445,7 +8445,7 @@
       "report_id": "r-000266",
       "stated": {
         "name": "Eric Godínez",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -8472,7 +8472,7 @@
       "report_id": "r-000269",
       "stated": {
         "name": "Luis Cervántez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -8490,7 +8490,7 @@
       "report_id": "r-000271",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(260) 555-0146"
       }
@@ -8499,7 +8499,7 @@
       "report_id": "r-000272",
       "stated": {
         "name": "Paulina Casárez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(336) 555-0146"
       }
@@ -8508,7 +8508,7 @@
       "report_id": "r-000273",
       "stated": {
         "name": "Alejandro Valdés",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(229) 555-0116"
       }
@@ -8517,7 +8517,7 @@
       "report_id": "r-000274",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(228) 555-0122"
       }
@@ -8544,7 +8544,7 @@
       "report_id": "r-000277",
       "stated": {
         "name": "Benjamin Mendoza",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(234) 555-0106"
       }
@@ -8562,7 +8562,7 @@
       "report_id": "r-000279",
       "stated": {
         "name": "Valerie Arnold",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -8580,7 +8580,7 @@
       "report_id": "r-000281",
       "stated": {
         "name": "David Paredes",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(432) 555-0169"
       }
@@ -8589,7 +8589,7 @@
       "report_id": "r-000282",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(202) 555-0137"
       }
@@ -8652,7 +8652,7 @@
       "report_id": "r-000289",
       "stated": {
         "name": "Nancy Elizondo",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(269) 555-0114"
       }
@@ -8661,7 +8661,7 @@
       "report_id": "r-000290",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(314) 555-0101"
       }
@@ -8679,7 +8679,7 @@
       "report_id": "r-000292",
       "stated": {
         "name": "Catherine Huynh",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -8688,8 +8688,8 @@
       "report_id": "r-000293",
       "stated": {
         "name": "Michael Mccarthy",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -8742,8 +8742,8 @@
       "report_id": "r-000299",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -8751,7 +8751,7 @@
       "report_id": "r-000300",
       "stated": {
         "name": "Gregory Walker",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -8787,7 +8787,7 @@
       "report_id": "r-000304",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(203) 555-0184"
       }
@@ -8796,7 +8796,7 @@
       "report_id": "r-000305",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(212) 555-0159"
       }
@@ -8805,8 +8805,8 @@
       "report_id": "r-000306",
       "stated": {
         "name": "Jamie Luna",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(339) 555-0192"
       }
     },
@@ -8832,8 +8832,8 @@
       "report_id": "r-000309",
       "stated": {
         "name": "Jeremy Johnson",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -8868,7 +8868,7 @@
       "report_id": "r-000313",
       "stated": {
         "name": "Henry Schultz",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(409) 555-0103"
       }
@@ -8877,7 +8877,7 @@
       "report_id": "r-000314",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(380) 555-0102"
       }
@@ -8886,7 +8886,7 @@
       "report_id": "r-000315",
       "stated": {
         "name": "Philip Adams",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(305) 555-0143"
       }
@@ -8895,7 +8895,7 @@
       "report_id": "r-000316",
       "stated": {
         "name": "Michael Huang",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(323) 555-0130"
       }
@@ -8913,7 +8913,7 @@
       "report_id": "r-000318",
       "stated": {
         "name": "Brandi Flores",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(321) 555-0151"
       }
@@ -8931,7 +8931,7 @@
       "report_id": "r-000320",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -8940,8 +8940,8 @@
       "report_id": "r-000321",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(317) 555-0186"
       }
     },
@@ -8976,7 +8976,7 @@
       "report_id": "r-000325",
       "stated": {
         "name": "Amanda Fisher",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(214) 555-0149"
       }
@@ -8985,7 +8985,7 @@
       "report_id": "r-000326",
       "stated": {
         "name": "Luis Cervántez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -9012,7 +9012,7 @@
       "report_id": "r-000329",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -9048,7 +9048,7 @@
       "report_id": "r-000333",
       "stated": {
         "name": "David Weaver",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(203) 555-0112"
       }
@@ -9066,7 +9066,7 @@
       "report_id": "r-000335",
       "stated": {
         "name": "Krista Lane",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -9084,7 +9084,7 @@
       "report_id": "r-000337",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(260) 555-0146"
       }
@@ -9102,7 +9102,7 @@
       "report_id": "r-000339",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(217) 555-0183"
       }
@@ -9120,7 +9120,7 @@
       "report_id": "r-000341",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(240) 555-0103"
       }
@@ -9156,7 +9156,7 @@
       "report_id": "r-000345",
       "stated": {
         "name": "Juan Cervántez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -9165,7 +9165,7 @@
       "report_id": "r-000346",
       "stated": {
         "name": "Alexander Ferguson",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(319) 555-0133"
       }
@@ -9210,7 +9210,7 @@
       "report_id": "r-000351",
       "stated": {
         "name": null,
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -9237,7 +9237,7 @@
       "report_id": "r-000354",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -9318,7 +9318,7 @@
       "report_id": "r-000363",
       "stated": {
         "name": null,
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(339) 555-0112"
       }
@@ -9363,7 +9363,7 @@
       "report_id": "r-000368",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(210) 555-0162"
       }
@@ -9381,7 +9381,7 @@
       "report_id": "r-000370",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(830) 555-0109"
       }
@@ -9408,7 +9408,7 @@
       "report_id": "r-000373",
       "stated": {
         "name": "Natividad Nevárez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -9426,7 +9426,7 @@
       "report_id": "r-000375",
       "stated": {
         "name": "Stephen Taylor",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(314) 555-0121"
       }
@@ -9471,7 +9471,7 @@
       "report_id": "r-000380",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -9498,7 +9498,7 @@
       "report_id": "r-000383",
       "stated": {
         "name": "Noemí Bonilla",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -9516,7 +9516,7 @@
       "report_id": "r-000385",
       "stated": {
         "name": "Luke Jones",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -9552,7 +9552,7 @@
       "report_id": "r-000389",
       "stated": {
         "name": "James Thomas",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -9588,7 +9588,7 @@
       "report_id": "r-000393",
       "stated": {
         "name": "Ángela Peralta",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(205) 555-0164"
       }
@@ -9597,7 +9597,7 @@
       "report_id": "r-000394",
       "stated": {
         "name": "Nicole Wallace",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -9624,7 +9624,7 @@
       "report_id": "r-000397",
       "stated": {
         "name": "Bradley Edwards",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(726) 555-0190"
       }
@@ -9633,7 +9633,7 @@
       "report_id": "r-000398",
       "stated": {
         "name": "Eloy Malave",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(317) 555-0142"
       }
@@ -9642,7 +9642,7 @@
       "report_id": "r-000399",
       "stated": {
         "name": "Anthony Russell",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(301) 555-0155"
       }
@@ -9723,7 +9723,7 @@
       "report_id": "r-000408",
       "stated": {
         "name": "Sharon Kline",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -9786,8 +9786,8 @@
       "report_id": "r-000415",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -9813,8 +9813,8 @@
       "report_id": "r-000418",
       "stated": {
         "name": "Michael Willis",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -9831,7 +9831,7 @@
       "report_id": "r-000420",
       "stated": {
         "name": "Leonardo Flórez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(231) 555-0175"
       }
@@ -9840,7 +9840,7 @@
       "report_id": "r-000421",
       "stated": {
         "name": null,
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(319) 555-0160"
       }
@@ -9867,8 +9867,8 @@
       "report_id": "r-000424",
       "stated": {
         "name": "Justin Parker",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(915) 555-0191"
       }
     },
@@ -9876,7 +9876,7 @@
       "report_id": "r-000425",
       "stated": {
         "name": "Eric Godínez",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -9894,7 +9894,7 @@
       "report_id": "r-000427",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -9984,7 +9984,7 @@
       "report_id": "r-000437",
       "stated": {
         "name": "Ariadna Barajas",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(256) 555-0160"
       }
@@ -9993,7 +9993,7 @@
       "report_id": "r-000438",
       "stated": {
         "name": "Joseph Hernandez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(228) 555-0166"
       }
@@ -10002,7 +10002,7 @@
       "report_id": "r-000439",
       "stated": {
         "name": "Nathan Eaton",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(682) 555-0188"
       }
@@ -10065,7 +10065,7 @@
       "report_id": "r-000446",
       "stated": {
         "name": "Paul Thomas",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(219) 555-0104"
       }
@@ -10083,7 +10083,7 @@
       "report_id": "r-000448",
       "stated": {
         "name": "Bethany James",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -10137,7 +10137,7 @@
       "report_id": "r-000454",
       "stated": {
         "name": "Sara Mullen",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -10164,7 +10164,7 @@
       "report_id": "r-000457",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(380) 555-0144"
       }
@@ -10173,7 +10173,7 @@
       "report_id": "r-000458",
       "stated": {
         "name": "Benjamin Hernandez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(323) 555-0124"
       }
@@ -10191,7 +10191,7 @@
       "report_id": "r-000460",
       "stated": {
         "name": "John Baker",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -10200,7 +10200,7 @@
       "report_id": "r-000461",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(206) 555-0113"
       }
@@ -10254,7 +10254,7 @@
       "report_id": "r-000467",
       "stated": {
         "name": "Horacio Díaz",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(512) 555-0154"
       }
@@ -10272,7 +10272,7 @@
       "report_id": "r-000469",
       "stated": {
         "name": "Adam Baker",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -10281,7 +10281,7 @@
       "report_id": "r-000470",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -10326,7 +10326,7 @@
       "report_id": "r-000475",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(276) 555-0101"
       }
@@ -10371,7 +10371,7 @@
       "report_id": "r-000480",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(276) 555-0150"
       }
@@ -10398,7 +10398,7 @@
       "report_id": "r-000483",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(240) 555-0149"
       }
@@ -10425,7 +10425,7 @@
       "report_id": "r-000486",
       "stated": {
         "name": "Gustavo Sanabria",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -10434,7 +10434,7 @@
       "report_id": "r-000487",
       "stated": {
         "name": "Valerie Arnold",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(903) 555-0120"
       }
@@ -10452,8 +10452,8 @@
       "report_id": "r-000489",
       "stated": {
         "name": "Bianca Villagómez",
-        "relationship": "stranger",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(321) 555-0179"
       }
     },
@@ -10470,7 +10470,7 @@
       "report_id": "r-000491",
       "stated": {
         "name": "Angélica Valverde",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(619) 555-0185"
       }
@@ -10497,7 +10497,7 @@
       "report_id": "r-000494",
       "stated": {
         "name": "José María Pacheco",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(323) 555-0166"
       }
@@ -10506,7 +10506,7 @@
       "report_id": "r-000495",
       "stated": {
         "name": "James Knight",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(228) 555-0198"
       }
@@ -10515,8 +10515,8 @@
       "report_id": "r-000496",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(239) 555-0166"
       }
     },
@@ -10524,7 +10524,7 @@
       "report_id": "r-000497",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -10551,7 +10551,7 @@
       "report_id": "r-000500",
       "stated": {
         "name": "Ricardo Santana",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -10587,7 +10587,7 @@
       "report_id": "r-000504",
       "stated": {
         "name": "Jeffrey Mendez",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(830) 555-0168"
       }
@@ -10596,7 +10596,7 @@
       "report_id": "r-000505",
       "stated": {
         "name": "Rachel Cooper",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -10614,8 +10614,8 @@
       "report_id": "r-000507",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -10650,7 +10650,7 @@
       "report_id": "r-000511",
       "stated": {
         "name": "Robert Hall",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -10704,7 +10704,7 @@
       "report_id": "r-000517",
       "stated": {
         "name": "Salvador Flórez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(269) 555-0178"
       }
@@ -10749,7 +10749,7 @@
       "report_id": "r-000522",
       "stated": {
         "name": "Thomas Maldonado",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(323) 555-0135"
       }
@@ -10758,7 +10758,7 @@
       "report_id": "r-000523",
       "stated": {
         "name": "Delia Gastélum",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(219) 555-0132"
       }
@@ -10767,8 +10767,8 @@
       "report_id": "r-000524",
       "stated": {
         "name": "Isaac Rosado",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(210) 555-0169"
       }
     },
@@ -10776,7 +10776,7 @@
       "report_id": "r-000525",
       "stated": {
         "name": null,
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(737) 555-0183"
       }
@@ -10794,7 +10794,7 @@
       "report_id": "r-000527",
       "stated": {
         "name": null,
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(231) 555-0187"
       }
@@ -10875,7 +10875,7 @@
       "report_id": "r-000536",
       "stated": {
         "name": "Wayne Durham",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(229) 555-0126"
       }
@@ -10884,7 +10884,7 @@
       "report_id": "r-000537",
       "stated": {
         "name": "Kurt Wells",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -10911,7 +10911,7 @@
       "report_id": "r-000540",
       "stated": {
         "name": "Mary Montes",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -10947,7 +10947,7 @@
       "report_id": "r-000544",
       "stated": {
         "name": "Stephen Moore",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -11064,7 +11064,7 @@
       "report_id": "r-000557",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -11073,7 +11073,7 @@
       "report_id": "r-000558",
       "stated": {
         "name": null,
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -11100,7 +11100,7 @@
       "report_id": "r-000561",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(216) 555-0139"
       }
@@ -11145,7 +11145,7 @@
       "report_id": "r-000566",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(216) 555-0139"
       }
@@ -11181,7 +11181,7 @@
       "report_id": "r-000570",
       "stated": {
         "name": "Sharon Kline",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -11244,7 +11244,7 @@
       "report_id": "r-000577",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(229) 555-0126"
       }
@@ -11262,8 +11262,8 @@
       "report_id": "r-000579",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -11325,7 +11325,7 @@
       "report_id": "r-000586",
       "stated": {
         "name": "Krista Williams",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -11343,7 +11343,7 @@
       "report_id": "r-000588",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -11352,7 +11352,7 @@
       "report_id": "r-000589",
       "stated": {
         "name": "Samuel Collado",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(225) 555-0164"
       }
@@ -11361,7 +11361,7 @@
       "report_id": "r-000590",
       "stated": {
         "name": "Dylan Yang",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(936) 555-0108"
       }
@@ -11388,7 +11388,7 @@
       "report_id": "r-000593",
       "stated": {
         "name": "Jason Mendoza",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -11415,8 +11415,8 @@
       "report_id": "r-000596",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -11451,8 +11451,8 @@
       "report_id": "r-000600",
       "stated": {
         "name": "David Bailey",
-        "relationship": "stranger",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(313) 555-0134"
       }
     },
@@ -11460,7 +11460,7 @@
       "report_id": "r-000601",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(313) 555-0189"
       }
@@ -11487,7 +11487,7 @@
       "report_id": "r-000604",
       "stated": {
         "name": "Clinton Ramirez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(269) 555-0175"
       }
@@ -11523,8 +11523,8 @@
       "report_id": "r-000608",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -11559,7 +11559,7 @@
       "report_id": "r-000612",
       "stated": {
         "name": "Victor Taylor",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(208) 555-0138"
       }
@@ -11577,7 +11577,7 @@
       "report_id": "r-000614",
       "stated": {
         "name": "Humberto Flórez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(469) 555-0118"
       }
@@ -11595,8 +11595,8 @@
       "report_id": "r-000616",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -11640,7 +11640,7 @@
       "report_id": "r-000621",
       "stated": {
         "name": "Cecilia Guerra",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(215) 555-0179"
       }
@@ -11694,7 +11694,7 @@
       "report_id": "r-000627",
       "stated": {
         "name": "Debbie Collins",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -11703,7 +11703,7 @@
       "report_id": "r-000628",
       "stated": {
         "name": null,
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(309) 555-0188"
       }
@@ -11730,7 +11730,7 @@
       "report_id": "r-000631",
       "stated": {
         "name": "Eloy Malave",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(317) 555-0142"
       }
@@ -11766,7 +11766,7 @@
       "report_id": "r-000635",
       "stated": {
         "name": null,
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(469) 555-0162"
       }
@@ -11775,7 +11775,7 @@
       "report_id": "r-000636",
       "stated": {
         "name": "Michael Hardy",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(254) 555-0190"
       }
@@ -11883,7 +11883,7 @@
       "report_id": "r-000648",
       "stated": {
         "name": "Esmeralda Archuleta Villanueva",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -11901,7 +11901,7 @@
       "report_id": "r-000650",
       "stated": {
         "name": "Krista Williams",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -11919,7 +11919,7 @@
       "report_id": "r-000652",
       "stated": {
         "name": "Ana Luisa Venegas",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(319) 555-0100"
       }
@@ -11937,7 +11937,7 @@
       "report_id": "r-000654",
       "stated": {
         "name": null,
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -11991,7 +11991,7 @@
       "report_id": "r-000660",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(305) 555-0113"
       }
@@ -12063,7 +12063,7 @@
       "report_id": "r-000668",
       "stated": {
         "name": "David Paredes",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(432) 555-0169"
       }
@@ -12081,7 +12081,7 @@
       "report_id": "r-000670",
       "stated": {
         "name": null,
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -12090,8 +12090,8 @@
       "report_id": "r-000671",
       "stated": {
         "name": "Joshua Arias",
-        "relationship": "stranger",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -12234,7 +12234,7 @@
       "report_id": "r-000687",
       "stated": {
         "name": "Ashlee Lee",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(806) 555-0146"
       }
@@ -12243,7 +12243,7 @@
       "report_id": "r-000688",
       "stated": {
         "name": "Eloisa Escobar",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(253) 555-0181"
       }
@@ -12261,7 +12261,7 @@
       "report_id": "r-000690",
       "stated": {
         "name": "Salma Nevárez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(217) 555-0156"
       }
@@ -12279,7 +12279,7 @@
       "report_id": "r-000692",
       "stated": {
         "name": "Mark Lowe",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(806) 555-0122"
       }
@@ -12297,8 +12297,8 @@
       "report_id": "r-000694",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -12324,7 +12324,7 @@
       "report_id": "r-000697",
       "stated": {
         "name": "Thomas Maldonado",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(323) 555-0135"
       }
@@ -12369,7 +12369,7 @@
       "report_id": "r-000702",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(334) 555-0104"
       }
@@ -12378,7 +12378,7 @@
       "report_id": "r-000703",
       "stated": {
         "name": "Sharon Kline",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(832) 555-0195"
       }
@@ -12432,7 +12432,7 @@
       "report_id": "r-000709",
       "stated": {
         "name": "Luis Mendez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(903) 555-0195"
       }
@@ -12531,7 +12531,7 @@
       "report_id": "r-000720",
       "stated": {
         "name": "Christina Grimes",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(940) 555-0178"
       }
@@ -12540,7 +12540,7 @@
       "report_id": "r-000721",
       "stated": {
         "name": "Daniel Davis",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(657) 555-0127"
       }
@@ -12549,7 +12549,7 @@
       "report_id": "r-000722",
       "stated": {
         "name": "Christina Maldonado",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(380) 555-0101"
       }
@@ -12558,7 +12558,7 @@
       "report_id": "r-000723",
       "stated": {
         "name": "Patricia Perez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -12567,7 +12567,7 @@
       "report_id": "r-000724",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -12576,7 +12576,7 @@
       "report_id": "r-000725",
       "stated": {
         "name": "Amanda Bryant",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(713) 555-0178"
       }
@@ -12648,7 +12648,7 @@
       "report_id": "r-000733",
       "stated": {
         "name": "Kimberly Nelson",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(254) 555-0168"
       }
@@ -12657,7 +12657,7 @@
       "report_id": "r-000734",
       "stated": {
         "name": "Esmeralda Godoy",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -12684,8 +12684,8 @@
       "report_id": "r-000737",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(308) 555-0127"
       }
     },
@@ -12702,7 +12702,7 @@
       "report_id": "r-000739",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -12720,7 +12720,7 @@
       "report_id": "r-000741",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -12774,8 +12774,8 @@
       "report_id": "r-000747",
       "stated": {
         "name": "Lance Wilson",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(267) 555-0113"
       }
     },
@@ -12801,7 +12801,7 @@
       "report_id": "r-000750",
       "stated": {
         "name": "Donna Thompson",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(239) 555-0196"
       }
@@ -12828,7 +12828,7 @@
       "report_id": "r-000753",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -12837,7 +12837,7 @@
       "report_id": "r-000754",
       "stated": {
         "name": null,
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -12846,8 +12846,8 @@
       "report_id": "r-000755",
       "stated": {
         "name": null,
-        "relationship": "stranger",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(304) 555-0137"
       }
     },
@@ -12864,7 +12864,7 @@
       "report_id": "r-000757",
       "stated": {
         "name": "Brittany Hanson",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -12891,8 +12891,8 @@
       "report_id": "r-000760",
       "stated": {
         "name": null,
-        "relationship": "stranger",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(267) 555-0182"
       }
     },
@@ -12900,7 +12900,7 @@
       "report_id": "r-000761",
       "stated": {
         "name": "Michael Hardy",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(254) 555-0190"
       }
@@ -12918,7 +12918,7 @@
       "report_id": "r-000763",
       "stated": {
         "name": "Scott Mitchell",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -12954,7 +12954,7 @@
       "report_id": "r-000767",
       "stated": {
         "name": "Gustavo Sanabria",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -12963,7 +12963,7 @@
       "report_id": "r-000768",
       "stated": {
         "name": "Teresa Thomas",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(276) 555-0150"
       }
@@ -12981,8 +12981,8 @@
       "report_id": "r-000770",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(251) 555-0114"
       }
     },
@@ -13035,7 +13035,7 @@
       "report_id": "r-000776",
       "stated": {
         "name": "Estela Menchaca",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -13044,7 +13044,7 @@
       "report_id": "r-000777",
       "stated": {
         "name": null,
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(213) 555-0136"
       }
@@ -13098,7 +13098,7 @@
       "report_id": "r-000783",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(318) 555-0130"
       }
@@ -13116,7 +13116,7 @@
       "report_id": "r-000785",
       "stated": {
         "name": "Karen Young",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -13143,7 +13143,7 @@
       "report_id": "r-000788",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(234) 555-0126"
       }
@@ -13152,7 +13152,7 @@
       "report_id": "r-000789",
       "stated": {
         "name": "Mitzy Trujillo",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(309) 555-0187"
       }
@@ -13179,7 +13179,7 @@
       "report_id": "r-000792",
       "stated": {
         "name": null,
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -13197,7 +13197,7 @@
       "report_id": "r-000794",
       "stated": {
         "name": null,
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(940) 555-0178"
       }
@@ -13206,7 +13206,7 @@
       "report_id": "r-000795",
       "stated": {
         "name": "Holly Hill",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(337) 555-0108"
       }
@@ -13233,7 +13233,7 @@
       "report_id": "r-000798",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(469) 555-0148"
       }
@@ -13296,8 +13296,8 @@
       "report_id": "r-000805",
       "stated": {
         "name": "Joshua Hurley",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(240) 555-0130"
       }
     },
@@ -13305,7 +13305,7 @@
       "report_id": "r-000806",
       "stated": {
         "name": null,
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(251) 555-0109"
       }
@@ -13359,7 +13359,7 @@
       "report_id": "r-000812",
       "stated": {
         "name": "Benjamin Hernandez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(323) 555-0124"
       }
@@ -13413,7 +13413,7 @@
       "report_id": "r-000818",
       "stated": {
         "name": "James Knight",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(228) 555-0198"
       }
@@ -13521,8 +13521,8 @@
       "report_id": "r-000830",
       "stated": {
         "name": "Jonathan Young",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(817) 555-0183"
       }
     },
@@ -13530,7 +13530,7 @@
       "report_id": "r-000831",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -13548,7 +13548,7 @@
       "report_id": "r-000833",
       "stated": {
         "name": "Luke Wood",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -13566,7 +13566,7 @@
       "report_id": "r-000835",
       "stated": {
         "name": "Matthew Lewis",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -13638,7 +13638,7 @@
       "report_id": "r-000843",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -13647,8 +13647,8 @@
       "report_id": "r-000844",
       "stated": {
         "name": "Bianca de la Crúz",
-        "relationship": "stranger",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(334) 555-0135"
       }
     },
@@ -13656,7 +13656,7 @@
       "report_id": "r-000845",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(206) 555-0113"
       }
@@ -13674,7 +13674,7 @@
       "report_id": "r-000847",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(346) 555-0150"
       }
@@ -13809,7 +13809,7 @@
       "report_id": "r-000862",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(314) 555-0101"
       }
@@ -13827,7 +13827,7 @@
       "report_id": "r-000864",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -13845,7 +13845,7 @@
       "report_id": "r-000866",
       "stated": {
         "name": "Aurora Alonso",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -13872,7 +13872,7 @@
       "report_id": "r-000869",
       "stated": {
         "name": null,
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(737) 555-0126"
       }
@@ -13890,7 +13890,7 @@
       "report_id": "r-000871",
       "stated": {
         "name": "Verónica Almanza",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -13908,7 +13908,7 @@
       "report_id": "r-000873",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(240) 555-0105"
       }
@@ -13917,7 +13917,7 @@
       "report_id": "r-000874",
       "stated": {
         "name": null,
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(409) 555-0182"
       }
@@ -13935,7 +13935,7 @@
       "report_id": "r-000876",
       "stated": {
         "name": "Donald Garcia",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(276) 555-0183"
       }
@@ -13953,7 +13953,7 @@
       "report_id": "r-000878",
       "stated": {
         "name": "Catherine Chapman",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -14016,7 +14016,7 @@
       "report_id": "r-000885",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(346) 555-0176"
       }
@@ -14034,7 +14034,7 @@
       "report_id": "r-000887",
       "stated": {
         "name": "Daniel Crespo",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(225) 555-0198"
       }
@@ -14088,7 +14088,7 @@
       "report_id": "r-000893",
       "stated": {
         "name": "Sarah Berry",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(201) 555-0121"
       }
@@ -14097,7 +14097,7 @@
       "report_id": "r-000894",
       "stated": {
         "name": "Christopher Adams",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(210) 555-0155"
       }
@@ -14106,7 +14106,7 @@
       "report_id": "r-000895",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(262) 555-0121"
       }
@@ -14115,7 +14115,7 @@
       "report_id": "r-000896",
       "stated": {
         "name": "Kristin Rodriguez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -14133,7 +14133,7 @@
       "report_id": "r-000898",
       "stated": {
         "name": "Alan Long",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -14142,7 +14142,7 @@
       "report_id": "r-000899",
       "stated": {
         "name": "Kevin Young",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(254) 555-0172"
       }
@@ -14151,7 +14151,7 @@
       "report_id": "r-000900",
       "stated": {
         "name": "Yeni Torres",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -14160,7 +14160,7 @@
       "report_id": "r-000901",
       "stated": {
         "name": "Randall Oneill",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(260) 555-0124"
       }
@@ -14169,7 +14169,7 @@
       "report_id": "r-000902",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(309) 555-0151"
       }
@@ -14187,8 +14187,8 @@
       "report_id": "r-000904",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(339) 555-0137"
       }
     },
@@ -14205,7 +14205,7 @@
       "report_id": "r-000906",
       "stated": {
         "name": "Pilar Almonte",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -14241,7 +14241,7 @@
       "report_id": "r-000910",
       "stated": {
         "name": null,
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -14268,7 +14268,7 @@
       "report_id": "r-000913",
       "stated": {
         "name": "Danielle Bass",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -14322,7 +14322,7 @@
       "report_id": "r-000919",
       "stated": {
         "name": "Inés Hinojosa",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -14367,7 +14367,7 @@
       "report_id": "r-000924",
       "stated": {
         "name": "Regina Brown",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -14385,7 +14385,7 @@
       "report_id": "r-000926",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(318) 555-0179"
       }
@@ -14412,8 +14412,8 @@
       "report_id": "r-000929",
       "stated": {
         "name": "Stephanie Lee",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(307) 555-0181"
       }
     },
@@ -14457,8 +14457,8 @@
       "report_id": "r-000934",
       "stated": {
         "name": "Carlota Alcaraz",
-        "relationship": "stranger",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(972) 555-0121"
       }
     },
@@ -14475,7 +14475,7 @@
       "report_id": "r-000936",
       "stated": {
         "name": "Debbie Collins",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(267) 555-0115"
       }
@@ -14502,7 +14502,7 @@
       "report_id": "r-000939",
       "stated": {
         "name": "Aldonza Gastélum",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(203) 555-0161"
       }
@@ -14511,7 +14511,7 @@
       "report_id": "r-000940",
       "stated": {
         "name": "George Lam",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(302) 555-0163"
       }
@@ -14565,7 +14565,7 @@
       "report_id": "r-000946",
       "stated": {
         "name": "Shelby Thomas",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -14592,7 +14592,7 @@
       "report_id": "r-000949",
       "stated": {
         "name": null,
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -14637,7 +14637,7 @@
       "report_id": "r-000954",
       "stated": {
         "name": "Shelby Thomas",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(657) 555-0177"
       }
@@ -14718,7 +14718,7 @@
       "report_id": "r-000963",
       "stated": {
         "name": "Pilar Almonte",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -14745,7 +14745,7 @@
       "report_id": "r-000966",
       "stated": {
         "name": "Nicolás Olivo",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -14754,8 +14754,8 @@
       "report_id": "r-000967",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(267) 555-0110"
       }
     },
@@ -14790,7 +14790,7 @@
       "report_id": "r-000971",
       "stated": {
         "name": "Timothy Ramirez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -14817,7 +14817,7 @@
       "report_id": "r-000974",
       "stated": {
         "name": "Natalie Cruz",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -14880,7 +14880,7 @@
       "report_id": "r-000981",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(330) 555-0169"
       }
@@ -14925,7 +14925,7 @@
       "report_id": "r-000986",
       "stated": {
         "name": "Olivia Lozano",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(832) 555-0150"
       }
@@ -15015,7 +15015,7 @@
       "report_id": "r-000996",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -15033,7 +15033,7 @@
       "report_id": "r-000998",
       "stated": {
         "name": "Russell Wagner",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(936) 555-0168"
       }
@@ -15123,7 +15123,7 @@
       "report_id": "r-001008",
       "stated": {
         "name": null,
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -15159,7 +15159,7 @@
       "report_id": "r-001012",
       "stated": {
         "name": "Howard Shepherd",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -15168,7 +15168,7 @@
       "report_id": "r-001013",
       "stated": {
         "name": "Chad Lewis",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(229) 555-0172"
       }
@@ -15177,7 +15177,7 @@
       "report_id": "r-001014",
       "stated": {
         "name": "Yolanda Fajardo",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -15195,7 +15195,7 @@
       "report_id": "r-001016",
       "stated": {
         "name": "Frank Herrera",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(309) 555-0122"
       }
@@ -15258,7 +15258,7 @@
       "report_id": "r-001023",
       "stated": {
         "name": "Estela Rodrígez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(203) 555-0119"
       }
@@ -15375,7 +15375,7 @@
       "report_id": "r-001036",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(832) 555-0150"
       }
@@ -15429,7 +15429,7 @@
       "report_id": "r-001042",
       "stated": {
         "name": "Jonathon Mitchell",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -15492,7 +15492,7 @@
       "report_id": "r-001049",
       "stated": {
         "name": "Ernesto Santacruz",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(325) 555-0129"
       }
@@ -15501,7 +15501,7 @@
       "report_id": "r-001050",
       "stated": {
         "name": "Shawn Klein",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -15510,8 +15510,8 @@
       "report_id": "r-001051",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -15546,7 +15546,7 @@
       "report_id": "r-001055",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(334) 555-0151"
       }
@@ -15555,7 +15555,7 @@
       "report_id": "r-001056",
       "stated": {
         "name": "Brandi Flores",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -15564,7 +15564,7 @@
       "report_id": "r-001057",
       "stated": {
         "name": "David Howard",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(314) 555-0155"
       }
@@ -15573,7 +15573,7 @@
       "report_id": "r-001058",
       "stated": {
         "name": "Kari Harris",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -15600,7 +15600,7 @@
       "report_id": "r-001061",
       "stated": {
         "name": "Jennifer Brown",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(202) 555-0187"
       }
@@ -15654,7 +15654,7 @@
       "report_id": "r-001067",
       "stated": {
         "name": "Paulina Casárez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -15699,7 +15699,7 @@
       "report_id": "r-001072",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(216) 555-0186"
       }
@@ -15735,7 +15735,7 @@
       "report_id": "r-001076",
       "stated": {
         "name": "Linda Valdés",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -15744,8 +15744,8 @@
       "report_id": "r-001077",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -15753,8 +15753,8 @@
       "report_id": "r-001078",
       "stated": {
         "name": "Rosa Barrera",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(956) 555-0194"
       }
     },
@@ -15816,8 +15816,8 @@
       "report_id": "r-001085",
       "stated": {
         "name": "Raymond Bennett",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(325) 555-0144"
       }
     },
@@ -15825,7 +15825,7 @@
       "report_id": "r-001086",
       "stated": {
         "name": "Howard Shepherd",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -15852,7 +15852,7 @@
       "report_id": "r-001089",
       "stated": {
         "name": "Benjamin Mendoza",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -15870,8 +15870,8 @@
       "report_id": "r-001091",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -15879,7 +15879,7 @@
       "report_id": "r-001092",
       "stated": {
         "name": "Amanda Sutton",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(726) 555-0121"
       }
@@ -15897,7 +15897,7 @@
       "report_id": "r-001094",
       "stated": {
         "name": "Eloy Anaya",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(830) 555-0152"
       }
@@ -15906,7 +15906,7 @@
       "report_id": "r-001095",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(313) 555-0189"
       }
@@ -15969,7 +15969,7 @@
       "report_id": "r-001102",
       "stated": {
         "name": "Jeffery Hansen",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -15987,7 +15987,7 @@
       "report_id": "r-001104",
       "stated": {
         "name": "Asunción Santana",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(940) 555-0104"
       }
@@ -16005,7 +16005,7 @@
       "report_id": "r-001106",
       "stated": {
         "name": null,
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(409) 555-0171"
       }
@@ -16014,7 +16014,7 @@
       "report_id": "r-001107",
       "stated": {
         "name": "Tina Thomas",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(209) 555-0131"
       }
@@ -16023,7 +16023,7 @@
       "report_id": "r-001108",
       "stated": {
         "name": "Luke Wood",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -16032,7 +16032,7 @@
       "report_id": "r-001109",
       "stated": {
         "name": null,
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(234) 555-0113"
       }
@@ -16041,7 +16041,7 @@
       "report_id": "r-001110",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(202) 555-0130"
       }
@@ -16077,7 +16077,7 @@
       "report_id": "r-001114",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -16122,7 +16122,7 @@
       "report_id": "r-001119",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -16131,7 +16131,7 @@
       "report_id": "r-001120",
       "stated": {
         "name": "Elvia Crespo",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(203) 555-0115"
       }
@@ -16140,7 +16140,7 @@
       "report_id": "r-001121",
       "stated": {
         "name": "Ángel Aranda",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(267) 555-0199"
       }
@@ -16149,7 +16149,7 @@
       "report_id": "r-001122",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(409) 555-0149"
       }
@@ -16203,7 +16203,7 @@
       "report_id": "r-001128",
       "stated": {
         "name": "Karen Allen",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(330) 555-0154"
       }
@@ -16212,7 +16212,7 @@
       "report_id": "r-001129",
       "stated": {
         "name": "Estefanía Tijerina",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(239) 555-0175"
       }
@@ -16230,7 +16230,7 @@
       "report_id": "r-001131",
       "stated": {
         "name": "Gloria Gibson",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -16275,7 +16275,7 @@
       "report_id": "r-001136",
       "stated": {
         "name": null,
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -16365,7 +16365,7 @@
       "report_id": "r-001146",
       "stated": {
         "name": "Erik Schultz",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(207) 555-0195"
       }
@@ -16392,7 +16392,7 @@
       "report_id": "r-001149",
       "stated": {
         "name": "Ramiro Treviño",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(303) 555-0146"
       }
@@ -16410,7 +16410,7 @@
       "report_id": "r-001151",
       "stated": {
         "name": null,
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(202) 555-0173"
       }
@@ -16419,7 +16419,7 @@
       "report_id": "r-001152",
       "stated": {
         "name": "Santiago Cruz",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(317) 555-0119"
       }
@@ -16428,7 +16428,7 @@
       "report_id": "r-001153",
       "stated": {
         "name": "Evan Weaver",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(225) 555-0140"
       }
@@ -16446,7 +16446,7 @@
       "report_id": "r-001155",
       "stated": {
         "name": "Carol Weber",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(308) 555-0189"
       }
@@ -16464,7 +16464,7 @@
       "report_id": "r-001157",
       "stated": {
         "name": "April Taylor",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(330) 555-0164"
       }
@@ -16482,7 +16482,7 @@
       "report_id": "r-001159",
       "stated": {
         "name": "Timothy Ramirez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(301) 555-0180"
       }
@@ -16509,7 +16509,7 @@
       "report_id": "r-001162",
       "stated": {
         "name": "Scott Nichols",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -16518,7 +16518,7 @@
       "report_id": "r-001163",
       "stated": {
         "name": "Anthony Matthews",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(216) 555-0174"
       }
@@ -16554,7 +16554,7 @@
       "report_id": "r-001167",
       "stated": {
         "name": "Jeffery Hansen",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -16563,7 +16563,7 @@
       "report_id": "r-001168",
       "stated": {
         "name": "Leslie Aguilar",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(310) 555-0164"
       }
@@ -16581,7 +16581,7 @@
       "report_id": "r-001170",
       "stated": {
         "name": null,
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -16590,7 +16590,7 @@
       "report_id": "r-001171",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -16617,7 +16617,7 @@
       "report_id": "r-001174",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(216) 555-0110"
       }
@@ -16644,8 +16644,8 @@
       "report_id": "r-001177",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(312) 555-0104"
       }
     },
@@ -16689,7 +16689,7 @@
       "report_id": "r-001182",
       "stated": {
         "name": "Ángela Peralta",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(205) 555-0164"
       }
@@ -16716,7 +16716,7 @@
       "report_id": "r-001185",
       "stated": {
         "name": "Mayte Mejía",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -16770,8 +16770,8 @@
       "report_id": "r-001191",
       "stated": {
         "name": "Manuel Durán",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(212) 555-0196"
       }
     },
@@ -16815,7 +16815,7 @@
       "report_id": "r-001196",
       "stated": {
         "name": "Natividad Nevárez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(303) 555-0151"
       }
@@ -16842,7 +16842,7 @@
       "report_id": "r-001199",
       "stated": {
         "name": "Adalberto Corrales",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -16896,7 +16896,7 @@
       "report_id": "r-001205",
       "stated": {
         "name": "Noelia Toledo",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -16959,7 +16959,7 @@
       "report_id": "r-001212",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -17004,7 +17004,7 @@
       "report_id": "r-001217",
       "stated": {
         "name": "Charles Perez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(216) 555-0137"
       }
@@ -17013,7 +17013,7 @@
       "report_id": "r-001218",
       "stated": {
         "name": "Kimberly Nelson",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(254) 555-0168"
       }
@@ -17103,7 +17103,7 @@
       "report_id": "r-001228",
       "stated": {
         "name": "Brian Holmes",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(314) 555-0113"
       }
@@ -17193,7 +17193,7 @@
       "report_id": "r-001238",
       "stated": {
         "name": "Abigail Rogers",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(915) 555-0188"
       }
@@ -17220,7 +17220,7 @@
       "report_id": "r-001241",
       "stated": {
         "name": "Adalberto Corrales",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -17229,8 +17229,8 @@
       "report_id": "r-001242",
       "stated": {
         "name": "Colleen Stevens",
-        "relationship": "stranger",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(216) 555-0168"
       }
     },
@@ -17238,7 +17238,7 @@
       "report_id": "r-001243",
       "stated": {
         "name": "Ramiro Treviño",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(303) 555-0146"
       }
@@ -17364,7 +17364,7 @@
       "report_id": "r-001257",
       "stated": {
         "name": "Federico Lomeli",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -17373,7 +17373,7 @@
       "report_id": "r-001258",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(956) 555-0125"
       }
@@ -17382,7 +17382,7 @@
       "report_id": "r-001259",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(347) 555-0107"
       }
@@ -17400,7 +17400,7 @@
       "report_id": "r-001261",
       "stated": {
         "name": null,
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(337) 555-0108"
       }
@@ -17418,7 +17418,7 @@
       "report_id": "r-001263",
       "stated": {
         "name": "Benjamin Hernandez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(323) 555-0124"
       }
@@ -17436,7 +17436,7 @@
       "report_id": "r-001265",
       "stated": {
         "name": "Sandra Carvajal",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -17472,7 +17472,7 @@
       "report_id": "r-001269",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -17481,7 +17481,7 @@
       "report_id": "r-001270",
       "stated": {
         "name": "Jonathon Mitchell",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(309) 555-0188"
       }
@@ -17517,7 +17517,7 @@
       "report_id": "r-001274",
       "stated": {
         "name": "Alan Long",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(239) 555-0154"
       }
@@ -17526,7 +17526,7 @@
       "report_id": "r-001275",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(903) 555-0146"
       }
@@ -17544,7 +17544,7 @@
       "report_id": "r-001277",
       "stated": {
         "name": "Kevin Young",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -17580,7 +17580,7 @@
       "report_id": "r-001281",
       "stated": {
         "name": "Krista Williams",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -17589,7 +17589,7 @@
       "report_id": "r-001282",
       "stated": {
         "name": "Rocío Carrero",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(330) 555-0182"
       }
@@ -17652,7 +17652,7 @@
       "report_id": "r-001289",
       "stated": {
         "name": "Brian Holmes",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -17670,7 +17670,7 @@
       "report_id": "r-001291",
       "stated": {
         "name": "Ryan Lucas",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(301) 555-0132"
       }
@@ -17688,8 +17688,8 @@
       "report_id": "r-001293",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(210) 555-0157"
       }
     },
@@ -17715,7 +17715,7 @@
       "report_id": "r-001296",
       "stated": {
         "name": null,
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(309) 555-0188"
       }
@@ -17769,7 +17769,7 @@
       "report_id": "r-001302",
       "stated": {
         "name": "Ashley Murphy",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(310) 555-0169"
       }
@@ -17778,7 +17778,7 @@
       "report_id": "r-001303",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(469) 555-0170"
       }
@@ -17805,7 +17805,7 @@
       "report_id": "r-001306",
       "stated": {
         "name": "Kaylee Tran",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -17832,7 +17832,7 @@
       "report_id": "r-001309",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -17841,7 +17841,7 @@
       "report_id": "r-001310",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(240) 555-0103"
       }
@@ -17877,7 +17877,7 @@
       "report_id": "r-001314",
       "stated": {
         "name": "Ignacio Zambrano",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(940) 555-0140"
       }
@@ -17886,7 +17886,7 @@
       "report_id": "r-001315",
       "stated": {
         "name": "Ana Luisa Venegas",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(319) 555-0100"
       }
@@ -17904,7 +17904,7 @@
       "report_id": "r-001317",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(336) 555-0146"
       }
@@ -17940,7 +17940,7 @@
       "report_id": "r-001321",
       "stated": {
         "name": "Daniel Williams",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(320) 555-0117"
       }
@@ -17949,7 +17949,7 @@
       "report_id": "r-001322",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(313) 555-0198"
       }
@@ -17976,8 +17976,8 @@
       "report_id": "r-001325",
       "stated": {
         "name": "Jessica Parker",
-        "relationship": "stranger",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(212) 555-0175"
       }
     },
@@ -18003,7 +18003,7 @@
       "report_id": "r-001328",
       "stated": {
         "name": "Jeff Rice",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18021,7 +18021,7 @@
       "report_id": "r-001330",
       "stated": {
         "name": "Christopher Adams",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(210) 555-0155"
       }
@@ -18048,7 +18048,7 @@
       "report_id": "r-001333",
       "stated": {
         "name": "Carla Rodrígez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18093,7 +18093,7 @@
       "report_id": "r-001338",
       "stated": {
         "name": "Mathew Matthews",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(956) 555-0169"
       }
@@ -18102,7 +18102,7 @@
       "report_id": "r-001339",
       "stated": {
         "name": "Luis Cervántez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18111,7 +18111,7 @@
       "report_id": "r-001340",
       "stated": {
         "name": "Gonzalo Zambrano",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(817) 555-0154"
       }
@@ -18165,7 +18165,7 @@
       "report_id": "r-001346",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(713) 555-0152"
       }
@@ -18183,7 +18183,7 @@
       "report_id": "r-001348",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(225) 555-0167"
       }
@@ -18201,7 +18201,7 @@
       "report_id": "r-001350",
       "stated": {
         "name": "Alexander Weaver",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(682) 555-0142"
       }
@@ -18210,7 +18210,7 @@
       "report_id": "r-001351",
       "stated": {
         "name": "Frank Herrera",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18219,7 +18219,7 @@
       "report_id": "r-001352",
       "stated": {
         "name": "Luke Wood",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18228,7 +18228,7 @@
       "report_id": "r-001353",
       "stated": {
         "name": "James Cook",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(209) 555-0139"
       }
@@ -18237,7 +18237,7 @@
       "report_id": "r-001354",
       "stated": {
         "name": "Edward Proctor",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(210) 555-0162"
       }
@@ -18246,7 +18246,7 @@
       "report_id": "r-001355",
       "stated": {
         "name": "Ramón Zambrano",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(469) 555-0149"
       }
@@ -18282,7 +18282,7 @@
       "report_id": "r-001359",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(432) 555-0178"
       }
@@ -18300,8 +18300,8 @@
       "report_id": "r-001361",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -18309,7 +18309,7 @@
       "report_id": "r-001362",
       "stated": {
         "name": "Brenda Thomas",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(409) 555-0104"
       }
@@ -18318,8 +18318,8 @@
       "report_id": "r-001363",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -18327,8 +18327,8 @@
       "report_id": "r-001364",
       "stated": {
         "name": "Susan Ballard",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(320) 555-0127"
       }
     },
@@ -18336,7 +18336,7 @@
       "report_id": "r-001365",
       "stated": {
         "name": "Luke Jones",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18363,7 +18363,7 @@
       "report_id": "r-001368",
       "stated": {
         "name": "Mayte Mejía",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18390,7 +18390,7 @@
       "report_id": "r-001371",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(248) 555-0185"
       }
@@ -18399,7 +18399,7 @@
       "report_id": "r-001372",
       "stated": {
         "name": "Stephen Taylor",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(314) 555-0121"
       }
@@ -18408,8 +18408,8 @@
       "report_id": "r-001373",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -18426,7 +18426,7 @@
       "report_id": "r-001375",
       "stated": {
         "name": "Francisca Guillen",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(252) 555-0178"
       }
@@ -18444,7 +18444,7 @@
       "report_id": "r-001377",
       "stated": {
         "name": "Scott Hunter",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18453,7 +18453,7 @@
       "report_id": "r-001378",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(309) 555-0152"
       }
@@ -18471,7 +18471,7 @@
       "report_id": "r-001380",
       "stated": {
         "name": "Lee Herrera",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(219) 555-0101"
       }
@@ -18489,7 +18489,7 @@
       "report_id": "r-001382",
       "stated": {
         "name": "Amy Moore",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18498,7 +18498,7 @@
       "report_id": "r-001383",
       "stated": {
         "name": "Silvia Salcedo",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18507,7 +18507,7 @@
       "report_id": "r-001384",
       "stated": {
         "name": "Estela Menchaca",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18516,7 +18516,7 @@
       "report_id": "r-001385",
       "stated": {
         "name": "David Hall",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(217) 555-0173"
       }
@@ -18534,8 +18534,8 @@
       "report_id": "r-001387",
       "stated": {
         "name": "Wesley Carrillo",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(206) 555-0139"
       }
     },
@@ -18552,7 +18552,7 @@
       "report_id": "r-001389",
       "stated": {
         "name": "Benjamin Henry",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(334) 555-0134"
       }
@@ -18561,8 +18561,8 @@
       "report_id": "r-001390",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(229) 555-0162"
       }
     },
@@ -18579,7 +18579,7 @@
       "report_id": "r-001392",
       "stated": {
         "name": "Alonso Rodrígez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18615,7 +18615,7 @@
       "report_id": "r-001396",
       "stated": {
         "name": "Alicia Malave",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18624,8 +18624,8 @@
       "report_id": "r-001397",
       "stated": {
         "name": "Michael Evans",
-        "relationship": "stranger",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(216) 555-0154"
       }
     },
@@ -18660,7 +18660,7 @@
       "report_id": "r-001401",
       "stated": {
         "name": "Shannon Green",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18714,7 +18714,7 @@
       "report_id": "r-001407",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(339) 555-0122"
       }
@@ -18768,7 +18768,7 @@
       "report_id": "r-001413",
       "stated": {
         "name": "Bruno Carrera",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(334) 555-0198"
       }
@@ -18795,7 +18795,7 @@
       "report_id": "r-001416",
       "stated": {
         "name": "Ashlee Lee",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18813,7 +18813,7 @@
       "report_id": "r-001418",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(323) 555-0161"
       }
@@ -18831,7 +18831,7 @@
       "report_id": "r-001420",
       "stated": {
         "name": "Eloy Malave",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18867,8 +18867,8 @@
       "report_id": "r-001424",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(231) 555-0104"
       }
     },
@@ -18885,7 +18885,7 @@
       "report_id": "r-001426",
       "stated": {
         "name": null,
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(310) 555-0164"
       }
@@ -18894,7 +18894,7 @@
       "report_id": "r-001427",
       "stated": {
         "name": "Teresa Johnson",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18912,8 +18912,8 @@
       "report_id": "r-001429",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(229) 555-0155"
       }
     },
@@ -18921,7 +18921,7 @@
       "report_id": "r-001430",
       "stated": {
         "name": "Teresa Nelson",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(212) 555-0159"
       }
@@ -18939,7 +18939,7 @@
       "report_id": "r-001432",
       "stated": {
         "name": "Sara Mullen",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(256) 555-0145"
       }
@@ -18948,7 +18948,7 @@
       "report_id": "r-001433",
       "stated": {
         "name": "Michele Weaver",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(301) 555-0149"
       }
@@ -18957,7 +18957,7 @@
       "report_id": "r-001434",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18975,7 +18975,7 @@
       "report_id": "r-001436",
       "stated": {
         "name": "Brian Holmes",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -18984,8 +18984,8 @@
       "report_id": "r-001437",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -19074,7 +19074,7 @@
       "report_id": "r-001447",
       "stated": {
         "name": "Thomas Maldonado",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(323) 555-0135"
       }
@@ -19083,7 +19083,7 @@
       "report_id": "r-001448",
       "stated": {
         "name": "Stephen Moore",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -19137,7 +19137,7 @@
       "report_id": "r-001454",
       "stated": {
         "name": "Kristina Rice",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(318) 555-0181"
       }
@@ -19182,7 +19182,7 @@
       "report_id": "r-001459",
       "stated": {
         "name": "Gabriela Elizondo",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -19200,7 +19200,7 @@
       "report_id": "r-001461",
       "stated": {
         "name": "Roger Brooks",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -19209,7 +19209,7 @@
       "report_id": "r-001462",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(202) 555-0175"
       }
@@ -19236,7 +19236,7 @@
       "report_id": "r-001465",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(248) 555-0126"
       }
@@ -19254,7 +19254,7 @@
       "report_id": "r-001467",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(361) 555-0166"
       }
@@ -19263,7 +19263,7 @@
       "report_id": "r-001468",
       "stated": {
         "name": "Alejandro Smith",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(305) 555-0199"
       }
@@ -19290,7 +19290,7 @@
       "report_id": "r-001471",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -19308,7 +19308,7 @@
       "report_id": "r-001473",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(269) 555-0103"
       }
@@ -19326,7 +19326,7 @@
       "report_id": "r-001475",
       "stated": {
         "name": null,
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(240) 555-0172"
       }
@@ -19380,7 +19380,7 @@
       "report_id": "r-001481",
       "stated": {
         "name": "Richard Shepherd",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -19398,8 +19398,8 @@
       "report_id": "r-001483",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -19416,7 +19416,7 @@
       "report_id": "r-001485",
       "stated": {
         "name": "Federico Sánchez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -19434,7 +19434,7 @@
       "report_id": "r-001487",
       "stated": {
         "name": "Christopher Mendez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -19443,7 +19443,7 @@
       "report_id": "r-001488",
       "stated": {
         "name": "Sarah James",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -19452,7 +19452,7 @@
       "report_id": "r-001489",
       "stated": {
         "name": null,
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(303) 555-0146"
       }
@@ -19470,7 +19470,7 @@
       "report_id": "r-001491",
       "stated": {
         "name": "David Hernandez",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(225) 555-0183"
       }
@@ -19479,7 +19479,7 @@
       "report_id": "r-001492",
       "stated": {
         "name": "Edward Proctor",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(210) 555-0162"
       }
@@ -19497,7 +19497,7 @@
       "report_id": "r-001494",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(346) 555-0145"
       }
@@ -19524,8 +19524,8 @@
       "report_id": "r-001497",
       "stated": {
         "name": "Eugenio Pérez",
-        "relationship": "stranger",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(713) 555-0181"
       }
     },
@@ -19560,7 +19560,7 @@
       "report_id": "r-001501",
       "stated": {
         "name": "John Maxwell",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(240) 555-0105"
       }
@@ -19569,7 +19569,7 @@
       "report_id": "r-001502",
       "stated": {
         "name": "James Thomas",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(361) 555-0168"
       }
@@ -19596,7 +19596,7 @@
       "report_id": "r-001505",
       "stated": {
         "name": "Diana Pratt",
-        "relationship": "friend",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(323) 555-0119"
       }
@@ -19614,7 +19614,7 @@
       "report_id": "r-001507",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(216) 555-0139"
       }
@@ -19623,8 +19623,8 @@
       "report_id": "r-001508",
       "stated": {
         "name": "Jonathan Andrews",
-        "relationship": "stranger",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": "(903) 555-0165"
       }
     },
@@ -19632,7 +19632,7 @@
       "report_id": "r-001509",
       "stated": {
         "name": "Delia Muro",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(215) 555-0119"
       }
@@ -19641,7 +19641,7 @@
       "report_id": "r-001510",
       "stated": {
         "name": "Darren Forbes",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(315) 555-0117"
       }
@@ -19677,7 +19677,7 @@
       "report_id": "r-001514",
       "stated": {
         "name": "Timoteo Zamudio",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(217) 555-0199"
       }
@@ -19704,7 +19704,7 @@
       "report_id": "r-001517",
       "stated": {
         "name": "Nathan Eaton",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(682) 555-0188"
       }
@@ -19713,7 +19713,7 @@
       "report_id": "r-001518",
       "stated": {
         "name": "Charles Brown",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -19740,7 +19740,7 @@
       "report_id": "r-001521",
       "stated": {
         "name": "Luke Jones",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -19758,7 +19758,7 @@
       "report_id": "r-001523",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(915) 555-0108"
       }
@@ -19767,8 +19767,8 @@
       "report_id": "r-001524",
       "stated": {
         "name": "Omar Hernandes",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -19785,8 +19785,8 @@
       "report_id": "r-001526",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -19812,7 +19812,7 @@
       "report_id": "r-001529",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(239) 555-0127"
       }
@@ -19839,7 +19839,7 @@
       "report_id": "r-001532",
       "stated": {
         "name": "Camila Menchaca",
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -19866,7 +19866,7 @@
       "report_id": "r-001535",
       "stated": {
         "name": "Darren Forbes",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -19875,7 +19875,7 @@
       "report_id": "r-001536",
       "stated": {
         "name": "Nicole Wallace",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -19884,8 +19884,8 @@
       "report_id": "r-001537",
       "stated": {
         "name": "Charles Valencia",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -19902,7 +19902,7 @@
       "report_id": "r-001539",
       "stated": {
         "name": "Amy Moore",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(346) 555-0122"
       }
@@ -19911,8 +19911,8 @@
       "report_id": "r-001540",
       "stated": {
         "name": "Andrea Fisher",
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -19920,7 +19920,7 @@
       "report_id": "r-001541",
       "stated": {
         "name": "Verónica Almanza",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -19956,7 +19956,7 @@
       "report_id": "r-001545",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(262) 555-0176"
       }
@@ -20001,7 +20001,7 @@
       "report_id": "r-001550",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(726) 555-0190"
       }
@@ -20010,7 +20010,7 @@
       "report_id": "r-001551",
       "stated": {
         "name": "Brittany Hanson",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -20019,7 +20019,7 @@
       "report_id": "r-001552",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -20037,7 +20037,7 @@
       "report_id": "r-001554",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -20109,7 +20109,7 @@
       "report_id": "r-001562",
       "stated": {
         "name": "Thomas Simmons",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(213) 555-0115"
       }
@@ -20118,7 +20118,7 @@
       "report_id": "r-001563",
       "stated": {
         "name": "Colleen Newton",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(682) 555-0110"
       }
@@ -20127,7 +20127,7 @@
       "report_id": "r-001564",
       "stated": {
         "name": "Isabel Gastélum",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(208) 555-0107"
       }
@@ -20145,7 +20145,7 @@
       "report_id": "r-001566",
       "stated": {
         "name": "Cathy Rivas",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -20163,7 +20163,7 @@
       "report_id": "r-001568",
       "stated": {
         "name": "Benjamin Henry",
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(334) 555-0134"
       }
@@ -20235,7 +20235,7 @@
       "report_id": "r-001576",
       "stated": {
         "name": null,
-        "relationship": "neighbor",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(409) 555-0171"
       }
@@ -20244,7 +20244,7 @@
       "report_id": "r-001577",
       "stated": {
         "name": "Eloisa Escobar",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(253) 555-0181"
       }
@@ -20280,8 +20280,8 @@
       "report_id": "r-001581",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -20298,7 +20298,7 @@
       "report_id": "r-001583",
       "stated": {
         "name": "Michael Weber",
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(202) 555-0154"
       }
@@ -20307,7 +20307,7 @@
       "report_id": "r-001584",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -20316,7 +20316,7 @@
       "report_id": "r-001585",
       "stated": {
         "name": null,
-        "relationship": "coworker",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": "(228) 555-0198"
       }
@@ -20325,8 +20325,8 @@
       "report_id": "r-001586",
       "stated": {
         "name": null,
-        "relationship": "volunteer",
-        "knows_person": false,
+        "relationship": "unknown",
+        "knows_person": true,
         "phone": null
       }
     },
@@ -20343,7 +20343,7 @@
       "report_id": "r-001588",
       "stated": {
         "name": null,
-        "relationship": "family",
+        "relationship": "unknown",
         "knows_person": true,
         "phone": null
       }
@@ -20398,10 +20398,7 @@
         "person_phone": "(313) 555-0173",
         "address_text": "9760 Johnston Hollow, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin",
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -20449,9 +20446,7 @@
         "person_phone": "(224) 555-0130",
         "address_text": "9814 Tyler View, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -20483,9 +20478,7 @@
         "person_phone": "(215) 555-0160",
         "address_text": "1439 Ward Brook, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -20597,9 +20590,7 @@
         "person_phone": "(205) 555-0105",
         "address_text": "4462 Perez Union, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -20809,9 +20800,7 @@
         "person_phone": "(218) 555-0199",
         "address_text": "3210 Donna Rue, Elmhaven",
         "last_seen_text": "last seen at work at Cedarford Lumber Yard",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -20939,9 +20928,7 @@
         "person_phone": "(216) 555-0131",
         "address_text": "6361 Rodney Drive, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -22121,9 +22108,7 @@
         "person_phone": null,
         "address_text": "2766 Morris Shore, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -23403,9 +23388,7 @@
         "person_phone": "(205) 555-0105",
         "address_text": "4462 Perez Union, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -23797,9 +23780,7 @@
         "person_phone": "(979) 555-0117",
         "address_text": "7670 Hunter Ville, Harlow Springs",
         "last_seen_text": "was staying at Cedarford Motor Inn",
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -23865,9 +23846,7 @@
         "person_phone": "(253) 555-0116",
         "address_text": "7598 Donna Rue, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -23899,9 +23878,7 @@
         "person_phone": "(224) 555-0130",
         "address_text": "9814 Tyler View, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -23983,9 +23960,7 @@
         "person_phone": "(260) 555-0186",
         "address_text": "9146 Suzanne Falls, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -24279,9 +24254,7 @@
         "person_phone": "(320) 555-0153",
         "address_text": "8168 Amy Locks, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -24427,9 +24400,7 @@
         "person_phone": "(260) 555-0186",
         "address_text": "9146 Suzanne Falls, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -24527,9 +24498,7 @@
         "person_phone": "(432) 555-0194",
         "address_text": "5761 Teresa Key, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -24677,9 +24646,7 @@
         "person_phone": "(317) 555-0131",
         "address_text": "4406 Morris Shore, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -25317,9 +25284,7 @@
         "person_phone": "(305) 555-0173",
         "address_text": "863 Ward Brook, Cedarford",
         "last_seen_text": "last seen at work at Elmhaven Medical Clinic",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -25447,9 +25412,7 @@
         "person_phone": "(216) 555-0131",
         "address_text": "6361 Rodney Drive, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -25613,9 +25576,7 @@
         "person_phone": null,
         "address_text": "6708 Tyler View, Pinehollow",
         "last_seen_text": "last seen at work at Mapleridge Lumber Yard",
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -25631,9 +25592,7 @@
         "person_phone": null,
         "address_text": "3810 Dustin Turnpike, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -26468,9 +26427,7 @@
         "person_phone": null,
         "address_text": "8792 Terry Lake, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -26616,9 +26573,7 @@
         "person_phone": null,
         "address_text": "8121 Tyler View, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -26719,9 +26674,7 @@
         "person_phone": "(219) 555-0113",
         "address_text": "6425 Marcus Spurs, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -26833,9 +26786,7 @@
         "person_phone": null,
         "address_text": "4471 Amy Locks, Birchgrove",
         "last_seen_text": "last seen at work at Elmhaven Feed & Supply",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -28160,9 +28111,7 @@
         "person_phone": "(253) 555-0116",
         "address_text": "7598 Donna Rue, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -28194,9 +28143,7 @@
         "person_phone": "(830) 555-0104",
         "address_text": "9574 Dustin Turnpike, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -28276,9 +28223,7 @@
         "person_phone": "(305) 555-0173",
         "address_text": "863 Ward Brook, Cedarford",
         "last_seen_text": "last seen at work at Elmhaven Medical Clinic",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -28892,10 +28837,7 @@
         "person_phone": null,
         "address_text": "7612 Suzanne Falls, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "heart_condition",
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -28911,9 +28853,7 @@
         "person_phone": "(830) 555-0104",
         "address_text": "9574 Dustin Turnpike, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -29061,9 +29001,7 @@
         "person_phone": "(240) 555-0124",
         "address_text": "7959 Tyler View, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -29243,9 +29181,7 @@
         "person_phone": "(312) 555-0141",
         "address_text": "8078 Samantha Stravenue, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -29669,9 +29605,7 @@
         "person_phone": "(201) 555-0113",
         "address_text": "9375 Warner Via, Cedarford",
         "last_seen_text": "last seen at work at Pinehollow Lumber Yard",
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -30077,9 +30011,7 @@
         "person_phone": "(201) 555-0113",
         "address_text": "9375 Warner Via, Cedarford",
         "last_seen_text": "last seen at work at Pinehollow Lumber Yard",
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -30225,9 +30157,7 @@
         "person_phone": null,
         "address_text": "4883 Ramsey Islands, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -31038,9 +30968,7 @@
         "person_phone": null,
         "address_text": "4883 Ramsey Islands, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -31312,9 +31240,7 @@
         "person_phone": null,
         "address_text": "7991 Dustin Turnpike, Fallon City",
         "last_seen_text": "was staying at Birchgrove River Camp",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -32174,9 +32100,7 @@
         "person_phone": "(260) 555-0193",
         "address_text": "3037 Dustin Turnpike, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -32497,9 +32421,7 @@
         "person_phone": "(314) 555-0108",
         "address_text": "4536 Kimberly Brooks, Port Ellis",
         "last_seen_text": "was staying at Elmhaven RV Park",
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -32843,9 +32765,7 @@
         "person_phone": null,
         "address_text": "6708 Tyler View, Pinehollow",
         "last_seen_text": "last seen at work at Mapleridge Lumber Yard",
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -33588,9 +33508,7 @@
         "person_phone": "(337) 555-0104",
         "address_text": "4883 Ramsey Islands, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -33787,9 +33705,7 @@
         "person_phone": null,
         "address_text": "3848 Karen Dam, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -34035,9 +33951,7 @@
         "person_phone": "(309) 555-0100",
         "address_text": "610 Allen Manors, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -34509,9 +34423,7 @@
         "person_phone": "(323) 555-0141",
         "address_text": "7755 Allen Manors, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -34575,9 +34487,7 @@
         "person_phone": "(260) 555-0193",
         "address_text": "3037 Dustin Turnpike, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -34709,9 +34619,7 @@
         "person_phone": "(312) 555-0141",
         "address_text": "8078 Samantha Stravenue, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -34857,9 +34765,7 @@
         "person_phone": "(218) 555-0199",
         "address_text": "3210 Donna Rue, Elmhaven",
         "last_seen_text": "last seen at work at Cedarford Lumber Yard",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -35841,9 +35747,7 @@
         "person_phone": null,
         "address_text": "2727 Warner Via, Pinehollow",
         "last_seen_text": "last seen at school, Birchgrove Elementary School",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -35989,9 +35893,7 @@
         "person_phone": null,
         "address_text": "2727 Warner Via, Pinehollow",
         "last_seen_text": "last seen at school, Birchgrove Elementary School",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -36381,9 +36283,7 @@
         "person_phone": "(216) 555-0106",
         "address_text": "5274 John Common, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -36527,9 +36427,7 @@
         "person_phone": "(253) 555-0139",
         "address_text": "4004 Ramsey Islands, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -36893,9 +36791,7 @@
         "person_phone": "(903) 555-0103",
         "address_text": "2716 Thompson Path, Mapleridge",
         "last_seen_text": "last seen at work at Mapleridge Feed & Supply",
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -36959,10 +36855,7 @@
         "person_phone": "(215) 555-0166",
         "address_text": "1635 Thompson Path, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "insulin",
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -37028,9 +36921,7 @@
         "person_phone": "(239) 555-0119",
         "address_text": "2138 Karen Dam, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -37062,9 +36953,7 @@
         "person_phone": null,
         "address_text": "3810 Dustin Turnpike, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -37130,9 +37019,7 @@
         "person_phone": "(361) 555-0164",
         "address_text": "6003 Pena Fields, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -37379,9 +37266,7 @@
         "person_phone": null,
         "address_text": "2110 Marcus Spurs, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -38333,9 +38218,7 @@
         "person_phone": null,
         "address_text": "989 Martin Branch, Pinehollow",
         "last_seen_text": "last seen at school, Mapleridge Elementary School",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -38483,9 +38366,7 @@
         "person_phone": "(251) 555-0108",
         "address_text": "7224 Morris Shore, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -38989,9 +38870,7 @@
         "person_phone": "(469) 555-0111",
         "address_text": "7841 Kimberly Brooks, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -39055,9 +38934,7 @@
         "person_phone": "(209) 555-0130",
         "address_text": "7800 Terry Lake, Pinehollow",
         "last_seen_text": "last seen at work at Pinehollow Feed & Supply",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -39805,9 +39682,7 @@
         "person_phone": "(940) 555-0110",
         "address_text": "6546 Thompson Path, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -40175,9 +40050,7 @@
         "person_phone": "(940) 555-0197",
         "address_text": "9152 Hanna Canyon, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -40417,9 +40290,7 @@
         "person_phone": "(209) 555-0130",
         "address_text": "7800 Terry Lake, Pinehollow",
         "last_seen_text": "last seen at work at Pinehollow Feed & Supply",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -40515,9 +40386,7 @@
         "person_phone": null,
         "address_text": "5314 Ward Brook, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -40741,9 +40610,7 @@
         "person_phone": "(214) 555-0134",
         "address_text": "4000 Morris Shore, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -40791,10 +40658,7 @@
         "person_phone": "(313) 555-0173",
         "address_text": "9760 Johnston Hollow, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin",
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -40988,9 +40852,7 @@
         "person_phone": "(219) 555-0113",
         "address_text": "6425 Marcus Spurs, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -41772,9 +41634,7 @@
         "person_phone": null,
         "address_text": "9418 Pena Fields, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -41982,9 +41842,7 @@
         "person_phone": "(432) 555-0194",
         "address_text": "5761 Teresa Key, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -42418,9 +42276,7 @@
         "person_phone": "(252) 555-0151",
         "address_text": "5327 Perez Union, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -42520,9 +42376,7 @@
         "person_phone": "(308) 555-0132",
         "address_text": "7537 Rodney Drive, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -42732,9 +42586,7 @@
         "person_phone": "(309) 555-0100",
         "address_text": "610 Allen Manors, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -43142,9 +42994,7 @@
         "person_phone": "(940) 555-0197",
         "address_text": "9152 Hanna Canyon, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -43160,9 +43010,7 @@
         "person_phone": "(320) 555-0153",
         "address_text": "8168 Amy Locks, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -43746,10 +43594,7 @@
         "person_phone": "(215) 555-0166",
         "address_text": "1635 Thompson Path, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "insulin",
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "needs_rescue"
       }
     },
@@ -43879,9 +43724,7 @@
         "person_phone": "(619) 555-0143",
         "address_text": "2011 Martin Branch, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -44689,9 +44532,7 @@
         "person_phone": "(903) 555-0103",
         "address_text": "2716 Thompson Path, Mapleridge",
         "last_seen_text": "last seen at work at Mapleridge Feed & Supply",
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -45495,9 +45336,7 @@
         "person_phone": null,
         "address_text": "4628 John Common, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "dementia"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -45593,9 +45432,7 @@
         "person_phone": "(218) 555-0199",
         "address_text": "3210 Donna Rue, Elmhaven",
         "last_seen_text": "last seen at work at Cedarford Lumber Yard",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -46399,9 +46236,7 @@
         "person_phone": "(940) 555-0197",
         "address_text": "9152 Hanna Canyon, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "wheelchair"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -47145,9 +46980,7 @@
         "person_phone": "(219) 555-0185",
         "address_text": "5168 Warner Via, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -47197,9 +47030,7 @@
         "person_phone": "(314) 555-0167",
         "address_text": "6797 Dustin Turnpike, Birchgrove",
         "last_seen_text": null,
-        "needs": [
-          "lives_alone"
-        ],
+        "needs": [],
         "claim": "missing"
       }
     },
@@ -47519,9 +47350,7 @@
         "person_phone": "(320) 555-0153",
         "address_text": "8168 Amy Locks, Elmhaven",
         "last_seen_text": null,
-        "needs": [
-          "oxygen"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -47553,9 +47382,7 @@
         "person_phone": "(309) 555-0100",
         "address_text": "610 Allen Manors, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -47731,9 +47558,7 @@
         "person_phone": "(253) 555-0139",
         "address_text": "4004 Ramsey Islands, Cedarford",
         "last_seen_text": null,
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -48631,9 +48456,7 @@
         "person_phone": "(323) 555-0141",
         "address_text": "7755 Allen Manors, Pinehollow",
         "last_seen_text": null,
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -48825,9 +48648,7 @@
         "person_phone": "(215) 555-0160",
         "address_text": "1439 Ward Brook, Mapleridge",
         "last_seen_text": null,
-        "needs": [
-          "walker"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },
@@ -48891,9 +48712,7 @@
         "person_phone": null,
         "address_text": "8792 Terry Lake, Cedarford",
         "last_seen_text": "last seen at school, Cedarford Elementary School",
-        "needs": [
-          "insulin"
-        ],
+        "needs": [],
         "claim": "found_safe"
       }
     },

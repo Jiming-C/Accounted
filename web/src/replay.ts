@@ -67,7 +67,7 @@ function caseAt(c: Case, tl: Timeline, cutoff: number): Case | null {
   const f = c.fields;
   return {
     ...c,
-    status: statusAt(c, mentionIds.map((id) => tl.claim.get(id) ?? null), cutoff),
+    status: statusAt(c, mentionIds, tl, cutoff),
     mention_ids: mentionIds,
     fields: {
       name: keep(f.name, null),
@@ -100,13 +100,24 @@ function aliasesAt(
 }
 
 // Only a reviewer closes a case, so confirmed_safe needs the reviewer's
-// status entry to have happened by the cutoff.
-function statusAt(c: Case, claims: (string | null)[], cutoff: number): CaseStatus {
-  if (c.status === "missing" || c.status === "needs_rescue") return c.status;
+// status entry to have happened by the cutoff. Otherwise the latest claim by
+// arrival time decides, as case_status in eval/baselines.py does.
+function statusAt(c: Case, mentionIds: string[], tl: Timeline, cutoff: number): CaseStatus {
   const confirmed = c.history.some(
     (h) => h.action === "status" && h.by === "reviewer" && Date.parse(h.at) <= cutoff,
   );
   if (c.status === "confirmed_safe" && confirmed) return "confirmed_safe";
-  if (claims.includes("found_safe")) return "pending_confirmation";
-  return claims.includes("needs_rescue") ? "needs_rescue" : "missing";
+  let latestAt = -Infinity;
+  let latest: string | null = null;
+  for (const id of mentionIds) {
+    const claim = tl.claim.get(id);
+    if (!claim || claim === "unknown") continue;
+    const at = tl.arrival.get(id)!;
+    if (at > latestAt) {
+      latestAt = at;
+      latest = claim;
+    }
+  }
+  if (latest === "found_safe") return "pending_confirmation";
+  return latest === "needs_rescue" ? "needs_rescue" : "missing";
 }
