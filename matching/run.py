@@ -3,10 +3,17 @@ matching/run.py
 
 Entry point:
     python -m matching.run --dataset generator/data/<dataset> --mode oracle
+    python -m matching.run --dataset generator/data/<dataset> --mode end_to_end
 
 Oracle mode: reads answer_key.json for mention stated-fields,
              reads reports.jsonl for channel and received_at.
              Never reads person_id, people, or map_table.json.
+
+End-to-end mode: reads only the extracted records, out/<dataset>/records.jsonl
+             by default (--records to point elsewhere). Never reads
+             answer_key.json or map_table.json, so it runs on the blind set.
+             Case and review mention IDs are the records' own mention IDs,
+             so every source the dashboard shows resolves to a record.
 
 Writes:
     out/<dataset>/cases.json
@@ -98,21 +105,74 @@ def _load_oracle_mentions(
     return mentions, claims_map, received_at_map
 
 
+def _load_record_mentions(
+    records_path: Path,
+) -> tuple[list[dict[str, Any]], dict[str, str], dict[str, str]]:
+    """
+    Load mention dicts from extracted records (contracts/report_record.schema.json).
+
+    Same return shape as _load_oracle_mentions. The mention's own fields become
+    "stated"; channel, received_at and the reporter's phone come from its record.
+    """
+    mentions: list[dict[str, Any]] = []
+    claims_map: dict[str, str] = {}
+    received_at_map: dict[str, str] = {}
+
+    with open(records_path) as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            rec = json.loads(line)
+            received_at = rec.get("received_at", "")
+            context = {
+                "channel": rec.get("channel", ""),
+                "received_at": received_at,
+                "reporter_phone": (rec.get("reporter") or {}).get("phone"),
+            }
+            for m in rec.get("mentions", []):
+                mid = m["mention_id"]
+                stated = {k: v for k, v in m.items() if k != "mention_id"}
+                mentions.append({
+                    "mention_id": mid,
+                    "stated": stated,
+                    "report_context": dict(context),
+                })
+                claims_map[mid] = stated.get("claim") or "unknown"
+                received_at_map[mid] = received_at
+
+    return mentions, claims_map, received_at_map
+
+
 def run(
     dataset_dir: Path,
     mode: str,
     out_dir: Path,
+    records_path: Path | None = None,
 ) -> int:
     """
     Run the matcher on a dataset.
 
+    mode is "oracle" (answer-key stated fields) or "end_to_end" (extracted
+    records; records_path defaults to out_dir/<dataset>/records.jsonl).
+
     Returns the candidate pair count.
     """
-    if mode != "oracle":
-        raise NotImplementedError(f"Mode {mode!r} not supported yet. Use 'oracle'.")
-
     dataset_name = dataset_dir.name
-    mentions, claims_map, received_at_map = _load_oracle_mentions(dataset_dir)
+
+    if mode == "oracle":
+        mentions, claims_map, received_at_map = _load_oracle_mentions(dataset_dir)
+    elif mode == "end_to_end":
+        if records_path is None:
+            records_path = out_dir / dataset_name / "records.jsonl"
+        if not records_path.exists():
+            raise FileNotFoundError(
+                f"{records_path} not found. Run extraction first: "
+                f"python -m extract.run --dataset {dataset_dir} --client <client>"
+            )
+        mentions, claims_map, received_at_map = _load_record_mentions(records_path)
+    else:
+        raise ValueError(f"Unknown mode {mode!r}. Use 'oracle' or 'end_to_end'.")
 
     # Blocking
     candidate_pairs, pair_count = build_candidate_pairs(mentions)
@@ -179,8 +239,13 @@ def main(argv: list[str] | None = None) -> None:
         help="Path to dataset directory (e.g. generator/data/dev-clean).",
     )
     parser.add_argument(
-        "--mode", default="oracle", choices=["oracle"],
-        help="Evaluation mode (only oracle supported now).",
+        "--mode", default="oracle", choices=["oracle", "end_to_end"],
+        help="oracle: answer-key stated fields. end_to_end: extracted records.",
+    )
+    parser.add_argument(
+        "--records", default=None,
+        help="end_to_end only: records.jsonl to match "
+             "(default: <out-dir>/<dataset>/records.jsonl).",
     )
     parser.add_argument(
         "--out-dir", default="out",
@@ -190,8 +255,15 @@ def main(argv: list[str] | None = None) -> None:
 
     dataset_dir = Path(args.dataset)
     out_dir = Path(args.out_dir)
+    if args.records and args.mode != "end_to_end":
+        parser.error("--records only applies to --mode end_to_end")
 
-    pair_count = run(dataset_dir=dataset_dir, mode=args.mode, out_dir=out_dir)
+    pair_count = run(
+        dataset_dir=dataset_dir,
+        mode=args.mode,
+        out_dir=out_dir,
+        records_path=Path(args.records) if args.records else None,
+    )
     print(f"\nTotal candidate pairs: {pair_count}")
 
 

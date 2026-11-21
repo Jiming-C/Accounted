@@ -3,8 +3,9 @@ matching/cases.py
 
 Build cases.json valid against contracts/case.schema.json.
 
-Every field cites its source mention_ids.
-Disagreements go in conflicts.
+Every field cites every mention that supports its value.
+Real disagreements go in conflicts (two phone numbers, ages 5+ years apart),
+not formatting differences.
 Confidence is the weakest merge score in the case.
 Needs is the union.
 History records each merge.
@@ -14,6 +15,7 @@ Status uses case_status() from eval/baselines.py (the latest claim by received_a
 from __future__ import annotations
 
 import sys
+from collections import Counter
 from datetime import datetime, timezone
 from typing import Any, Optional
 
@@ -22,7 +24,14 @@ from typing import Any, Optional
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).parent.parent))
 from eval.baselines import case_status
 
-from .normalize import normalize_address
+from .normalize import (
+    _clean,
+    age_gap,
+    is_reporter_phone,
+    normalize_address,
+    normalize_phone,
+    phones_match,
+)
 
 
 def _now_iso() -> str:
@@ -88,153 +97,52 @@ def _build_one_case(
     received_at_map: dict[str, str],
     dataset: str,
 ) -> dict[str, Any]:
-    # Gather stated values per field across mentions
-    names: list[tuple[str, str]] = []          # (value, mid)
-    ages: list[tuple[Any, str]] = []
-    phones: list[tuple[str, str]] = []
-    addresses: list[tuple[Any, str]] = []
-    last_seens: list[tuple[str, str]] = []
-    needs_items: list[tuple[list[str], str]] = []
-
+    order = {mid: i for i, mid in enumerate(mention_ids)}
+    stated_by_mid: dict[str, dict[str, Any]] = {}
+    reporter_phone_by_mid: dict[str, Optional[str]] = {}
     for mid in mention_ids:
         m = mention_index.get(mid)
         if m is None:
             continue
-        stated = m.get("stated", {})
+        stated_by_mid[mid] = m.get("stated", {})
+        ctx = m.get("report_context") or {}
+        reporter_phone_by_mid[mid] = ctx.get("reporter_phone")
 
-        name = stated.get("name")
-        if name:
-            names.append((name, mid))
-
-        # Age: store as (min, max) tuple tagged with mid
-        age_min = stated.get("age_min")
-        age_max = stated.get("age_max")
-        if age_min is not None or age_max is not None:
-            ages.append(((age_min, age_max), mid))
-
-        phone = stated.get("person_phone")
-        if phone:
-            phones.append((phone, mid))
-
-        addr = stated.get("address_text")
-        if addr:
-            na = normalize_address(addr)
-            addresses.append((na, mid))
-
-        last_seen = stated.get("last_seen_text")
-        if last_seen:
-            last_seens.append((last_seen, mid))
-
-        needs = stated.get("needs", [])
-        if needs:
-            needs_items.append((needs, mid))
-
-    # -- Name field: use first stated name as primary, rest as aliases --
-    name_value = names[0][0] if names else ""
-    name_sources = [names[0][1]] if names else (mention_ids[:1] if mention_ids else [])
-
-    alias_values: list[str] = []
-    alias_sources: list[str] = []
-    seen_names = {name_value}
-    for name, mid in names[1:]:
-        if name not in seen_names:
-            seen_names.add(name)
-            alias_values.append(name)
-            alias_sources.append(mid)
-
-    # -- Age field: use most specific (narrowest) range --
-    age_value = None
-    age_sources: list[str] = []
-    if ages:
-        # Pick the entry with smallest range (most precise)
-        def _range_width(entry):
-            (mn, mx), _ = entry
-            if mn is None and mx is None:
-                return 9999
-            if mn is None:
-                return 999
-            if mx is None:
-                return 500   # open-ended but has a floor (e.g. elderly 65+)
-            return mx - mn
-        best = min(ages, key=_range_width)
-        (age_min_v, age_max_v), best_mid = best
-        age_value = {"age_min": age_min_v, "age_max": age_max_v}
-        age_sources = [best_mid]
-
-    # -- Phone field: use first stated phone --
-    phone_value = phones[0][0] if phones else None
-    phone_sources = [phones[0][1]] if phones else []
-
-    # -- Address field: use most specific (has house number) --
-    addr_value = None
-    addr_sources: list[str] = []
-    if addresses:
-        # Prefer address with house number
-        with_house = [(na, mid) for na, mid in addresses if na and na.house_number]
-        chosen = with_house[0] if with_house else addresses[0]
-        na, mid = chosen
-        addr_value = {
-            "text": na.raw if na else None,
-            "street": na.street_name if na and na.street_name else None,
-            "town": na.town if na and na.town else None,
-        }
-        addr_sources = [mid]
+    name_value, name_sources, alias_values, alias_sources = _pick_name(stated_by_mid, order)
+    age_value, age_sources, age_conflict = _pick_age(stated_by_mid)
+    phone_value, phone_sources, phone_conflict = _pick_phone(
+        stated_by_mid, reporter_phone_by_mid, order
+    )
+    addr_value, addr_sources = _pick_address(stated_by_mid, order)
 
     # -- Last seen field: use latest by received_at --
     last_seen_value = None
     last_seen_sources: list[str] = []
+    last_seens = [
+        (s["last_seen_text"], mid) for mid, s in stated_by_mid.items() if s.get("last_seen_text")
+    ]
     if last_seens:
-        # Pick the one from the latest received_at
-        def _ts(mid):
-            return received_at_map.get(mid, "")
-        best_ls = max(last_seens, key=lambda x: _ts(x[1]))
+        best_ls = max(last_seens, key=lambda x: received_at_map.get(x[1], ""))
         last_seen_value = best_ls[0]
         last_seen_sources = [best_ls[1]]
 
-    # -- Needs: union --
+    # -- Needs: union, each mention cited once --
     needs_union: list[str] = []
     needs_sources_all: list[str] = []
-    seen_needs: set[str] = set()
-    for needs_list, mid in needs_items:
-        for need in needs_list:
-            if need not in seen_needs:
-                seen_needs.add(need)
+    for mid, s in stated_by_mid.items():
+        needs = s.get("needs") or []
+        for need in needs:
+            if need not in needs_union:
                 needs_union.append(need)
+        if needs and mid not in needs_sources_all:
             needs_sources_all.append(mid)
 
     # -- Conflicts --
     conflicts: list[dict] = []
-
-    # Phone conflict: if more than one distinct phone
-    distinct_phones = {}
-    for phone, mid in phones:
-        if phone not in distinct_phones:
-            distinct_phones[phone] = []
-        distinct_phones[phone].append(mid)
-    if len(distinct_phones) > 1:
-        conflicts.append({
-            "field": "person_phone",
-            "values": [
-                {"value": ph, "sources": srcs}
-                for ph, srcs in distinct_phones.items()
-            ],
-        })
-
-    # Age conflict: if min possible gap >= 5 years across mentions
-    if len(ages) > 1:
-        mins = [mn for (mn, mx), _ in ages if mn is not None]
-        maxs = [mx for (mn, mx), _ in ages if mx is not None]
-        if mins and maxs:
-            overall_min = min(mins)
-            overall_max = max(maxs)
-            if overall_max - overall_min >= 5:
-                conflicts.append({
-                    "field": "age",
-                    "values": [
-                        {"value": {"age_min": mn, "age_max": mx}, "sources": [mid]}
-                        for (mn, mx), mid in ages
-                    ],
-                })
+    if phone_conflict:
+        conflicts.append({"field": "person_phone", "values": phone_conflict})
+    if age_conflict:
+        conflicts.append({"field": "age", "values": age_conflict})
 
     # -- Confidence: weakest merge score in this case --
     confidence = 1.0
@@ -307,3 +215,222 @@ def _build_one_case(
         "confidence": round(confidence, 4),
         "history": history,
     }
+
+# ---------------------------------------------------------------------------
+# Field pickers
+#
+# Each picker returns the case's value plus every mention that supports it,
+# so the dashboard can show all the reports behind a fact, not just one.
+# ---------------------------------------------------------------------------
+
+# Two stated age ranges this many years apart are shown as a conflict.
+# (15+ is a hard block and never reaches a case.)
+_AGE_CONFLICT_GAP = 5
+
+
+def _display_form(raws: list[str]) -> str:
+    """Most common spelling; ties go to the one with capitals, then accents."""
+    counts = Counter(r.strip() for r in raws)
+    return max(
+        counts,
+        key=lambda r: (counts[r], any(c.isupper() for c in r), sum(ord(c) > 127 for c in r)),
+    )
+
+
+def _pick_name(
+    stated_by_mid: dict[str, dict[str, Any]],
+    order: dict[str, int],
+) -> tuple[Optional[str], list[str], list[str], list[str]]:
+    """
+    Group stated names by their folded form (case, accents, spacing).
+    The case name is the group with a first name, then the most mentions,
+    then the most words. Other names and stated aliases become aliases.
+    No stated name gives None.
+    """
+    groups: dict[str, list[tuple[str, str]]] = {}
+    for mid, s in stated_by_mid.items():
+        raw = s.get("name")
+        if raw and _clean(raw):
+            groups.setdefault(_clean(raw), []).append((raw, mid))
+
+    if not groups:
+        name_value, name_sources, chosen = None, [], None
+    else:
+        def rank(key: str) -> tuple:
+            words = len(key.split())
+            return (min(words, 2), len(groups[key]), words, -order[groups[key][0][1]])
+
+        chosen = max(groups, key=rank)
+        name_value = _display_form([raw for raw, _ in groups[chosen]])
+        name_sources = [mid for _, mid in groups[chosen]]
+
+    alias_raws: dict[str, list[str]] = {}
+    alias_sources: list[str] = []
+    for key, members in groups.items():
+        if key != chosen:
+            alias_raws.setdefault(key, []).extend(raw for raw, _ in members)
+            alias_sources.extend(mid for _, mid in members)
+    for mid, s in stated_by_mid.items():
+        for raw in s.get("aliases") or []:
+            key = _clean(raw) if raw else ""
+            if key and key != chosen:
+                alias_raws.setdefault(key, []).append(raw)
+                alias_sources.append(mid)
+
+    alias_values = [_display_form(raws) for raws in alias_raws.values()]
+    alias_sources = sorted(set(alias_sources), key=lambda m: order[m])
+    return name_value, name_sources, alias_values, alias_sources
+
+
+def _pick_phone(
+    stated_by_mid: dict[str, dict[str, Any]],
+    reporter_phone_by_mid: dict[str, Optional[str]],
+    order: dict[str, int],
+) -> tuple[Optional[str], list[str], list[dict[str, Any]]]:
+    """
+    Group person phones that are the same number (phones_match), skipping a
+    phone that is the reporter's own number, the same rule as the hard block.
+    Formatting differences are not conflicts; two numbers are.
+    """
+    groups: list[list[tuple[str, str]]] = []
+    for mid, s in stated_by_mid.items():
+        raw = s.get("person_phone")
+        if not raw or is_reporter_phone(raw, reporter_phone_by_mid.get(mid)):
+            continue
+        for g in groups:
+            if phones_match(g[0][0], raw):
+                g.append((raw, mid))
+                break
+        else:
+            groups.append([(raw, mid)])
+
+    if not groups:
+        return None, [], []
+
+    def display(g: list[tuple[str, str]]) -> str:
+        # Prefer the form with the area code.
+        most_digits = max(len(normalize_phone(raw) or "") for raw, _ in g)
+        return _display_form(
+            [raw for raw, _ in g if len(normalize_phone(raw) or "") == most_digits]
+        )
+
+    best = max(groups, key=lambda g: (len(g), -order[g[0][1]]))
+    conflict = []
+    if len(groups) > 1:
+        conflict = [{"value": display(g), "sources": [mid for _, mid in g]} for g in groups]
+    return display(best), [mid for _, mid in best], conflict
+
+
+def _contains(outer: tuple, inner: tuple) -> bool:
+    """True when age range outer contains inner (None is an open bound)."""
+    o_lo, o_hi = outer
+    i_lo, i_hi = inner
+    lo_ok = o_lo is None or (i_lo is not None and o_lo <= i_lo)
+    hi_ok = o_hi is None or (i_hi is not None and i_hi <= o_hi)
+    return lo_ok and hi_ok
+
+
+def _age_value(age_min: Optional[int], age_max: Optional[int], age_text: Optional[str]) -> Any:
+    """
+    An age as contracts/examples/case.json writes it: a number when exact
+    (72), otherwise the stated words with the range ("70ish (67..73)").
+    """
+    if age_min is not None and age_min == age_max:
+        return age_min
+    if age_max is None:
+        rng = f"{age_min}+"
+    elif age_min is None:
+        rng = f"up to {age_max}"
+    else:
+        rng = f"{age_min}..{age_max}"
+    text = (age_text or "").strip()
+    return f"{text} ({rng})" if text and text != rng else rng
+
+
+def _pick_age(
+    stated_by_mid: dict[str, dict[str, Any]],
+) -> tuple[Any, list[str], list[dict[str, Any]]]:
+    """
+    The narrowest stated range, cited by every mention whose range contains it
+    ("70ish" supports "72"). A conflict is two ranges at least
+    _AGE_CONFLICT_GAP years apart, not two ranges that overlap.
+    """
+    ages: list[tuple[tuple, str]] = []
+    age_texts: dict[tuple, Optional[str]] = {}
+    for mid, s in stated_by_mid.items():
+        mn, mx = s.get("age_min"), s.get("age_max")
+        if mn is not None or mx is not None:
+            ages.append(((mn, mx), mid))
+            age_texts.setdefault((mn, mx), s.get("age_text"))
+    if not ages:
+        return None, [], []
+
+    def width(entry: tuple[tuple, str]) -> int:
+        mn, mx = entry[0]
+        if mn is None:
+            return 999
+        if mx is None:
+            return 500   # open-ended but has a floor (e.g. elderly 65+)
+        return mx - mn
+
+    best_range, _ = min(ages, key=width)
+    sources = [mid for rng, mid in ages if _contains(rng, best_range)]
+
+    distinct: dict[tuple, list[str]] = {}
+    for rng, mid in ages:
+        distinct.setdefault(rng, []).append(mid)
+    ranges = list(distinct)
+    far_apart = any(
+        (age_gap(*a, *b) or 0) >= _AGE_CONFLICT_GAP
+        for i, a in enumerate(ranges)
+        for b in ranges[i + 1:]
+    )
+    conflict = []
+    if far_apart:
+        conflict = [
+            {"value": _age_value(*rng, age_texts.get(rng)), "sources": mids}
+            for rng, mids in distinct.items()
+        ]
+    return _age_value(*best_range, age_texts.get(best_range)), sources, conflict
+
+
+def _pick_address(
+    stated_by_mid: dict[str, dict[str, Any]],
+    order: dict[str, int],
+) -> tuple[Optional[dict[str, Any]], list[str]]:
+    """
+    The (street, town) stated by the most mentions. A mention with the same
+    street and no town supports it too. Ties go to an address with a town,
+    then one with a house number, then the earliest mention.
+    Never reads map_table.json: this is a vote among the reports only.
+    """
+    addresses = []
+    for mid, s in stated_by_mid.items():
+        na = normalize_address(s.get("address_text")) if s.get("address_text") else None
+        if na:
+            addresses.append((na, mid))
+    if not addresses:
+        return None, []
+
+    with_street = [(na, mid) for na, mid in addresses if na.street_name]
+    if not with_street:
+        with_house = [(na, mid) for na, mid in addresses if na.house_number]
+        na, mid = (with_house or addresses)[0]
+        return {"text": na.raw, "street": None, "town": na.town or None}, [mid]
+
+    def supports(na, street: str, town: str) -> bool:
+        return na.street_name == street and (na.town == town or not na.town)
+
+    def rank(key: tuple[str, str]) -> tuple:
+        street, town = key
+        support = [mid for na, mid in with_street if supports(na, street, town)]
+        exact = [(na, mid) for na, mid in with_street if (na.street_name, na.town) == key]
+        has_house = any(na.house_number for na, _ in exact)
+        return (len(support), bool(town), has_house, -min(order[mid] for _, mid in exact))
+
+    keys = {(na.street_name, na.town) for na, _ in with_street}
+    street, town = max(keys, key=rank)
+    exact = [(na, mid) for na, mid in with_street if (na.street_name, na.town) == (street, town)]
+    rep = next((na for na, _ in exact if na.house_number), exact[0][0])
+    sources = [mid for na, mid in with_street if supports(na, street, town)]
+    return {"text": rep.raw, "street": street, "town": town or None}, sources

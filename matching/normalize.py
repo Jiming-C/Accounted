@@ -321,6 +321,21 @@ def phones_match(a: Optional[str], b: Optional[str]) -> bool:
     return da[-10:] == db[-10:]
 
 
+def is_reporter_phone(person_phone: Optional[str], reporter_phone: Optional[str]) -> bool:
+    """
+    True when a stated person_phone is really the reporter's own number
+    (last 7 digits equal). Such a phone is ignored for the hard block and
+    for the case's person_phone field.
+    """
+    if not person_phone or not reporter_phone:
+        return False
+    dp = normalize_phone(person_phone)
+    dr = normalize_phone(reporter_phone)
+    if dp is None or dr is None:
+        return False
+    return dp[-7:] == dr[-7:]
+
+
 # ---------------------------------------------------------------------------
 # Address normalization
 # ---------------------------------------------------------------------------

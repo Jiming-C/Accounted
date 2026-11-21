@@ -38,6 +38,7 @@ from .normalize import (
     normalize_phone,
     normalize_address,
     phones_match,
+    is_reporter_phone,
     ages_overlap,
     age_gap,
     _same_nickname_group,
@@ -83,6 +84,19 @@ def _age_hard_block(
     if gap is None:
         return False   # one side fully unknown -> no block
     return gap >= 15.0
+
+
+def _age_text(age_min, age_max) -> str:
+    """A stated age range as a reviewer reads it: '72', '67-73', '65+', 'not stated'."""
+    if age_min is None and age_max is None:
+        return "not stated"
+    if age_max is None:
+        return f"{age_min}+"
+    if age_min is None:
+        return f"up to {age_max}"
+    if age_min == age_max:
+        return str(age_min)
+    return f"{age_min}-{age_max}"
 
 
 def _phone_hard_block(a_phone_raw, b_phone_raw) -> bool:
@@ -329,7 +343,7 @@ def decide_pair(
         gap = age_gap(a_min, a_max, b_min, b_max)
         reasons.append(
             f"Hard block: age ranges are at least {int(gap)} years apart "
-            f"({a_min}-{a_max} vs {b_min}-{b_max})."
+            f"({_age_text(a_min, a_max)} vs {_age_text(b_min, b_max)})."
         )
         return {
             "decision": "keep_apart",
@@ -351,20 +365,9 @@ def decide_pair(
     a_reporter_phone = ctx_a.get("reporter_phone")
     b_reporter_phone = ctx_b.get("reporter_phone")
 
-    def _is_reporter_phone(person_phone: str | None, reporter_phone: str | None) -> bool:
-        """True when person_phone's last 7 digits match reporter_phone's last 7 digits."""
-        if not person_phone or not reporter_phone:
-            return False
-        from .normalize import normalize_phone
-        dp = normalize_phone(person_phone)
-        dr = normalize_phone(reporter_phone)
-        if dp is None or dr is None:
-            return False
-        return dp[-7:] == dr[-7:]
-
     # Treat person_phone as absent if it matches the reporter's own phone
-    a_phone_eff = None if _is_reporter_phone(a_phone, a_reporter_phone) else a_phone
-    b_phone_eff = None if _is_reporter_phone(b_phone, b_reporter_phone) else b_phone
+    a_phone_eff = None if is_reporter_phone(a_phone, a_reporter_phone) else a_phone
+    b_phone_eff = None if is_reporter_phone(b_phone, b_reporter_phone) else b_phone
 
     if _phone_hard_block(a_phone_eff, b_phone_eff):
         reasons.append(
@@ -428,9 +431,11 @@ def decide_pair(
         # Only add score when at least one side has a stated age
         if not (a_min is None and a_max is None and b_min is None and b_max is None):
             score += _W_AGE_OVERLAP
-            reasons.append(
-                f"Age ranges overlap ({a_min}-{a_max} vs {b_min}-{b_max})."
-            )
+            a_age, b_age = _age_text(a_min, a_max), _age_text(b_min, b_max)
+            if "not stated" in (a_age, b_age):
+                reasons.append(f"Age stated in only one report ({a_age} vs {b_age}).")
+            else:
+                reasons.append(f"Age ranges overlap ({a_age} vs {b_age}).")
     # (non-overlap below hard-block threshold: no extra penalty)
 
     # ------------------------------------------------------------------
