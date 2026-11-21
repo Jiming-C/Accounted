@@ -86,6 +86,19 @@ def _age_hard_block(
     return gap >= 15.0
 
 
+def _age_text(age_min, age_max) -> str:
+    """A stated age range as a reviewer reads it: '72', '67-73', '65+', 'not stated'."""
+    if age_min is None and age_max is None:
+        return "not stated"
+    if age_max is None:
+        return f"{age_min}+"
+    if age_min is None:
+        return f"up to {age_max}"
+    if age_min == age_max:
+        return str(age_min)
+    return f"{age_min}-{age_max}"
+
+
 def _phone_hard_block(a_phone_raw, b_phone_raw) -> bool:
     """
     True when both mentions state a person phone AND they differ.
@@ -330,7 +343,7 @@ def decide_pair(
         gap = age_gap(a_min, a_max, b_min, b_max)
         reasons.append(
             f"Hard block: age ranges are at least {int(gap)} years apart "
-            f"({a_min}-{a_max} vs {b_min}-{b_max})."
+            f"({_age_text(a_min, a_max)} vs {_age_text(b_min, b_max)})."
         )
         return {
             "decision": "keep_apart",
@@ -418,9 +431,11 @@ def decide_pair(
         # Only add score when at least one side has a stated age
         if not (a_min is None and a_max is None and b_min is None and b_max is None):
             score += _W_AGE_OVERLAP
-            reasons.append(
-                f"Age ranges overlap ({a_min}-{a_max} vs {b_min}-{b_max})."
-            )
+            a_age, b_age = _age_text(a_min, a_max), _age_text(b_min, b_max)
+            if "not stated" in (a_age, b_age):
+                reasons.append(f"Age stated in only one report ({a_age} vs {b_age}).")
+            else:
+                reasons.append(f"Age ranges overlap ({a_age} vs {b_age}).")
     # (non-overlap below hard-block threshold: no extra penalty)
 
     # ------------------------------------------------------------------

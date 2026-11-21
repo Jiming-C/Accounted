@@ -451,3 +451,32 @@ class TestReviewQueueDedup:
         assert len(ka_items) == 1, (
             f"Expected 1 keep_apart item (deduped by case pair), got {len(ka_items)}"
         )
+
+
+# ---------------------------------------------------------------------------
+# Review reasons read as plain ages (the dashboard shows them as written)
+# ---------------------------------------------------------------------------
+
+class TestAgeReasonText:
+    def test_overlap_uses_plain_ages(self):
+        r = decide_pair(
+            _mention("Bobby Ramirez", age_min=67, age_max=73),
+            _mention("Bobby Ramirez", age_min=72, age_max=72),
+        )
+        assert "Age ranges overlap (67-73 vs 72)." in r["reasons"]
+
+    def test_one_side_unstated_says_so(self):
+        r = decide_pair(
+            _mention("Bobby Ramirez", age_min=65, age_max=None),
+            _mention("Bobby Ramirez"),
+        )
+        assert "Age stated in only one report (65+ vs not stated)." in r["reasons"]
+        assert not any("None" in reason for reason in r["reasons"])
+
+    def test_hard_block_uses_plain_ages(self):
+        r = decide_pair(
+            _mention("Roberto Ramirez", age_min=72, age_max=72),
+            _mention("Robert Ramirez Jr", age_min=40, age_max=40),
+        )
+        assert r["hard_block"]
+        assert any("(72 vs 40)" in reason for reason in r["reasons"])
