@@ -38,6 +38,7 @@ from .normalize import (
     normalize_phone,
     normalize_address,
     phones_match,
+    is_reporter_phone,
     ages_overlap,
     age_gap,
     _same_nickname_group,
@@ -351,20 +352,9 @@ def decide_pair(
     a_reporter_phone = ctx_a.get("reporter_phone")
     b_reporter_phone = ctx_b.get("reporter_phone")
 
-    def _is_reporter_phone(person_phone: str | None, reporter_phone: str | None) -> bool:
-        """True when person_phone's last 7 digits match reporter_phone's last 7 digits."""
-        if not person_phone or not reporter_phone:
-            return False
-        from .normalize import normalize_phone
-        dp = normalize_phone(person_phone)
-        dr = normalize_phone(reporter_phone)
-        if dp is None or dr is None:
-            return False
-        return dp[-7:] == dr[-7:]
-
     # Treat person_phone as absent if it matches the reporter's own phone
-    a_phone_eff = None if _is_reporter_phone(a_phone, a_reporter_phone) else a_phone
-    b_phone_eff = None if _is_reporter_phone(b_phone, b_reporter_phone) else b_phone
+    a_phone_eff = None if is_reporter_phone(a_phone, a_reporter_phone) else a_phone
+    b_phone_eff = None if is_reporter_phone(b_phone, b_reporter_phone) else b_phone
 
     if _phone_hard_block(a_phone_eff, b_phone_eff):
         reasons.append(
