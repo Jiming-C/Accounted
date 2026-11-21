@@ -42,7 +42,7 @@ export default function ScoreboardView({ boards, sample }: Props) {
   const counts = rows[0]?.counts;
 
   return (
-    <section className="panel scoreboard">
+    <section className="scoreboard">
       {sample && (
         <p className="notice">
           Sample numbers for laying out the page. They are not results. Real numbers come from{" "}
@@ -51,7 +51,7 @@ export default function ScoreboardView({ boards, sample }: Props) {
       )}
       <header className="detail-head">
         <div>
-          <h2>Scoreboard</h2>
+          <h1 className="page-title">Scoreboard</h1>
           {counts && (
             <p className="muted small">
               Dataset <code>{rows[0].dataset}</code> · {counts.reports} reports · {counts.mentions} people

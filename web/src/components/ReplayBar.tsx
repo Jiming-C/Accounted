@@ -31,7 +31,7 @@ export default function ReplayBar({ records, step, playing, onStep, onPlaying }:
 
   if (step === null) {
     return (
-      <div className="replay panel">
+      <div className="replay">
         <button
           className="primary"
           onClick={() => {
@@ -50,7 +50,7 @@ export default function ReplayBar({ records, step, playing, onStep, onPlaying }:
 
   const last = step > 0 ? records[step - 1] : null;
   return (
-    <div className="replay panel">
+    <div className="replay">
       <button
         className="primary"
         onClick={() => {

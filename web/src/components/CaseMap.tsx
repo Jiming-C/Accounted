@@ -10,10 +10,10 @@ interface Props {
 }
 
 const STATUS_COLOR: Record<Case["status"], string> = {
-  needs_rescue: "#b42318",
-  missing: "#b54708",
-  pending_confirmation: "#175cd3",
-  confirmed_safe: "#667085",
+  needs_rescue: "#ff7a59",
+  missing: "#ffc799",
+  pending_confirmation: "#9cc3ff",
+  confirmed_safe: "#8a8577",
 };
 
 export default function CaseMap({ cases, streets, selectedId, onSelect }: Props) {
@@ -31,7 +31,7 @@ export default function CaseMap({ cases, streets, selectedId, onSelect }: Props)
     : { center: [30.27, -97.74] as [number, number], zoom: 12 };
 
   return (
-    <div className="panel map-panel">
+    <div className="map-frame">
       <MapContainer {...view} className="map" scrollWheelZoom={false}>
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -45,8 +45,9 @@ export default function CaseMap({ cases, streets, selectedId, onSelect }: Props)
             pathOptions={{
               color: STATUS_COLOR[c.status],
               fillColor: STATUS_COLOR[c.status],
-              fillOpacity: c.case_id === selectedId ? 0.9 : 0.55,
-              weight: c.case_id === selectedId ? 3 : 1,
+              fillOpacity: c.case_id === selectedId ? 0.95 : 0.6,
+              weight: c.case_id === selectedId ? 6 : 0,
+              opacity: 0.25,
             }}
             eventHandlers={{ click: () => onSelect(c.case_id) }}
           >
@@ -54,7 +55,7 @@ export default function CaseMap({ cases, streets, selectedId, onSelect }: Props)
           </CircleMarker>
         ))}
       </MapContainer>
-      <p className="muted small">
+      <p className="map-note">
         Pins are street-level, never a house.
         {unplaced > 0 && ` ${unplaced} ${unplaced === 1 ? "case has" : "cases have"} no pin because the street or town is unknown.`}
       </p>
