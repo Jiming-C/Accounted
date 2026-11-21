@@ -45,16 +45,19 @@ export default function CaseDetail({ item, index }: Props) {
   const sources = sourcesFor(item.mention_ids, index);
 
   return (
-    <article className="panel detail">
+    <article className="detail">
       <header className="detail-head">
         <div>
           <h2>{displayName(item)}</h2>
-          <p className="muted small">
-            Case {item.case_id} · confidence {Math.round(item.confidence * 100)}%
-          </p>
+          <p className="detail-id">Case {item.case_id}</p>
         </div>
         <span className={`badge status-${item.status}`}>{STATUS_LABEL[item.status]}</span>
       </header>
+      <div className="meter" role="meter" aria-label="Confidence" aria-valuenow={Math.round(item.confidence * 100)} aria-valuemin={0} aria-valuemax={100}>
+        <span className="meter-fill" style={{ width: `${item.confidence * 100}%` }} />
+        <span className="meter-label">Confidence</span>
+        <span className="meter-value">{Math.round(item.confidence * 100)}%</span>
+      </div>
 
       <table className="fields">
         <tbody>

@@ -9,19 +9,18 @@ interface Props {
 export default function StillMissing({ cases, countedSeparately }: Props) {
   const { total, pending } = countStillMissing(cases);
   return (
-    <div className="counter" aria-live="polite">
-      <div className="counter-main">
-        <span className="counter-number">{total}</span>
-        <span className="counter-label">still missing</span>
-      </div>
-      {pending > 0 && (
-        <span className="counter-sub muted small">
-          {pending} found safe, waiting for confirmation (not counted)
-        </span>
-      )}
-      <span className="counter-sub muted small">
+    <header className="hero" aria-live="polite">
+      <h1 className="hero-number">{total}</h1>
+      <p className="hero-label">still missing</p>
+      <p className="hero-sub">
         {countedSeparately} if every report is counted as a different person
-      </span>
-    </div>
+        {pending > 0 && (
+          <>
+            <br />
+            {pending} found safe, waiting for confirmation (not counted)
+          </>
+        )}
+      </p>
+    </header>
   );
 }

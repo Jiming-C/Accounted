@@ -36,70 +36,76 @@ export default function App({ dataset, scoreboards, sampleScores }: Props) {
   const selected = cases.find((c) => c.case_id === selectedId) ?? null;
 
   return (
-    <div className="app">
-      <header className="topbar">
-        <div>
-          <h1>Accounted</h1>
-          <p className="muted">
-            Dataset <code>{dataset.name}</code>, updated {formatTime(dataset.generatedAt)},{" "}
-            {dataset.records.length} reports
-          </p>
-          <nav className="tabs" aria-label="Views">
-            {(["cases", "scoreboard"] as Tab[]).map((t) => (
-              <button
-                key={t}
-                className={tab === t ? "tab active" : "tab"}
-                aria-current={tab === t}
-                onClick={() => setTab(t)}
-              >
-                {t === "cases" ? "Cases" : "Scoreboard"}
-              </button>
-            ))}
-          </nav>
+    <div className={`shell${tab === "scoreboard" ? " wide" : ""}`}>
+      <aside className="rail">
+        <div className="brand">
+          <span className="brand-dot" aria-hidden />
+          <span>Accounted</span>
         </div>
+        <nav className="tabs" aria-label="Views">
+          {(["cases", "scoreboard"] as Tab[]).map((t) => (
+            <button
+              key={t}
+              className={tab === t ? "tab active" : "tab"}
+              aria-current={tab === t}
+              onClick={() => setTab(t)}
+            >
+              {t === "cases" ? "Cases" : "Scoreboard"}
+            </button>
+          ))}
+        </nav>
         {tab === "cases" && (
-          <StillMissing cases={cases} countedSeparately={countSeparately(timeline, cutoff)} />
+          <CaseList
+            cases={shown}
+            total={cases.length}
+            filter={filter}
+            onFilter={setFilter}
+            selectedId={selectedId}
+            onSelect={setSelectedId}
+          />
         )}
-      </header>
+        <p className="rail-foot">
+          Dataset <code>{dataset.name}</code>
+          <br />
+          Updated {formatTime(dataset.generatedAt)}
+          <br />
+          {dataset.records.length} reports
+        </p>
+      </aside>
 
       {tab === "scoreboard" ? (
-        <ScoreboardView boards={scoreboards} sample={sampleScores} />
+        <main className="stage">
+          <ScoreboardView boards={scoreboards} sample={sampleScores} />
+        </main>
       ) : (
         <>
-          <ReplayBar
-            records={timeline.records}
-            step={step}
-            playing={playing}
-            onStep={setStep}
-            onPlaying={setPlaying}
-          />
-          <main className="layout">
-            <CaseList
+          <main className="stage">
+            <StillMissing cases={cases} countedSeparately={countSeparately(timeline, cutoff)} />
+            <CaseMap
               cases={shown}
-              total={cases.length}
-              filter={filter}
-              onFilter={setFilter}
+              streets={dataset.mapTable.streets}
               selectedId={selectedId}
               onSelect={setSelectedId}
             />
-            <section className="right">
-              <CaseMap
-                cases={shown}
-                streets={dataset.mapTable.streets}
-                selectedId={selectedId}
-                onSelect={setSelectedId}
-              />
-              {selected ? (
-                <CaseDetail key={selected.case_id} item={selected} index={index} />
-              ) : (
-                <p className="muted panel">
-                  {selectedId && step !== null
-                    ? "No report about this person has come in yet at this point in the replay."
-                    : "Pick a case from the list."}
-                </p>
-              )}
-            </section>
+            <ReplayBar
+              records={timeline.records}
+              step={step}
+              playing={playing}
+              onStep={setStep}
+              onPlaying={setPlaying}
+            />
           </main>
+          <aside className="inspector">
+            {selected ? (
+              <CaseDetail key={selected.case_id} item={selected} index={index} />
+            ) : (
+              <p className="muted">
+                {selectedId && step !== null
+                  ? "No report about this person has come in yet at this point in the replay."
+                  : "Pick a case from the list."}
+              </p>
+            )}
+          </aside>
         </>
       )}
     </div>
