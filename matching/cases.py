@@ -330,19 +330,38 @@ def _contains(outer: tuple, inner: tuple) -> bool:
     return lo_ok and hi_ok
 
 
+def _age_value(age_min: Optional[int], age_max: Optional[int], age_text: Optional[str]) -> Any:
+    """
+    An age as contracts/examples/case.json writes it: a number when exact
+    (72), otherwise the stated words with the range ("70ish (67..73)").
+    """
+    if age_min is not None and age_min == age_max:
+        return age_min
+    if age_max is None:
+        rng = f"{age_min}+"
+    elif age_min is None:
+        rng = f"up to {age_max}"
+    else:
+        rng = f"{age_min}..{age_max}"
+    text = (age_text or "").strip()
+    return f"{text} ({rng})" if text and text != rng else rng
+
+
 def _pick_age(
     stated_by_mid: dict[str, dict[str, Any]],
-) -> tuple[Optional[dict[str, Any]], list[str], list[dict[str, Any]]]:
+) -> tuple[Any, list[str], list[dict[str, Any]]]:
     """
     The narrowest stated range, cited by every mention whose range contains it
     ("70ish" supports "72"). A conflict is two ranges at least
     _AGE_CONFLICT_GAP years apart, not two ranges that overlap.
     """
     ages: list[tuple[tuple, str]] = []
+    age_texts: dict[tuple, Optional[str]] = {}
     for mid, s in stated_by_mid.items():
         mn, mx = s.get("age_min"), s.get("age_max")
         if mn is not None or mx is not None:
             ages.append(((mn, mx), mid))
+            age_texts.setdefault((mn, mx), s.get("age_text"))
     if not ages:
         return None, [], []
 
@@ -369,11 +388,10 @@ def _pick_age(
     conflict = []
     if far_apart:
         conflict = [
-            {"value": {"age_min": mn, "age_max": mx}, "sources": mids}
-            for (mn, mx), mids in distinct.items()
+            {"value": _age_value(*rng, age_texts.get(rng)), "sources": mids}
+            for rng, mids in distinct.items()
         ]
-    value = {"age_min": best_range[0], "age_max": best_range[1]}
-    return value, sources, conflict
+    return _age_value(*best_range, age_texts.get(best_range)), sources, conflict
 
 
 def _pick_address(

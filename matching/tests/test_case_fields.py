@@ -123,21 +123,28 @@ def test_overlapping_ages_support_the_narrowest_one():
         {"id": "r-2#1", "age_text": "72", "age_min": 72, "age_max": 72},
         {"id": "r-3#1", "age_text": "elderly", "age_min": 65, "age_max": None},
     )
-    assert c["fields"]["age"] == {
-        "value": {"age_min": 72, "age_max": 72},
-        "sources": ["r-1#1", "r-2#1", "r-3#1"],
-    }
+    assert c["fields"]["age"] == {"value": 72, "sources": ["r-1#1", "r-2#1", "r-3#1"]}
     assert _conflict(c, "age") is None
+
+
+def test_age_range_reads_like_the_contract_example():
+    """contracts/examples/case.json: 72, or "70ish (67..73)"."""
+    c = _case({"id": "r-1#1", "age_text": "70ish", "age_min": 67, "age_max": 73})
+    assert c["fields"]["age"]["value"] == "70ish (67..73)"
+    c = _case({"id": "r-1#1", "age_text": "elderly", "age_min": 65, "age_max": None})
+    assert c["fields"]["age"]["value"] == "elderly (65+)"
+    c = _case({"id": "r-1#1", "age_min": 70, "age_max": 79})
+    assert c["fields"]["age"]["value"] == "70..79"
 
 
 def test_ages_five_years_apart_are_a_conflict():
     c = _case(
-        {"id": "r-1#1", "age_min": 30, "age_max": 30},
-        {"id": "r-2#1", "age_min": 36, "age_max": 36},
+        {"id": "r-1#1", "age_text": "about 30", "age_min": 27, "age_max": 33},
+        {"id": "r-2#1", "age_text": "40", "age_min": 40, "age_max": 40},
     )
     assert _conflict(c, "age") == [
-        {"value": {"age_min": 30, "age_max": 30}, "sources": ["r-1#1"]},
-        {"value": {"age_min": 36, "age_max": 36}, "sources": ["r-2#1"]},
+        {"value": "about 30 (27..33)", "sources": ["r-1#1"]},
+        {"value": 40, "sources": ["r-2#1"]},
     ]
 
 
