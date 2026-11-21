@@ -130,8 +130,55 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 1px s
 .map { height: 460px; background: #0b0c10; }
 .map-note { position: absolute; left: 14px; bottom: 10px; z-index: 500; margin: 0; font-size: 11px; color: var(--muted); pointer-events: none; }
 .leaflet-container { font-family: inherit; }
-/* Standard OSM tiles, inverted to sit on the dark canvas without a keyed dark tile service. */
-.leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.78) contrast(0.92) saturate(0.25); }
+/* Standard OSM tiles, inverted into a night view without a keyed dark tile service. */
+.leaflet-tile-pane { filter: invert(1) hue-rotate(200deg) brightness(0.42) contrast(1.15) saturate(0.35); }
+/* Night-side shading and a thin lit limb on the upper right, like a planet edge. */
+.map-frame::after {
+  content: ""; position: absolute; inset: 0; z-index: 450; pointer-events: none; border-radius: inherit;
+  background:
+    radial-gradient(120% 90% at 30% 70%, transparent 45%, rgba(4, 5, 9, 0.75) 100%),
+    radial-gradient(80% 70% at 100% 0%, rgba(170, 190, 230, 0.16), transparent 60%);
+  box-shadow: inset -2px 2px 0 rgba(200, 215, 245, 0.08), inset 0 0 80px rgba(0, 0, 0, 0.6);
+}
+
+/* Case lights: a hot core inside a wide soft bloom. */
+.light { pointer-events: auto; }
+.light span {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle, var(--core) 0 7%, var(--glow) 14%, transparent 62%);
+  filter: blur(0.3px);
+  mix-blend-mode: screen;
+}
+.light span::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle, var(--halo) 0%, transparent 70%);
+  opacity: 0.55;
+}
+/* Scattered specks around the core, like the lights of a town seen from orbit. */
+.light-needs_rescue::after, .light-missing::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at 28% 40%, var(--core) 0 1px, transparent 2px),
+    radial-gradient(circle at 66% 30%, var(--glow) 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 64%, var(--core) 0 1px, transparent 2px),
+    radial-gradient(circle at 38% 70%, var(--glow) 0 1px, transparent 2px),
+    radial-gradient(circle at 55% 78%, var(--glow) 0 0.8px, transparent 1.6px),
+    radial-gradient(circle at 20% 58%, var(--glow) 0 0.8px, transparent 1.6px),
+    radial-gradient(circle at 80% 46%, var(--glow) 0 0.8px, transparent 1.6px),
+    radial-gradient(circle at 46% 22%, var(--glow) 0 0.8px, transparent 1.6px);
+}
+.light-needs_rescue { --core: #fff3e0; --glow: rgba(255, 122, 60, 0.95); --halo: rgba(255, 90, 40, 0.5); }
+.light-missing { --core: #fff6e6; --glow: rgba(255, 176, 90, 0.85); --halo: rgba(255, 150, 60, 0.4); }
+.light-pending_confirmation { --core: #f1f6ff; --glow: rgba(156, 195, 255, 0.7); --halo: rgba(120, 160, 255, 0.3); }
+.light-confirmed_safe { --core: rgba(242, 232, 208, 0.7); --glow: rgba(138, 133, 119, 0.5); --halo: transparent; }
+.light-needs_rescue span::after { animation: flicker 2.4s ease-in-out infinite; }
+.light.selected span { background: radial-gradient(circle, var(--core) 0 9%, var(--glow) 16%, transparent 66%); }
+.light.selected::before {
+  content: ""; position: absolute; inset: 18%; border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(242, 232, 208, 0.55);
+}
+@keyframes flicker { 0%, 100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 0.85; transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .light-needs_rescue span::after { animation: none; } }
 .leaflet-control-attribution { background: rgba(7, 8, 13, 0.7) !important; color: var(--muted) !important; font-size: 9px; }
 .leaflet-control-attribution a { color: var(--ink-2) !important; }
 .leaflet-bar { border: 0 !important; box-shadow: var(--highlight) !important; }
