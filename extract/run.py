@@ -228,6 +228,26 @@ def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache", n_e
         # only cache once it has parsed and validated
         cache.put(key, response)
 
+    # Step 2b: normalize empty strings from LLM output to None
+    _reporter_norm = ("name", "phone")
+    _mention_norm = ("name", "age_text", "person_phone", "address_text", "last_seen_text", "description")
+    reporter_norm = dict(parsed["reporter"])
+    for field in _reporter_norm:
+        val = reporter_norm.get(field)
+        if isinstance(val, str) and val.strip() == "":
+            reporter_norm[field] = None
+    mentions_norm: list[dict] = []
+    for m in parsed["mentions"]:
+        m = dict(m)
+        for field in _mention_norm:
+            val = m.get(field)
+            if isinstance(val, str) and val.strip() == "":
+                m[field] = None
+        orig_aliases = m.get("aliases", [])
+        m["aliases"] = [a for a in orig_aliases if isinstance(a, str) and a.strip() != ""]
+        mentions_norm.append(m)
+    parsed = {"reporter": reporter_norm, "mentions": mentions_norm}
+
     # Step 3: grounding
     raw_text = raw["raw_text"]
     _REPORTER_GROUNDED = ("name", "phone")

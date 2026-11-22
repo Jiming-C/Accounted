@@ -456,3 +456,97 @@ def test_quota_exceeded_propagates_from_extract_report() -> None:
 
     with pytest.raises(QuotaExceeded):
         extract_report(raw, fake, cache)
+
+
+# ---------------------------------------------------------------------------
+# Normalization tests (empty-string → None)
+# ---------------------------------------------------------------------------
+
+_RAW_MIA = {
+    "report_id": "r-norm-001",
+    "channel": "hotline",
+    "received_at": "2026-09-12T05:30:00-05:00",
+    "raw_text": "Mia Cole, 54, missing.",
+    "channel_fields": None,
+}
+
+
+def test_norm_empty_string_phone_and_address_become_none() -> None:
+    """LLM returns person_phone='' and address_text='   ' → both become None, record validates, no ungrounded flag for them."""
+
+    def fn(system: str, user: str, schema: dict) -> str:
+        return json.dumps({
+            "reporter": {"name": None, "relationship": "unknown", "knows_person": False, "phone": None},
+            "mentions": [{
+                "name": "Mia Cole",
+                "aliases": [],
+                "age_text": "54",
+                "sex": "unknown",
+                "person_phone": "",
+                "address_text": "   ",
+                "last_seen_text": None,
+                "needs": [],
+                "claim": "missing",
+                "description": None,
+            }],
+        })
+
+    record = extract_report(_RAW_MIA, FakeClient(fn), JsonlCache(None))
+
+    assert record["mentions"][0]["person_phone"] is None
+    assert record["mentions"][0]["address_text"] is None
+    errors = validate_record(record)
+    assert errors == [], f"Validation errors: {errors}"
+    flags = record["extraction"]["flags"]
+    assert not any(f.startswith("ungrounded:m1.person_phone") for f in flags)
+    assert not any(f.startswith("ungrounded:m1.address_text") for f in flags)
+
+
+def test_norm_empty_reporter_name_becomes_none() -> None:
+    """LLM returns reporter name='' → becomes None."""
+
+    def fn(system: str, user: str, schema: dict) -> str:
+        return json.dumps({
+            "reporter": {"name": "", "relationship": "unknown", "knows_person": False, "phone": None},
+            "mentions": [{
+                "name": "Mia Cole",
+                "aliases": [],
+                "age_text": "54",
+                "sex": "unknown",
+                "person_phone": None,
+                "address_text": None,
+                "last_seen_text": None,
+                "needs": [],
+                "claim": "missing",
+                "description": None,
+            }],
+        })
+
+    record = extract_report(_RAW_MIA, FakeClient(fn), JsonlCache(None))
+
+    assert record["reporter"]["name"] is None
+
+
+def test_norm_empty_alias_dropped() -> None:
+    """LLM returns aliases=['', 'Mia'] → empty string dropped, result is ['Mia']."""
+
+    def fn(system: str, user: str, schema: dict) -> str:
+        return json.dumps({
+            "reporter": {"name": None, "relationship": "unknown", "knows_person": False, "phone": None},
+            "mentions": [{
+                "name": "Mia Cole",
+                "aliases": ["", "Mia"],
+                "age_text": "54",
+                "sex": "unknown",
+                "person_phone": None,
+                "address_text": None,
+                "last_seen_text": None,
+                "needs": [],
+                "claim": "missing",
+                "description": None,
+            }],
+        })
+
+    record = extract_report(_RAW_MIA, FakeClient(fn), JsonlCache(None))
+
+    assert record["mentions"][0]["aliases"] == ["Mia"]
