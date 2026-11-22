@@ -1,4 +1,5 @@
-import { CircleMarker, MapContainer, TileLayer, Tooltip } from "react-leaflet";
+import { divIcon } from "leaflet";
+import { MapContainer, Marker, TileLayer, Tooltip } from "react-leaflet";
 import { displayName, locate } from "../data";
 import type { Case, StreetEntry } from "../types";
 
@@ -9,12 +10,17 @@ interface Props {
   onSelect: (id: string) => void;
 }
 
-const STATUS_COLOR: Record<Case["status"], string> = {
-  needs_rescue: "#ff7a59",
-  missing: "#ffc799",
-  pending_confirmation: "#9cc3ff",
-  confirmed_safe: "#8a8577",
-};
+// Each case is a point of light on a night map, sized and lit by urgency.
+function lightIcon(status: Case["status"], selected: boolean) {
+  const size = selected ? 84 : 60;
+  return divIcon({
+    className: `light light-${status}${selected ? " selected" : ""}`,
+    html: "<span></span>",
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
+    tooltipAnchor: [0, -size / 4],
+  });
+}
 
 export default function CaseMap({ cases, streets, selectedId, onSelect }: Props) {
   const pins = cases.flatMap((c) => {
@@ -38,21 +44,15 @@ export default function CaseMap({ cases, streets, selectedId, onSelect }: Props)
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         {pins.map(({ c, spot }) => (
-          <CircleMarker
+          <Marker
             key={c.case_id}
-            center={[spot.lat, spot.lon]}
-            radius={c.case_id === selectedId ? 11 : 7}
-            pathOptions={{
-              color: STATUS_COLOR[c.status],
-              fillColor: STATUS_COLOR[c.status],
-              fillOpacity: c.case_id === selectedId ? 0.95 : 0.6,
-              weight: c.case_id === selectedId ? 6 : 0,
-              opacity: 0.25,
-            }}
+            position={[spot.lat, spot.lon]}
+            icon={lightIcon(c.status, c.case_id === selectedId)}
+            zIndexOffset={c.case_id === selectedId ? 1000 : 0}
             eventHandlers={{ click: () => onSelect(c.case_id) }}
           >
-            <Tooltip>{displayName(c)}</Tooltip>
-          </CircleMarker>
+            <Tooltip direction="top">{displayName(c)}</Tooltip>
+          </Marker>
         ))}
       </MapContainer>
       <p className="map-note">
