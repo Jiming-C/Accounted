@@ -250,3 +250,10 @@ def test_tiebreak_output_passes_the_contract(tmp_path, reply):
             schema=json.loads((ROOT / "contracts" / schema_file).read_text()),
             format_checker=jsonschema.FormatChecker(),
         )
+
+
+def test_notes_and_model_reason_are_capped():
+    long = "y" * 500
+    p = tb.build_prompt(_m("r-1#1", name="Ana"), _m("r-2#1", name="Ana"), {"score": 0.3, "reasons": [long]})
+    assert "y" * 121 not in p
+    assert len(tb.parse(_reply("unsure", long)).reason) == 200

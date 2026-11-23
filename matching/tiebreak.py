@@ -20,8 +20,9 @@ never sees answer_key.json, person_id or map_table.json.
 
 Report text can come from public posts, so a field could carry text aimed at
 the model. The fields go in as a JSON object the system prompt calls data,
-the free-text description is left out, and each value is capped at
-_MAX_CHARS. A "same" still can't cross a hard block, and every model merge is
+the free-text description is left out, and each value and matcher note is
+capped at _MAX_CHARS. The model's reason is capped at _MAX_REASON before it
+is stored. A "same" still can't cross a hard block, and every model merge is
 written into the case history.
 """
 
@@ -79,7 +80,8 @@ _FIELDS = [
     ("claim", "Report says"),
 ]
 
-_MAX_CHARS = 120
+_MAX_CHARS = 120     # each report field and matcher note in the prompt
+_MAX_REASON = 200    # the model's reason, as stored
 
 
 def _age(stated: dict[str, Any]) -> Optional[str]:
@@ -114,7 +116,7 @@ def describe(mention: dict[str, Any]) -> str:
 
 
 def build_prompt(a: dict[str, Any], b: dict[str, Any], result: dict[str, Any]) -> str:
-    reasons = "\n".join(f"- {r}" for r in result.get("reasons", [])) or "- (none)"
+    reasons = "\n".join(f"- {r[:_MAX_CHARS]}" for r in result.get("reasons", [])) or "- (none)"
     return (
         f"Report A\n{describe(a)}\n\n"
         f"Report B\n{describe(b)}\n\n"
@@ -227,7 +229,8 @@ def parse(raw: str) -> Answer:
     if not isinstance(obj, dict):
         return Answer("unsure", "model reply was not a JSON object")
     decision = obj.get("decision")
-    reason = str(obj.get("reason") or "").strip()
+    # The reason lands in case history and review reasons, so keep it short.
+    reason = str(obj.get("reason") or "").strip()[:_MAX_REASON]
     if decision not in ("same", "different", "unsure"):
         return Answer("unsure", f"model gave no usable decision ({decision!r})")
     return Answer(decision, reason or "no reason given")
