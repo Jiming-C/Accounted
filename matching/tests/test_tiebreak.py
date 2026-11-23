@@ -1,0 +1,240 @@
+"""
+matching/tests/test_tiebreak.py
+
+The LLM tie-break (#81) with a fake model. The rules under test:
+  - a "same" never crosses a hard block, even through other mentions
+  - a "same" never joins cases another answer says are different people
+  - only "different" from every answer takes a pair out of review
+  - anything else (unsure, bad JSON, a failed call) stays in review
+  - merge-score pairs parked by a hard block are never asked
+  - a quota stop raises, and the answers so far are cached
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from extract.llm import FakeClient, QuotaExceeded
+from matching import tiebreak as tb
+from matching.pair import decide_pair
+from matching.run import run
+
+ROOT = Path(__file__).parent.parent.parent
+HAND = ROOT / "eval" / "fixtures" / "hand"
+
+
+def _m(mid: str, **stated) -> dict:
+    return {
+        "mention_id": mid,
+        "stated": stated,
+        "report_context": {"channel": "hotline", "received_at": "2026-09-12T08:00:00-05:00", "reporter_phone": None},
+    }
+
+
+def _reply(decision: str, reason: str = "test") -> str:
+    return json.dumps({"decision": decision, "reason": reason})
+
+
+def _setup(clusters, band, mentions, answers):
+    """band: list of (a, b, score). answers: (a, b) -> decision."""
+    index = {m["mention_id"]: m for m in mentions}
+    review = [
+        {"pair": (a, b), "result": {"decision": "review", "score": s, "reasons": ["matcher note"], "hard_block": False}}
+        for a, b, s in band
+    ]
+    questions = tb.choose_questions(review, clusters, index)
+    ans = {q.pair: tb.Answer(answers[q.pair], f"said {answers[q.pair]}") for q in questions}
+    return tb.apply(clusters, review, questions, ans, index, "fake"), review
+
+
+# -- apply ------------------------------------------------------------------
+
+def test_same_merges_the_two_cases():
+    mentions = [_m("r-1#1", name="Helen Weaver", age_min=17, age_max=17), _m("r-2#1", name="Weaver")]
+    out, _ = _setup([["r-1#1"], ["r-2#1"]], [("r-1#1", "r-2#1", 0.3)], mentions, {("r-1#1", "r-2#1"): "same"})
+    assert sorted(map(sorted, out.clusters)) == [["r-1#1", "r-2#1"]]
+    assert out.review_pairs == []
+    assert out.stats["merged"] == 1
+    assert "model tie-break (fake)" in out.merge_notes["r-1#1"][0]
+
+
+def test_same_never_crosses_a_hard_block():
+    # r-3#1 is already with r-1#1; it is 40 years from r-2#1, a hard block.
+    mentions = [
+        _m("r-1#1", name="Robert Ramirez"),
+        _m("r-2#1", name="Robert Ramirez", age_min=30, age_max=30),
+        _m("r-3#1", name="Robert Ramirez", age_min=72, age_max=72),
+    ]
+    out, _ = _setup(
+        [["r-1#1", "r-3#1"], ["r-2#1"]],
+        [("r-1#1", "r-2#1", 0.4)],
+        mentions,
+        {("r-1#1", "r-2#1"): "same"},
+    )
+    assert sorted(map(sorted, out.clusters)) == [["r-1#1", "r-3#1"], ["r-2#1"]]
+    assert out.stats["refused_hard_block"] == 1
+    [left] = out.review_pairs
+    assert "hard block" in left["result"]["reasons"][-1]
+
+
+def test_same_never_joins_cases_another_answer_calls_different():
+    mentions = [_m("r-1#1", name="Ana Cruz"), _m("r-2#1", name="Ana Cruz"), _m("r-3#1", name="Ana Cruz")]
+    out, _ = _setup(
+        [["r-1#1"], ["r-2#1"], ["r-3#1"]],
+        [("r-2#1", "r-3#1", 0.45), ("r-1#1", "r-2#1", 0.40), ("r-1#1", "r-3#1", 0.30)],
+        mentions,
+        {("r-2#1", "r-3#1"): "same", ("r-1#1", "r-2#1"): "same", ("r-1#1", "r-3#1"): "different"},
+    )
+    assert sorted(map(sorted, out.clusters)) == [["r-1#1"], ["r-2#1", "r-3#1"]]
+    assert out.stats["refused_disagree"] == 1
+    # The answers between {r-1} and {r-2, r-3} disagree, so both pairs stay in review.
+    assert {rp["pair"] for rp in out.review_pairs} == {("r-1#1", "r-2#1"), ("r-1#1", "r-3#1")}
+
+
+def test_different_takes_the_pair_out_of_review():
+    mentions = [_m("r-1#1", name="Ana Cruz"), _m("r-2#1", name="Ana Cruz")]
+    out, _ = _setup([["r-1#1"], ["r-2#1"]], [("r-1#1", "r-2#1", 0.3)], mentions, {("r-1#1", "r-2#1"): "different"})
+    assert sorted(map(sorted, out.clusters)) == [["r-1#1"], ["r-2#1"]]
+    assert out.review_pairs == []
+
+
+def test_unsure_stays_in_review_with_the_models_reason():
+    mentions = [_m("r-1#1", name="Ana Cruz"), _m("r-2#1", name="Ana Cruz")]
+    out, _ = _setup([["r-1#1"], ["r-2#1"]], [("r-1#1", "r-2#1", 0.3)], mentions, {("r-1#1", "r-2#1"): "unsure"})
+    [left] = out.review_pairs
+    assert left["result"]["reasons"] == ["matcher note", "Model (fake) unsure: said unsure"]
+
+
+def test_merge_pairs_held_back_by_a_hard_block_are_not_asked():
+    mentions = [_m("r-1#1", name="Ana Cruz"), _m("r-2#1", name="Ana Cruz")]
+    review = [{"pair": ("r-1#1", "r-2#1"), "result": {"decision": "merge", "score": 0.7, "reasons": []}}]
+    assert tb.choose_questions(review, [["r-1#1"], ["r-2#1"]], {m["mention_id"]: m for m in mentions}) == []
+
+
+def test_one_question_per_pair_of_cases():
+    mentions = [_m(f"r-{i}#1", name="Ana Cruz") for i in range(1, 4)]
+    review = [
+        {"pair": ("r-1#1", "r-3#1"), "result": {"decision": "review", "score": 0.30, "reasons": []}},
+        {"pair": ("r-2#1", "r-3#1"), "result": {"decision": "review", "score": 0.45, "reasons": []}},
+    ]
+    qs = tb.choose_questions(review, [["r-1#1", "r-2#1"], ["r-3#1"]], {m["mention_id"]: m for m in mentions})
+    assert [q.pair for q in qs] == [("r-2#1", "r-3#1")]
+
+
+# -- replies, failures, quota, cache ----------------------------------------
+
+@pytest.mark.parametrize("raw", ["not json", "[]", json.dumps({"decision": "yes"}), json.dumps({"reason": "x"})])
+def test_unreadable_reply_is_unsure(raw):
+    assert tb.parse(raw).decision == "unsure"
+
+
+def test_failed_call_is_unsure_and_merges_nothing(tmp_path):
+    def boom(system, user, schema):
+        raise RuntimeError("network down")
+
+    q = tb.Question(("r-1#1", "r-2#1"), {"score": 0.3, "reasons": []}, "prompt")
+    answers = tb.ask([q], FakeClient(boom), tb.AnswerCache(tmp_path / "c.jsonl"))
+    assert answers[q.pair].decision == "unsure"
+    assert not (tmp_path / "c.jsonl").exists()   # failures are not cached
+
+
+def test_quota_stop_raises_and_keeps_answers_so_far(tmp_path):
+    calls = []
+
+    def first_then_quota(system, user, schema):
+        calls.append(user)
+        if len(calls) > 1:
+            raise QuotaExceeded("token_quota_reached")
+        return _reply("different")
+
+    qs = [tb.Question((f"r-{i}#1", f"r-{i}#2"), {"score": 0.3, "reasons": []}, f"prompt {i}") for i in range(3)]
+    cache_path = tmp_path / "c.jsonl"
+    with pytest.raises(QuotaExceeded) as err:
+        tb.ask(qs, FakeClient(first_then_quota), tb.AnswerCache(cache_path))
+    assert (err.value.answered, err.value.total) == (1, 3)
+
+    # A rerun after the quota resets asks only what's left.
+    resume = FakeClient(lambda s, u, sc: _reply("unsure"))
+    answers = tb.ask(qs, resume, tb.AnswerCache(cache_path))
+    assert len(resume.calls) == 2
+    assert answers[qs[0].pair].decision == "different" and answers[qs[0].pair].cached
+
+    again = FakeClient(lambda s, u, sc: _reply("same"))
+    answers = tb.ask(qs, again, tb.AnswerCache(cache_path))
+    assert len(again.calls) == 0 and all(a.cached for a in answers.values())
+
+    other_model = FakeClient(lambda s, u, sc: _reply("unsure"), name="other")
+    tb.ask(qs, other_model, tb.AnswerCache(cache_path))
+    assert len(other_model.calls) == 3   # the cache is per model
+
+
+def test_cache_key_is_the_prompt_not_the_ids():
+    assert tb.AnswerCache.key("fake", "same prompt") == tb.AnswerCache.key("fake", "same prompt")
+    assert tb.AnswerCache.key("fake", "p") != tb.AnswerCache.key("other", "p")
+
+
+def test_prompt_has_stated_fields_and_no_ids():
+    a = _m("r-000123#1", name="Bobby Ramirez", age_text="70ish", age_min=67, age_max=73, claim="found_safe")
+    b = _m("r-000456#2", name="Roberto Ramírez")
+    p = tb.build_prompt(a, b, {"score": 0.3, "reasons": ["Nickname match."]})
+    assert "Bobby Ramirez" in p and "70ish (67-73)" in p and "found safe" in p and "Nickname match." in p
+    assert "r-000" not in p
+
+
+# -- through run() ----------------------------------------------------------
+
+def _cases(d: Path) -> list[dict]:
+    return json.loads((d / "cases.json").read_text())["cases"]
+
+
+def _items(d: Path) -> list[dict]:
+    return json.loads((d / "review_queue.json").read_text())["items"]
+
+
+def test_off_by_default_and_dry_run_writes_nothing(tmp_path, capsys):
+    run(dataset_dir=HAND, mode="oracle", out_dir=tmp_path / "dry", tiebreak_dry_run=True)
+    assert "Tie-break:" in capsys.readouterr().out
+    assert not (tmp_path / "dry" / "hand" / "cases.json").exists()
+
+
+def test_a_model_that_always_says_same_cannot_merge_a_hard_block(tmp_path):
+    client = FakeClient(lambda s, u, sc: _reply("same", "looks alike"), name="yes-man")
+    run(dataset_dir=HAND, mode="oracle", out_dir=tmp_path, tiebreak=client)
+    assert client.calls
+    index = {}
+    ak = json.loads((HAND / "answer_key.json").read_text())
+    for m in ak["mentions"]:
+        index[f"{m['report_id']}#{m['n']}"] = {"stated": m["stated"]}
+    for c in _cases(tmp_path / "hand"):
+        mids = c["mention_ids"]
+        for i, a in enumerate(mids):
+            for b in mids[i + 1:]:
+                assert not decide_pair(index[a], index[b])["hard_block"], (c["case_id"], a, b)
+
+
+def test_unsure_model_changes_only_review_reasons(tmp_path):
+    run(dataset_dir=HAND, mode="oracle", out_dir=tmp_path / "plain")
+    client = FakeClient(lambda s, u, sc: _reply("unsure", "can't tell"), name="shrug")
+    run(dataset_dir=HAND, mode="oracle", out_dir=tmp_path / "tb", tiebreak=client)
+    groups = lambda d: sorted(sorted(c["mention_ids"]) for c in _cases(d))
+    assert groups(tmp_path / "tb" / "hand") == groups(tmp_path / "plain" / "hand")
+    assert len(_items(tmp_path / "tb" / "hand")) == len(_items(tmp_path / "plain" / "hand"))
+    assert client.calls   # the hand fixture has review-band pairs to ask about
+    assert any("Model (shrug) unsure: can't tell" in r for it in _items(tmp_path / "tb" / "hand") for r in it["reasons"])
+
+
+@pytest.mark.parametrize("reply", ["same", "different"])
+def test_tiebreak_output_passes_the_contract(tmp_path, reply):
+    import jsonschema
+
+    client = FakeClient(lambda s, u, sc: _reply(reply), name=reply)
+    run(dataset_dir=HAND, mode="oracle", out_dir=tmp_path, tiebreak=client)
+    for out_file, schema_file in [("cases.json", "case.schema.json"), ("review_queue.json", "review_item.schema.json")]:
+        jsonschema.validate(
+            instance=json.loads((tmp_path / "hand" / out_file).read_text()),
+            schema=json.loads((ROOT / "contracts" / schema_file).read_text()),
+            format_checker=jsonschema.FormatChecker(),
+        )

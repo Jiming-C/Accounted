@@ -51,9 +51,14 @@ def build_cases(
     claims_map: dict[str, str],
     received_at_map: dict[str, str],
     dataset: str,
+    merge_notes: Optional[dict[str, list[str]]] = None,
 ) -> dict[str, Any]:
     """
     Build a cases.json dict from clusters of mention IDs.
+
+    merge_notes maps a mention_id to history details for merges that weren't
+    the matcher's own (the model tie-break). Each case gets one "merge"
+    history entry per note on any of its mentions.
 
     Parameters
     ----------
@@ -78,6 +83,15 @@ def build_cases(
             received_at_map=received_at_map,
             dataset=dataset,
         )
+        notes: list[str] = []
+        for mid in sorted(mids):
+            for note in (merge_notes or {}).get(mid, []):
+                if note not in notes:
+                    notes.append(note)
+        for note in notes:
+            case["history"].append(
+                {"at": _now_iso(), "action": "merge", "by": "system", "detail": note}
+            )
         cases.append(case)
 
     return {

@@ -45,6 +45,40 @@ class _UnionFind:
         return dict(g)
 
 
+def cross_cluster_hard_block(
+    uf: _UnionFind,
+    mid_a: str,
+    mid_b: str,
+    all_ids: list[str],
+    mention_index: dict[str, dict[str, Any]],
+    pair_results: dict[tuple[str, str], dict[str, Any]],
+) -> dict[str, Any] | None:
+    """
+    Check every pair across the clusters of mid_a and mid_b for a hard block.
+    Returns the first blocked pair as {"pair", "result"}, or None when joining
+    is allowed. pair_results caches decide_pair results by sorted pair.
+    """
+    root_a, root_b = uf.find(mid_a), uf.find(mid_b)
+    cluster_a = [m for m in all_ids if uf.find(m) == root_a]
+    cluster_b = [m for m in all_ids if uf.find(m) == root_b]
+    for ma in cluster_a:
+        for mb in cluster_b:
+            key = (ma, mb) if ma < mb else (mb, ma)
+            # Use cached result if available, otherwise compute
+            if key in pair_results:
+                xr = pair_results[key]
+            else:
+                xa = mention_index.get(key[0])
+                xb = mention_index.get(key[1])
+                if not (xa and xb):
+                    continue
+                xr = decide_pair(xa, xb)
+                pair_results[key] = xr
+            if xr["hard_block"]:
+                return {"pair": key, "result": xr}
+    return None
+
+
 def cluster_mentions(
     mentions: list[dict[str, Any]],
     candidate_pairs: list[tuple[str, str]],
@@ -101,40 +135,12 @@ def cluster_mentions(
             continue
 
         # decision == "merge": check cross-cluster for hard blocks before joining
-        root_a = uf.find(mid_a)
-        root_b = uf.find(mid_b)
-
-        if root_a == root_b:
+        if uf.find(mid_a) == uf.find(mid_b):
             continue   # already in the same cluster
 
-        # Collect members of each cluster
-        cluster_a = [m for m in all_ids if uf.find(m) == root_a]
-        cluster_b = [m for m in all_ids if uf.find(m) == root_b]
-
-        # Check all cross pairs for hard blocks
-        hard_blocked = False
-        for ma in cluster_a:
-            for mb in cluster_b:
-                key = (ma, mb) if ma < mb else (mb, ma)
-                # Use cached result if available, otherwise compute
-                if key in pair_results:
-                    xr = pair_results[key]
-                else:
-                    xa = mention_index.get(key[0])
-                    xb = mention_index.get(key[1])
-                    if xa and xb:
-                        xr = decide_pair(xa, xb)
-                        pair_results[key] = xr
-                    else:
-                        continue
-                if xr["hard_block"]:
-                    hard_blocked = True
-                    blocked.append({"pair": key, "result": xr})
-                    break
-            if hard_blocked:
-                break
-
-        if hard_blocked:
+        block = cross_cluster_hard_block(uf, mid_a, mid_b, all_ids, mention_index, pair_results)
+        if block is not None:
+            blocked.append(block)
             # Don't join; send original merge pair to review instead
             review_pairs.append({"pair": (mid_a, mid_b), "result": result})
             continue
