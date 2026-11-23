@@ -257,3 +257,28 @@ blockquote { margin: 0; white-space: pre-wrap; color: var(--ink-2); line-height:
 .scores td.bad { color: var(--rescue); }
 .scores td.good { color: #9fe0b0; }
 .scoreboard > p:last-child { margin: 0; color: var(--muted); line-height: 1.6; }
+
+/* Review queue */
+.tabs .tab { padding-left: 4px; padding-right: 4px; white-space: nowrap; font-size: 12px; }
+.review { display: grid; gap: 16px; max-width: 860px; }
+.review header p { margin: 6px 0 0; }
+.review button.link { border: 0; background: none; color: var(--ink-2); padding: 0; cursor: pointer; text-decoration: underline; text-align: left; }
+.review-note { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); color: var(--pending); box-shadow: var(--highlight); }
+.review-card { display: grid; gap: 14px; padding: 18px; border-radius: 12px; background: var(--surface); box-shadow: var(--highlight); }
+.review-meta { display: flex; justify-content: space-between; margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.review-cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.review-cases.single { grid-template-columns: minmax(0, 1fr); }
+.review-case { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 12px; border-radius: 8px; background: var(--surface-2); box-shadow: var(--highlight); }
+.review-case strong { font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
+.review-card .plain { margin: 0; color: var(--ink-2); }
+.hard-block { margin: 0; color: var(--rescue); font-weight: 500; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.decide { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 6px 14px; border: 0; border-radius: 8px; background: var(--fill); box-shadow: var(--highlight); cursor: pointer; }
+.decide:hover:not(:disabled) { background: #3a3b40; }
+.decide:disabled { opacity: 0.38; cursor: not-allowed; }
+.decide.suggested { background: var(--ink); color: var(--bg); }
+.decide.suggested:hover:not(:disabled) { background: #fff6e2; }
+.decide span { font-size: 10px; opacity: 0.68; }
+.review-decided summary { cursor: pointer; color: var(--ink-2); }
+.review-decided ul { margin-top: 10px; color: var(--ink-2); }
+@media (max-width: 640px) { .review-cases { grid-template-columns: minmax(0, 1fr); } }

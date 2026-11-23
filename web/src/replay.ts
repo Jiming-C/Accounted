@@ -107,6 +107,11 @@ function statusAt(c: Case, mentionIds: string[], tl: Timeline, cutoff: number): 
     (h) => h.action === "status" && h.by === "reviewer" && Date.parse(h.at) <= cutoff,
   );
   if (c.status === "confirmed_safe" && confirmed) return "confirmed_safe";
+  return latestClaimStatus(mentionIds, tl) ?? "missing";
+}
+
+// Null when none of the mentions makes a claim.
+export function latestClaimStatus(mentionIds: string[], tl: Timeline): CaseStatus | null {
   let latestAt = -Infinity;
   let latest: string | null = null;
   for (const id of mentionIds) {
@@ -118,6 +123,7 @@ function statusAt(c: Case, mentionIds: string[], tl: Timeline, cutoff: number): 
       latest = claim;
     }
   }
+  if (latest === null) return null;
   if (latest === "found_safe") return "pending_confirmation";
   return latest === "needs_rescue" ? "needs_rescue" : "missing";
 }

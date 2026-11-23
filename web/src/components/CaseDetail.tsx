@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { displayName, sourcesFor } from "../data";
 import { CHANNEL_LABEL, NEED_LABEL, STATUS_LABEL, formatTime, titleCase } from "../labels";
-import type { Case, ReportRecord } from "../types";
+import type { AddressValue, Case, ReportRecord } from "../types";
 
 interface Props {
   item: Case;
@@ -38,6 +38,12 @@ function rows(c: Case): Row[] {
       sources: f.needs.sources,
     },
   ];
+}
+
+function conflictValue(field: string, value: unknown): string {
+  if (field !== "address" || value === null) return String(value);
+  const a = value as AddressValue;
+  return a.text ?? [a.street, a.town].filter(Boolean).join(", ");
 }
 
 export default function CaseDetail({ item, index }: Props) {
@@ -89,7 +95,7 @@ export default function CaseDetail({ item, index }: Props) {
             {item.conflicts.map((c) => (
               <li key={c.field}>
                 <strong>{titleCase(c.field)}:</strong>{" "}
-                {c.values.map((v) => `${String(v.value)} (${v.sources.join(", ")})`).join(" vs ")}
+                {c.values.map((v) => `${conflictValue(c.field, v.value)} (${v.sources.join(", ")})`).join(" vs ")}
               </li>
             ))}
           </ul>
