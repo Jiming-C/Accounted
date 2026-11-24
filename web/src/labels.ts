@@ -32,6 +32,13 @@ export const CHANNEL_LABEL: Record<Channel, string> = {
   "211": "211",
 };
 
+export const DECISION_LABEL: Record<string, string> = {
+  merge: "Merged",
+  keep_apart: "Kept apart",
+  confirm_safe: "Confirmed safe",
+  already_merged: "Already merged",
+};
+
 export function formatTime(iso: string): string {
   return new Date(iso).toLocaleString("en-US", {
     month: "short",

@@ -420,8 +420,14 @@ def decide_pair(
     # Phone match (strong positive evidence)
     # Use effective phones (excluding reporter's own phone)
     # ------------------------------------------------------------------
+    # corroborated: some evidence besides the name (and besides a one-sided
+    # age or a shared town) backs this pair. See cluster.py for how links
+    # without it are handled.
+    corroborated = False
+
     if a_phone_eff and b_phone_eff and phones_match(a_phone_eff, b_phone_eff):
         score += _W_PHONE_MATCH
+        corroborated = True
         reasons.append(f"Same person phone ({a_phone_eff!r}).")
 
     # ------------------------------------------------------------------
@@ -435,6 +441,7 @@ def decide_pair(
             if "not stated" in (a_age, b_age):
                 reasons.append(f"Age stated in only one report ({a_age} vs {b_age}).")
             else:
+                corroborated = True
                 reasons.append(f"Age ranges overlap ({a_age} vs {b_age}).")
     # (non-overlap below hard-block threshold: no extra penalty)
 
@@ -468,6 +475,9 @@ def decide_pair(
             and addr_b.town
             and addr_a.town == addr_b.town
         )
+
+        if house_match or street_match or fuzzy_street:
+            corroborated = True
 
         if house_match and street_match:
             score += _W_ADDR_HOUSENUMBER_STREET
@@ -536,4 +546,5 @@ def decide_pair(
         "hard_block": False,
         "reasons": reasons,
         "score": round(score, 4),
+        "corroborated": corroborated,
     }
