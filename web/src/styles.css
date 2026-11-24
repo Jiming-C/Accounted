@@ -282,3 +282,7 @@ blockquote { margin: 0; white-space: pre-wrap; color: var(--ink-2); line-height:
 .review-decided summary { cursor: pointer; color: var(--ink-2); }
 .review-decided ul { margin-top: 10px; color: var(--ink-2); }
 @media (max-width: 640px) { .review-cases { grid-template-columns: minmax(0, 1fr); } }
+.decide.more { justify-self: start; }
+.boot { padding: 56px 40px; color: var(--muted); }
+.light.dense::after { display: none; }
+.light.dense span { background: radial-gradient(circle, var(--core) 0 10%, var(--glow) 20%, transparent 64%); }

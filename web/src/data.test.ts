@@ -50,6 +50,15 @@ describe("locate", () => {
   it("gives no pin without a street", () => {
     expect(locate(null, "riverbend", streets)).toBeNull();
   });
+
+  it("matches a misspelled street within the town", () => {
+    expect(locate("mil st", "cedar hollow", streets)?.lat).toBe(3);
+  });
+
+  it("gives no pin for a misspelling in another town or far off", () => {
+    expect(locate("mil st", null, streets)).toBeNull();
+    expect(locate("maple ave", "cedar hollow", streets)).toBeNull();
+  });
 });
 
 describe("sources", () => {
