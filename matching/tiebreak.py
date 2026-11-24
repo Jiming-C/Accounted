@@ -6,8 +6,10 @@ LLM tie-break for the review band (#81).
 The matcher sends pairs it can't decide (score 0.25 to 0.50) to the review
 queue. This asks a model about them, one question per pair of cases:
 
-  same       -> merge the two cases, but only if no hard block and no
-                "different" answer sits between them (AGENTS.md section 7)
+  same       -> merge the two cases, but only if none of the cases the "same"
+                answers would join disagree: a hard block, ages 5+ years
+                apart, two house numbers, or a "different" answer
+                (AGENTS.md section 7; the same test as cluster.py)
   different  -> keep apart: the pair leaves the review queue
   unsure     -> stays in the review queue, with the model's reason
 
@@ -34,7 +36,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional
 
-from .cluster import _UnionFind, cross_cluster_hard_block
+from itertools import combinations
+
+from .cluster import _UnionFind, _disagree
+from .pair import decide_pair
 
 PROMPT_VERSION = "tiebreak-v2"
 
@@ -293,7 +298,6 @@ def apply(
         for m in c[1:]:
             uf.union(c[0], m)
 
-    pair_results: dict[tuple[str, str], dict[str, Any]] = {}
     different = [q.pair for q in questions if answers.get(q.pair, Answer("unsure", "")).decision == "different"]
     merge_notes: dict[str, list[str]] = {}
     refused: dict[tuple[str, str], str] = {}
@@ -303,29 +307,59 @@ def apply(
     for q in questions:
         stats[answers[q.pair].decision if q.pair in answers else "unsure"] += 1
 
-    # Strongest pairs first, so the result doesn't depend on case numbering.
-    for q in sorted(questions, key=lambda q: (-q.result["score"], q.pair)):
-        ans = answers.get(q.pair)
-        if ans is None or ans.decision != "same":
-            continue
-        a, b = q.pair
-        if uf.find(a) == uf.find(b):
-            continue
-        if cross_cluster_hard_block(uf, a, b, all_ids, mention_index, pair_results) is not None:
-            refused[q.pair] = "Model said same, but a hard block between the two cases stops the merge."
-            stats["refused_hard_block"] += 1
-            continue
-        ra, rb = uf.find(a), uf.find(b)
-        if any({uf.find(x), uf.find(y)} == {ra, rb} for x, y in different):
-            refused[q.pair] = "Model said same here but different for another pair of these reports."
-            stats["refused_disagree"] += 1
-            continue
-        uf.union(a, b)
-        stats["merged"] += 1
-        merge_notes.setdefault(a, []).append(
-            f"model tie-break ({model_name}) merged {a} and {b} "
-            f"at score {q.result['score']:.2f}: {ans.reason}"
+    # Group the "same" answers by the cases they would join. A group merges
+    # only when no two of its cases disagree: a hard block, ages 5+ years
+    # apart, two house numbers (cluster._disagree), or a "different" answer.
+    # Otherwise none of it merges, so a model that says "same" to two
+    # namesakes can't pick one of them by answer order.
+    same_qs = [q for q in questions if q.pair in answers and answers[q.pair].decision == "same"]
+    members: dict[str, list[str]] = {}
+    for mid in all_ids:
+        members.setdefault(uf.find(mid), []).append(mid)
+    groups = _UnionFind(sorted({uf.find(x) for q in same_qs for x in q.pair}))
+    for q in same_qs:
+        groups.union(uf.find(q.pair[0]), uf.find(q.pair[1]))
+    by_group: dict[str, list[Question]] = {}
+    for q in same_qs:
+        if uf.find(q.pair[0]) != uf.find(q.pair[1]):
+            by_group.setdefault(groups.find(uf.find(q.pair[0])), []).append(q)
+    cases_in: dict[str, list[str]] = {}
+    for r in sorted(groups._parent):
+        cases_in.setdefault(groups.find(r), []).append(r)
+    said_different = {frozenset((uf.find(x), uf.find(y))) for x, y in different}
+
+    for g, qs in by_group.items():
+        case_pairs = list(combinations(cases_in[g], 2))
+        hard = any(
+            decide_pair(mention_index[x], mention_index[y])["hard_block"]
+            for ca, cb in case_pairs for x in members[ca] for y in members[cb]
         )
+        disagree = hard or any(frozenset(cp) in said_different for cp in case_pairs) or any(
+            _disagree(mention_index[x], mention_index[y])
+            for ca, cb in case_pairs for x in members[ca] for y in members[cb]
+        )
+        if disagree:
+            note = (
+                "Model said same, but a hard block lies between the cases it would join."
+                if hard else
+                "Model said same, but the cases it would join disagree "
+                "(age, house number, or another answer)."
+            )
+            for q in qs:
+                refused[q.pair] = note
+            stats["refused_hard_block" if hard else "refused_disagree"] += len(qs)
+            continue
+        # Strongest pairs first, so the history doesn't depend on case numbering.
+        for q in sorted(qs, key=lambda q: (-q.result["score"], q.pair)):
+            a, b = q.pair
+            if uf.find(a) == uf.find(b):
+                continue
+            uf.union(a, b)
+            stats["merged"] += 1
+            merge_notes.setdefault(a, []).append(
+                f"model tie-break ({model_name}) merged {a} and {b} "
+                f"at score {q.result['score']:.2f}: {answers[q.pair].reason}"
+            )
 
     groups = uf.groups()
     new_clusters = [sorted(m) for m in groups.values()]

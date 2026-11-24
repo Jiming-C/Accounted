@@ -88,10 +88,30 @@ def test_same_never_joins_cases_another_answer_calls_different():
         mentions,
         {("r-2#1", "r-3#1"): "same", ("r-1#1", "r-2#1"): "same", ("r-1#1", "r-3#1"): "different"},
     )
-    assert sorted(map(sorted, out.clusters)) == [["r-1#1"], ["r-2#1", "r-3#1"]]
-    assert out.stats["refused_disagree"] == 1
-    # The answers between {r-1} and {r-2, r-3} disagree, so both pairs stay in review.
-    assert {rp["pair"] for rp in out.review_pairs} == {("r-1#1", "r-2#1"), ("r-1#1", "r-3#1")}
+    # The answers contradict each other, so neither "same" merges; both stay in review.
+    # r-1 and r-3 were only ever called different, so that pair leaves review.
+    assert sorted(map(sorted, out.clusters)) == [["r-1#1"], ["r-2#1"], ["r-3#1"]]
+    assert out.stats["refused_disagree"] == 2
+    assert {rp["pair"] for rp in out.review_pairs} == {("r-2#1", "r-3#1"), ("r-1#1", "r-2#1")}
+
+
+def test_same_to_two_namesakes_merges_neither():
+    """A name-only post the model calls the same as two Trevor Barrys 13 years apart (no hard block)."""
+    mentions = [
+        _m("r-1#1", name="Trevor Barry", age_min=23, age_max=23),
+        _m("r-2#1", name="Trevor Barry", age_min=10, age_max=10),
+        _m("r-9#1", name="Trevor Barry", claim="found_safe"),
+    ]
+    assert not decide_pair(mentions[0], mentions[1])["hard_block"]
+    out, _ = _setup(
+        [["r-1#1"], ["r-2#1"], ["r-9#1"]],
+        [("r-1#1", "r-9#1", 0.45), ("r-2#1", "r-9#1", 0.40)],
+        mentions,
+        {("r-1#1", "r-9#1"): "same", ("r-2#1", "r-9#1"): "same"},
+    )
+    assert sorted(map(sorted, out.clusters)) == [["r-1#1"], ["r-2#1"], ["r-9#1"]]
+    assert out.stats["merged"] == 0 and out.stats["refused_disagree"] == 2
+    assert all("disagree" in rp["result"]["reasons"][-1] for rp in out.review_pairs)
 
 
 def test_different_takes_the_pair_out_of_review():
