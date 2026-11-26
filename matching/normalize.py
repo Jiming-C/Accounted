@@ -48,28 +48,29 @@ _NICKNAME_GROUPS: list[set[str]] = [
     {"robert", "rob", "roberto", "bob", "bobby"},
     {"thomas", "tom", "tommy"},
     {"james", "jim", "jimmy"},
-    {"susan", "sue", "suzy"},
+    {"susan", "sue", "suzy", "susie", "suzie"},
     {"daniel", "dan", "danny"},
     {"jose", "pepe", "joe"},
-    {"francisco", "paco", "frank", "frankie"},
+    {"francisco", "paco", "frank", "frankie", "pancho"},
     {"william", "will", "bill", "billy"},
-    {"richard", "rick", "dick"},
+    {"richard", "rick", "dick", "rich", "richie"},
     {"charles", "charlie", "chuck"},
     {"michael", "mike", "mikey"},
-    {"elizabeth", "beth", "betty", "liz", "eliza"},
+    {"elizabeth", "beth", "betty", "liz", "eliza", "lisa", "libby"},
     {"margaret", "meg", "maggie", "peg", "peggy"},
-    {"patricia", "pat", "patty", "tricia"},
+    {"patricia", "pat", "patty", "tricia", "trish", "trisha"},
     {"kathleen", "kate", "kathy", "katie"},
+    {"katherine", "catherine", "kathryn", "kate", "kathy", "katie", "cathy", "kat", "kay", "kit"},
     {"kevin", "kev"},
     {"kenneth", "ken", "kenny"},
     {"edward", "ed", "eddie", "ned"},
     {"joseph", "joe", "joey"},
     {"anthony", "tony"},
-    {"christopher", "chris"},
-    {"matthew", "matt"},
+    {"christopher", "chris", "topher"},
+    {"matthew", "matt", "matty"},
     {"andrew", "andy"},
     {"timothy", "tim", "timmy"},
-    {"nicholas", "nick"},
+    {"nicholas", "nick", "nicky", "nico"},
     {"donald", "don"},
     {"george", "georgie"},
     {"henry", "hank"},
@@ -112,28 +113,30 @@ _NICKNAME_GROUPS: list[set[str]] = [
     {"cristina", "christina", "tina"},
     {"alejandro", "alejandro", "alex", "alejo"},
     {"antonio", "tony"},
-    {"manuel", "manny"},
+    {"manuel", "manny", "manolo"},
     {"carlos", "carl"},
     {"luis", "lewis"},
     {"genaro", "geno"},
 ]
 
-# Build lookup: any form -> canonical (first element of sorted group)
-_NICK_TO_CANON: dict[str, str] = {}
-for _group in _NICKNAME_GROUPS:
-    _canon = min(_group)  # pick lexicographically first as canonical
+# Build lookup: any form -> the groups it belongs to. A form can be in more
+# than one group ("joe" is short for jose and for joseph), and matching does
+# not chain: jose ~ joe and joseph ~ joe, but jose is not joseph.
+_NICK_TO_GROUPS: dict[str, set[int]] = {}
+for _i, _group in enumerate(_NICKNAME_GROUPS):
     for _form in _group:
-        _NICK_TO_CANON[_form] = _canon
+        _NICK_TO_GROUPS.setdefault(_form, set()).add(_i)
 
 
-def _nick_canon(first: str) -> str:
-    """Return the canonical form of a first name, or itself if unknown."""
-    return _NICK_TO_CANON.get(first, first)
+def _nick_canons(first: str) -> set[str]:
+    """Every group key a name belongs to ("joe" -> jose's and joseph's)."""
+    return {min(_NICKNAME_GROUPS[i]) for i in _NICK_TO_GROUPS.get(first, set())} or {first}
 
 
 def _same_nickname_group(a: str, b: str) -> bool:
-    ca, cb = _nick_canon(a), _nick_canon(b)
-    return ca == cb
+    if a == b:
+        return True
+    return bool(_NICK_TO_GROUPS.get(a, set()) & _NICK_TO_GROUPS.get(b, set()))
 
 
 # ---------------------------------------------------------------------------
