@@ -47,6 +47,7 @@ from .normalize import (
     _SUFFIXES,
     soundex,
     fuzzy_family_match,
+    fuzzy_tokens_match,
     fuzzy_street_match,
 )
 
@@ -137,6 +138,20 @@ def _is_real_first_name(nm: NormalizedName) -> bool:
     return bool(nm.first) and not nm.is_initial and not nm.is_family_only
 
 
+def _first_name_typo(a: str, b: str) -> bool:
+    """
+    True when two first names are one typo apart ("farnk" / "frank",
+    "alvado" / "alvaro"), for names of 5+ letters. Names that differ only in
+    a final vowel are gendered pairs (mario / maria, diana / diane), not typos.
+    """
+    if not a or not b or a == b or not fuzzy_tokens_match(a, b):
+        return False
+    vowels = "aeiou"
+    if len(a) == len(b) and a[:-1] == b[:-1] and a[-1] in vowels and b[-1] in vowels:
+        return False
+    return True
+
+
 def _name_score(
     name_a_raw: str,
     name_b_raw: str,
@@ -164,6 +179,12 @@ def _name_score(
                 _W_NAME_NICKNAME,
                 f"Nickname match ({nm_a.first!r} and {nm_b.first!r} "
                 f"are equivalent, family={nm_a.family}).",
+            )
+        elif _first_name_typo(nm_a.first, nm_b.first):
+            return (
+                _W_NAME_FUZZY,
+                f"Fuzzy first name match ({nm_a.first!r} ~ {nm_b.first!r}, "
+                f"family={nm_a.family}).",
             )
         else:
             # Both have real first names and they differ: strong penalty
@@ -194,6 +215,13 @@ def _name_score(
                 f"Fuzzy family name match ({nm_a.family!r} ~ {nm_b.family!r}, "
                 f"first={nm_a.first!r}).",
             )
+        elif _first_name_typo(nm_a.first, nm_b.first):
+            # A typo in both names: weaker than one typo.
+            return (
+                _W_NAME_INITIAL_FAMILY,
+                f"Fuzzy first and family name match ({nm_a.first!r} ~ {nm_b.first!r}, "
+                f"{nm_a.family!r} ~ {nm_b.family!r}).",
+            )
         elif _is_real_first_name(nm_a) and _is_real_first_name(nm_b):
             # Fuzzy family but different real first names: strong penalty
             return (
@@ -220,11 +248,13 @@ def _name_score(
         toks_b = set(_name_tokens(name_b_raw))
         shared = toks_a & toks_b
 
-        # First names must match (exact or nickname)
+        # First names must match (exact or nickname); a first-name typo is
+        # not evidence of two people, so it skips the penalty below.
         first_match = (
             nm_a.first == nm_b.first
             or _same_nickname_group(nm_a.first, nm_b.first)
         )
+        first_typo = _first_name_typo(nm_a.first, nm_b.first)
         if first_match and nm_a.first in shared:
             family_toks_a = toks_a - {nm_a.first}
             family_toks_b = toks_b - {nm_b.first}
@@ -248,7 +278,7 @@ def _name_score(
 
         # Both have real, different first names and share at least one family token:
         # strong penalty — different people sharing a family name
-        if not first_match and _is_real_first_name(nm_a) and _is_real_first_name(nm_b):
+        if not first_match and not first_typo and _is_real_first_name(nm_a) and _is_real_first_name(nm_b):
             family_toks_a = toks_a - {nm_a.first}
             family_toks_b = toks_b - {nm_b.first}
             if family_toks_a & family_toks_b:
@@ -411,7 +441,8 @@ def decide_pair(
         if name_reason:
             name_reason += " (score reduced due to Sr./Jr. conflict)"
 
-    if name_score > 0 and name_reason:
+    # Penalties are shown too, so a low score explains itself on the review card.
+    if name_score != 0 and name_reason:
         reasons.append(name_reason)
 
     score += name_score
