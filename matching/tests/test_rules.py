@@ -519,3 +519,39 @@ class TestFirstNameTypos:
     def test_the_penalty_shows_in_the_reasons(self):
         r = decide_pair(_mention("Robert Lee"), _mention("Thomas Lee"))
         assert any("Different first names" in x for x in r["reasons"])
+
+
+# ---------------------------------------------------------------------------
+# Nicknames and blocking (#29)
+# ---------------------------------------------------------------------------
+
+class TestNicknames:
+    @pytest.mark.parametrize("a, b", [
+        ("elizabeth", "lisa"), ("richard", "rich"), ("katherine", "kathy"), ("catherine", "kay"),
+        ("francisco", "pancho"), ("patricia", "trish"), ("susan", "susie"), ("nicholas", "nicky"),
+        ("christopher", "topher"), ("manuel", "manolo"), ("matthew", "matty"),
+    ])
+    def test_common_nicknames_match(self, a, b):
+        from matching.normalize import _same_nickname_group
+        assert _same_nickname_group(a, b)
+
+    def test_a_nickname_in_two_groups_matches_both_without_chaining(self):
+        from matching.normalize import _same_nickname_group
+        assert _same_nickname_group("jose", "joe") and _same_nickname_group("joseph", "joe")
+        assert _same_nickname_group("antonio", "tony") and _same_nickname_group("anthony", "tony")
+        assert not _same_nickname_group("jose", "joseph")
+        assert not _same_nickname_group("antonio", "anthony")
+
+
+class TestFirstNameBlocking:
+    def test_a_family_name_typo_is_still_compared(self):
+        from matching.blocking import build_candidate_pairs
+        ms = [
+            {"mention_id": "r-1#1", "stated": {"name": "Mitchell Mendez"}},
+            {"mention_id": "r-2#1", "stated": {"name": "Mitchell Menxez"}},
+            {"mention_id": "r-3#1", "stated": {"name": "Danny Edwards"}},
+            {"mention_id": "r-4#1", "stated": {"name": "Daniel Edwatds"}},
+        ]
+        pairs, _ = build_candidate_pairs(ms)
+        assert ("r-1#1", "r-2#1") in pairs
+        assert ("r-3#1", "r-4#1") in pairs
