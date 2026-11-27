@@ -48,6 +48,7 @@ from .normalize import (
     soundex,
     fuzzy_family_match,
     fuzzy_tokens_match,
+    _one_edit_apart,
     fuzzy_street_match,
 )
 
@@ -138,18 +139,39 @@ def _is_real_first_name(nm: NormalizedName) -> bool:
     return bool(nm.first) and not nm.is_initial and not nm.is_family_only
 
 
+def _gendered_pair(a: str, b: str) -> bool:
+    """
+    True when two first names differ only by a final vowel: swapped
+    (mario / maria, diana / diane) or added (daniel / daniela, juan / juana).
+    Those are usually two people, not a typo.
+    """
+    vowels = "aeiou"
+    if len(a) == len(b) and a[:-1] == b[:-1] and a[-1] in vowels and b[-1] in vowels:
+        return True
+    short, long_ = sorted((a, b), key=len)
+    return len(long_) == len(short) + 1 and long_.startswith(short) and long_[-1] in vowels
+
+
 def _first_name_typo(a: str, b: str) -> bool:
     """
     True when two first names are one typo apart ("farnk" / "frank",
-    "alvado" / "alvaro"), for names of 5+ letters. Names that differ only in
-    a final vowel are gendered pairs (mario / maria, diana / diane), not typos.
+    "alvado" / "alvaro"), for names of 5+ letters, and not a gendered pair.
     """
     if not a or not b or a == b or not fuzzy_tokens_match(a, b):
         return False
-    vowels = "aeiou"
-    if len(a) == len(b) and a[:-1] == b[:-1] and a[-1] in vowels and b[-1] in vowels:
+    return not _gendered_pair(a, b)
+
+
+def _short_first_name_typo(a: str, b: str) -> bool:
+    """
+    True when a 3- or 4-letter first name is one edit from the other
+    ("alan" / "aoan", "lori" / "lri", "megan" / "megn"). Short names collide
+    more often (jon / jan), so this scores lower than a long-name typo and
+    needs other evidence to merge.
+    """
+    if not a or not b or a == b or not 3 <= min(len(a), len(b)) <= 4:
         return False
-    return True
+    return _one_edit_apart(a, b) and not _gendered_pair(a, b)
 
 
 def _name_score(
@@ -184,6 +206,12 @@ def _name_score(
             return (
                 _W_NAME_FUZZY,
                 f"Fuzzy first name match ({nm_a.first!r} ~ {nm_b.first!r}, "
+                f"family={nm_a.family}).",
+            )
+        elif _short_first_name_typo(nm_a.first, nm_b.first):
+            return (
+                _W_NAME_INITIAL_FAMILY,
+                f"Short first names one letter apart ({nm_a.first!r} ~ {nm_b.first!r}, "
                 f"family={nm_a.family}).",
             )
         else:

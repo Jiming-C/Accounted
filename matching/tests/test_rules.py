@@ -512,9 +512,27 @@ class TestFirstNameTypos:
         assert r["decision"] != "merge"
         assert any("Different first names" in x for x in r["reasons"])
 
-    def test_short_names_need_an_exact_match(self):
+    def test_short_names_need_more_than_an_address(self):
         r = decide_pair(_mention("Jon Reed", address_text="5 Oak St"), _mention("Jan Reed", address_text="5 Oak St"))
         assert r["decision"] != "merge"
+
+    @pytest.mark.parametrize("a, b", [("Daniel", "Daniela"), ("Juan", "Juana"), ("Gabriel", "Gabriela"), ("Adrian", "Adriana")])
+    def test_an_added_final_vowel_is_a_different_person(self, a, b):
+        r = decide_pair(_mention(f"{a} Ruiz", address_text="22 Elm Ct"), _mention(f"{b} Ruiz", address_text="22 Elm Ct"))
+        assert r["decision"] != "merge"
+        assert any("Different first names" in x for x in r["reasons"])
+
+    def test_short_name_typo_with_the_same_phone_merges(self):
+        r = decide_pair(
+            _mention("Alan Moreno", person_phone="512-555-0192"),
+            _mention("Aoan Moreno", person_phone="(512) 555-0192"),
+        )
+        assert r["decision"] == "merge"
+        assert any("Short first names one letter apart" in x for x in r["reasons"])
+
+    def test_short_name_typo_alone_goes_to_review(self):
+        r = decide_pair(_mention("Lori Hayes", age_min=40, age_max=40), _mention("Lri Hayes"))
+        assert r["decision"] == "review"
 
     def test_the_penalty_shows_in_the_reasons(self):
         r = decide_pair(_mention("Robert Lee"), _mention("Thomas Lee"))
