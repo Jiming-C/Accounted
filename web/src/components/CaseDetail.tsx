@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { displayName, sourcesFor } from "../data";
 import { CHANNEL_LABEL, NEED_LABEL, STATUS_LABEL, formatTime, titleCase } from "../labels";
-import type { Case, ReportRecord } from "../types";
+import type { AddressValue, Case, ReportRecord } from "../types";
 
 interface Props {
   item: Case;
@@ -40,21 +40,30 @@ function rows(c: Case): Row[] {
   ];
 }
 
+function conflictValue(field: string, value: unknown): string {
+  if (field !== "address" || value === null) return String(value);
+  const a = value as AddressValue;
+  return a.text ?? [a.street, a.town].filter(Boolean).join(", ");
+}
+
 export default function CaseDetail({ item, index }: Props) {
   const [focus, setFocus] = useState<string | null>(null);
   const sources = sourcesFor(item.mention_ids, index);
 
   return (
-    <article className="panel detail">
+    <article className="detail">
       <header className="detail-head">
         <div>
           <h2>{displayName(item)}</h2>
-          <p className="muted small">
-            Case {item.case_id} · confidence {Math.round(item.confidence * 100)}%
-          </p>
+          <p className="detail-id">Case {item.case_id}</p>
         </div>
         <span className={`badge status-${item.status}`}>{STATUS_LABEL[item.status]}</span>
       </header>
+      <div className="meter" role="meter" aria-label="Confidence" aria-valuenow={Math.round(item.confidence * 100)} aria-valuemin={0} aria-valuemax={100}>
+        <span className="meter-fill" style={{ width: `${item.confidence * 100}%` }} />
+        <span className="meter-label">Confidence</span>
+        <span className="meter-value">{Math.round(item.confidence * 100)}%</span>
+      </div>
 
       <table className="fields">
         <tbody>
@@ -86,7 +95,7 @@ export default function CaseDetail({ item, index }: Props) {
             {item.conflicts.map((c) => (
               <li key={c.field}>
                 <strong>{titleCase(c.field)}:</strong>{" "}
-                {c.values.map((v) => `${String(v.value)} (${v.sources.join(", ")})`).join(" vs ")}
+                {c.values.map((v) => `${conflictValue(c.field, v.value)} (${v.sources.join(", ")})`).join(" vs ")}
               </li>
             ))}
           </ul>

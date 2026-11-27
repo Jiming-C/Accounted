@@ -38,6 +38,7 @@ from .normalize import (
     normalize_phone,
     normalize_address,
     phones_match,
+    is_reporter_phone,
     ages_overlap,
     age_gap,
     _same_nickname_group,
@@ -46,6 +47,7 @@ from .normalize import (
     _SUFFIXES,
     soundex,
     fuzzy_family_match,
+    fuzzy_tokens_match,
     fuzzy_street_match,
 )
 
@@ -83,6 +85,19 @@ def _age_hard_block(
     if gap is None:
         return False   # one side fully unknown -> no block
     return gap >= 15.0
+
+
+def _age_text(age_min, age_max) -> str:
+    """A stated age range as a reviewer reads it: '72', '67-73', '65+', 'not stated'."""
+    if age_min is None and age_max is None:
+        return "not stated"
+    if age_max is None:
+        return f"{age_min}+"
+    if age_min is None:
+        return f"up to {age_max}"
+    if age_min == age_max:
+        return str(age_min)
+    return f"{age_min}-{age_max}"
 
 
 def _phone_hard_block(a_phone_raw, b_phone_raw) -> bool:
@@ -123,6 +138,20 @@ def _is_real_first_name(nm: NormalizedName) -> bool:
     return bool(nm.first) and not nm.is_initial and not nm.is_family_only
 
 
+def _first_name_typo(a: str, b: str) -> bool:
+    """
+    True when two first names are one typo apart ("farnk" / "frank",
+    "alvado" / "alvaro"), for names of 5+ letters. Names that differ only in
+    a final vowel are gendered pairs (mario / maria, diana / diane), not typos.
+    """
+    if not a or not b or a == b or not fuzzy_tokens_match(a, b):
+        return False
+    vowels = "aeiou"
+    if len(a) == len(b) and a[:-1] == b[:-1] and a[-1] in vowels and b[-1] in vowels:
+        return False
+    return True
+
+
 def _name_score(
     name_a_raw: str,
     name_b_raw: str,
@@ -150,6 +179,12 @@ def _name_score(
                 _W_NAME_NICKNAME,
                 f"Nickname match ({nm_a.first!r} and {nm_b.first!r} "
                 f"are equivalent, family={nm_a.family}).",
+            )
+        elif _first_name_typo(nm_a.first, nm_b.first):
+            return (
+                _W_NAME_FUZZY,
+                f"Fuzzy first name match ({nm_a.first!r} ~ {nm_b.first!r}, "
+                f"family={nm_a.family}).",
             )
         else:
             # Both have real first names and they differ: strong penalty
@@ -180,6 +215,13 @@ def _name_score(
                 f"Fuzzy family name match ({nm_a.family!r} ~ {nm_b.family!r}, "
                 f"first={nm_a.first!r}).",
             )
+        elif _first_name_typo(nm_a.first, nm_b.first):
+            # A typo in both names: weaker than one typo.
+            return (
+                _W_NAME_INITIAL_FAMILY,
+                f"Fuzzy first and family name match ({nm_a.first!r} ~ {nm_b.first!r}, "
+                f"{nm_a.family!r} ~ {nm_b.family!r}).",
+            )
         elif _is_real_first_name(nm_a) and _is_real_first_name(nm_b):
             # Fuzzy family but different real first names: strong penalty
             return (
@@ -206,11 +248,13 @@ def _name_score(
         toks_b = set(_name_tokens(name_b_raw))
         shared = toks_a & toks_b
 
-        # First names must match (exact or nickname)
+        # First names must match (exact or nickname); a first-name typo is
+        # not evidence of two people, so it skips the penalty below.
         first_match = (
             nm_a.first == nm_b.first
             or _same_nickname_group(nm_a.first, nm_b.first)
         )
+        first_typo = _first_name_typo(nm_a.first, nm_b.first)
         if first_match and nm_a.first in shared:
             family_toks_a = toks_a - {nm_a.first}
             family_toks_b = toks_b - {nm_b.first}
@@ -234,7 +278,7 @@ def _name_score(
 
         # Both have real, different first names and share at least one family token:
         # strong penalty — different people sharing a family name
-        if not first_match and _is_real_first_name(nm_a) and _is_real_first_name(nm_b):
+        if not first_match and not first_typo and _is_real_first_name(nm_a) and _is_real_first_name(nm_b):
             family_toks_a = toks_a - {nm_a.first}
             family_toks_b = toks_b - {nm_b.first}
             if family_toks_a & family_toks_b:
@@ -329,7 +373,7 @@ def decide_pair(
         gap = age_gap(a_min, a_max, b_min, b_max)
         reasons.append(
             f"Hard block: age ranges are at least {int(gap)} years apart "
-            f"({a_min}-{a_max} vs {b_min}-{b_max})."
+            f"({_age_text(a_min, a_max)} vs {_age_text(b_min, b_max)})."
         )
         return {
             "decision": "keep_apart",
@@ -351,20 +395,9 @@ def decide_pair(
     a_reporter_phone = ctx_a.get("reporter_phone")
     b_reporter_phone = ctx_b.get("reporter_phone")
 
-    def _is_reporter_phone(person_phone: str | None, reporter_phone: str | None) -> bool:
-        """True when person_phone's last 7 digits match reporter_phone's last 7 digits."""
-        if not person_phone or not reporter_phone:
-            return False
-        from .normalize import normalize_phone
-        dp = normalize_phone(person_phone)
-        dr = normalize_phone(reporter_phone)
-        if dp is None or dr is None:
-            return False
-        return dp[-7:] == dr[-7:]
-
     # Treat person_phone as absent if it matches the reporter's own phone
-    a_phone_eff = None if _is_reporter_phone(a_phone, a_reporter_phone) else a_phone
-    b_phone_eff = None if _is_reporter_phone(b_phone, b_reporter_phone) else b_phone
+    a_phone_eff = None if is_reporter_phone(a_phone, a_reporter_phone) else a_phone
+    b_phone_eff = None if is_reporter_phone(b_phone, b_reporter_phone) else b_phone
 
     if _phone_hard_block(a_phone_eff, b_phone_eff):
         reasons.append(
@@ -408,7 +441,8 @@ def decide_pair(
         if name_reason:
             name_reason += " (score reduced due to Sr./Jr. conflict)"
 
-    if name_score > 0 and name_reason:
+    # Penalties are shown too, so a low score explains itself on the review card.
+    if name_score != 0 and name_reason:
         reasons.append(name_reason)
 
     score += name_score
@@ -417,8 +451,14 @@ def decide_pair(
     # Phone match (strong positive evidence)
     # Use effective phones (excluding reporter's own phone)
     # ------------------------------------------------------------------
+    # corroborated: some evidence besides the name (and besides a one-sided
+    # age or a shared town) backs this pair. See cluster.py for how links
+    # without it are handled.
+    corroborated = False
+
     if a_phone_eff and b_phone_eff and phones_match(a_phone_eff, b_phone_eff):
         score += _W_PHONE_MATCH
+        corroborated = True
         reasons.append(f"Same person phone ({a_phone_eff!r}).")
 
     # ------------------------------------------------------------------
@@ -428,9 +468,12 @@ def decide_pair(
         # Only add score when at least one side has a stated age
         if not (a_min is None and a_max is None and b_min is None and b_max is None):
             score += _W_AGE_OVERLAP
-            reasons.append(
-                f"Age ranges overlap ({a_min}-{a_max} vs {b_min}-{b_max})."
-            )
+            a_age, b_age = _age_text(a_min, a_max), _age_text(b_min, b_max)
+            if "not stated" in (a_age, b_age):
+                reasons.append(f"Age stated in only one report ({a_age} vs {b_age}).")
+            else:
+                corroborated = True
+                reasons.append(f"Age ranges overlap ({a_age} vs {b_age}).")
     # (non-overlap below hard-block threshold: no extra penalty)
 
     # ------------------------------------------------------------------
@@ -463,6 +506,9 @@ def decide_pair(
             and addr_b.town
             and addr_a.town == addr_b.town
         )
+
+        if house_match or street_match or fuzzy_street:
+            corroborated = True
 
         if house_match and street_match:
             score += _W_ADDR_HOUSENUMBER_STREET
@@ -531,4 +577,5 @@ def decide_pair(
         "hard_block": False,
         "reasons": reasons,
         "score": round(score, 4),
+        "corroborated": corroborated,
     }
