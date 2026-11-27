@@ -480,3 +480,78 @@ class TestAgeReasonText:
         )
         assert r["hard_block"]
         assert any("(72 vs 40)" in reason for reason in r["reasons"])
+
+
+# ---------------------------------------------------------------------------
+# First-name typos (#29): one typo isn't a different person
+# ---------------------------------------------------------------------------
+
+class TestFirstNameTypos:
+    def test_swapped_letters_with_matching_address_merge(self):
+        r = decide_pair(
+            _mention("Frank Herrera", age_min=40, age_max=49, address_text="8674 Hollow Rd, Elmhaven"),
+            _mention("Farnk Herrera", age_min=41, age_max=41, address_text="8674 Hollow Rd, Elmhaven"),
+        )
+        assert r["decision"] == "merge"
+        assert any("Fuzzy first name match" in x for x in r["reasons"])
+
+    def test_one_wrong_letter_with_the_same_phone_merges(self):
+        r = decide_pair(
+            _mention("Alvaro Trujillo", person_phone="317-555-0102"),
+            _mention("Alvado Trujillo", person_phone="(317) 555-0102"),
+        )
+        assert r["decision"] == "merge"
+
+    def test_typo_alone_is_not_enough_to_merge(self):
+        r = decide_pair(_mention("Nancy Forbes", age_min=14, age_max=14), _mention("Nanxy Forbes"))
+        assert r["decision"] == "review"
+
+    @pytest.mark.parametrize("a, b", [("Mario", "Maria"), ("Diana", "Diane"), ("Paulo", "Paula")])
+    def test_gendered_name_pairs_stay_different(self, a, b):
+        r = decide_pair(_mention(f"{a} Garcia", address_text="22 Elm Ct"), _mention(f"{b} Garcia", address_text="22 Elm Ct"))
+        assert r["decision"] != "merge"
+        assert any("Different first names" in x for x in r["reasons"])
+
+    def test_short_names_need_an_exact_match(self):
+        r = decide_pair(_mention("Jon Reed", address_text="5 Oak St"), _mention("Jan Reed", address_text="5 Oak St"))
+        assert r["decision"] != "merge"
+
+    def test_the_penalty_shows_in_the_reasons(self):
+        r = decide_pair(_mention("Robert Lee"), _mention("Thomas Lee"))
+        assert any("Different first names" in x for x in r["reasons"])
+
+
+# ---------------------------------------------------------------------------
+# Nicknames and blocking (#29)
+# ---------------------------------------------------------------------------
+
+class TestNicknames:
+    @pytest.mark.parametrize("a, b", [
+        ("elizabeth", "lisa"), ("richard", "rich"), ("katherine", "kathy"), ("catherine", "kay"),
+        ("francisco", "pancho"), ("patricia", "trish"), ("susan", "susie"), ("nicholas", "nicky"),
+        ("christopher", "topher"), ("manuel", "manolo"), ("matthew", "matty"),
+    ])
+    def test_common_nicknames_match(self, a, b):
+        from matching.normalize import _same_nickname_group
+        assert _same_nickname_group(a, b)
+
+    def test_a_nickname_in_two_groups_matches_both_without_chaining(self):
+        from matching.normalize import _same_nickname_group
+        assert _same_nickname_group("jose", "joe") and _same_nickname_group("joseph", "joe")
+        assert _same_nickname_group("antonio", "tony") and _same_nickname_group("anthony", "tony")
+        assert not _same_nickname_group("jose", "joseph")
+        assert not _same_nickname_group("antonio", "anthony")
+
+
+class TestFirstNameBlocking:
+    def test_a_family_name_typo_is_still_compared(self):
+        from matching.blocking import build_candidate_pairs
+        ms = [
+            {"mention_id": "r-1#1", "stated": {"name": "Mitchell Mendez"}},
+            {"mention_id": "r-2#1", "stated": {"name": "Mitchell Menxez"}},
+            {"mention_id": "r-3#1", "stated": {"name": "Danny Edwards"}},
+            {"mention_id": "r-4#1", "stated": {"name": "Daniel Edwatds"}},
+        ]
+        pairs, _ = build_candidate_pairs(ms)
+        assert ("r-1#1", "r-2#1") in pairs
+        assert ("r-3#1", "r-4#1") in pairs

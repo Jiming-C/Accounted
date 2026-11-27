@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { displayName } from "../data";
 import type { Decision } from "../decisions";
 import { DECISION_LABEL, STATUS_LABEL, formatTime, titleCase } from "../labels";
@@ -56,9 +57,12 @@ function ActionButton({
   );
 }
 
+const PAGE = 20;
+
 export default function ReviewView({ items, cases, originalCases, isLive, onDecide, onOpenCase, onGoLive }: Props) {
   const byId = new Map(cases.map((c) => [c.case_id, c]));
   const originals = new Map(originalCases.map((c) => [c.case_id, c]));
+  const [shown, setShown] = useState(PAGE);
   const open = items.filter((i) => i.status === "open");
   const decided = items.filter((i) => i.status === "resolved");
 
@@ -82,7 +86,7 @@ export default function ReviewView({ items, cases, originalCases, isLive, onDeci
 
       {open.length === 0 && <p className="muted">Nothing left to review.</p>}
 
-      {open.map((item) => {
+      {open.slice(0, shown).map((item) => {
         const sides = item.case_ids.map((id) => byId.get(id)).filter((c): c is Case => Boolean(c));
         return (
           <article className="review-card" key={item.review_id}>
@@ -114,6 +118,12 @@ export default function ReviewView({ items, cases, originalCases, isLive, onDeci
           </article>
         );
       })}
+
+      {open.length > shown && (
+        <button className="decide more" onClick={() => setShown(shown + PAGE)}>
+          Show {Math.min(PAGE, open.length - shown)} more of {open.length - shown}
+        </button>
+      )}
 
       {decided.length > 0 && (
         <details className="review-decided">

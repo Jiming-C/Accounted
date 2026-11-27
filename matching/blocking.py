@@ -5,6 +5,7 @@ Build candidate pairs using cheap blocking keys so we avoid O(n^2) all-pairs.
 
 Blocking keys (a pair must share at least one):
 1. Family-name Soundex + first initial
+1b. First name (nickname-aware) + family initial  (typos in the family name)
 2. Family-name Soundex alone         (for family-name-only mentions)
 3. Same normalized person phone      (digits, last 10)
 4. Same house number + street name   (normalized)
@@ -24,6 +25,7 @@ from .normalize import (
     normalize_address,
     soundex,
     _clean,
+    _nick_canons,
     _PREFIXES,
     _SUFFIXES,
 )
@@ -95,6 +97,12 @@ def build_candidate_pairs(
                     if nm.first:
                         k2 = f"sdx1:{tok_sdx}:{nm.first_initial()}"
                         buckets[k2].append(mid)
+
+        # Key 1b: first name (nickname-aware) + family initial, so a typo in
+        # the family name ("Mendez" / "Menxez") still gets compared.
+        if nm.first and not nm.is_initial and not nm.is_family_only and nm.family:
+            for canon in _nick_canons(nm.first):
+                buckets[f"first:{canon}:{nm.family[0]}"].append(mid)
 
         # Key 3: same person phone
         phone = stated.get("person_phone")

@@ -81,15 +81,39 @@ export function sourcesFor(
 
 // The map table is keyed by town and street. When a case has no town, fall
 // back to the street alone, but only if exactly one town has that street.
+// Reports misspell streets ("Tyler Viw"), so within a known town a street one
+// or two letters off still counts. The table lists spellings of one street
+// ("terry lake", "terry lk") at the same spot, so several hits at one spot count.
 export function locate(
   street: string | null,
   town: string | null,
   table: StreetEntry[],
 ): StreetEntry | null {
   if (!street) return null;
-  if (town) return table.find((e) => e.street === street && e.town === town) ?? null;
-  const hits = table.filter((e) => e.street === street);
-  return hits.length === 1 ? hits[0] : null;
+  if (town) {
+    const exact = table.find((e) => e.street === street && e.town === town);
+    if (exact) return exact;
+    return oneSpot(table.filter((e) => e.town === town && editDistance(e.street, street) <= 2));
+  }
+  return oneSpot(table.filter((e) => e.street === street));
+}
+
+function oneSpot(hits: StreetEntry[]): StreetEntry | null {
+  if (hits.length === 0) return null;
+  return hits.every((e) => e.lat === hits[0].lat && e.lon === hits[0].lon) ? hits[0] : null;
+}
+
+function editDistance(a: string, b: string): number {
+  if (Math.abs(a.length - b.length) > 2) return 3;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) {
+      row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = row;
+  }
+  return prev[b.length];
 }
 
 export function displayName(c: Case): string {
