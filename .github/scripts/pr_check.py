@@ -64,10 +64,10 @@ def owners_for(path, rules):
     return found
 
 
-def upsert_comment(body):
+def upsert_comment(body, marker=MARKER):
     comments = gh_json("api", f"repos/{REPO}/issues/{PR}/comments?per_page=100")
     for c in comments:
-        if c["user"]["login"] == BOT and MARKER in c["body"]:
+        if c["user"]["login"] == BOT and marker in c["body"]:
             if c["body"] != body:
                 run("gh", "api", "-X", "PATCH", f"repos/{REPO}/issues/comments/{c['id']}", "-f", f"body={body}")
             return
