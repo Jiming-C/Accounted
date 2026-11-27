@@ -8,34 +8,34 @@
       "dataset": "dev-clean",
       "system": "matcher",
       "mode": "oracle",
-      "git_sha": "d62c36f",
+      "git_sha": "1d2e8cd",
       "counts": {
         "reports": 1590,
         "mentions": 1772,
         "true_people": 500,
-        "cases": 499
+        "cases": 505
       },
-      "wrong_merges": 4,
-      "wrong_merge_pairs": 21,
-      "missed_duplicate_pairs": 9,
+      "wrong_merges": 0,
+      "wrong_merge_pairs": 0,
+      "missed_duplicate_pairs": 15,
       "pairwise": {
-        "precision": 0.9925,
-        "recall": 0.9968,
-        "f1": 0.9947
+        "precision": 1.0,
+        "recall": 0.9946,
+        "f1": 0.9973
       },
       "bcubed": {
-        "precision": 0.9957,
-        "recall": 0.9976,
-        "f1": 0.9967
+        "precision": 1.0,
+        "recall": 0.996,
+        "f1": 0.998
       },
       "still_missing": {
-        "predicted": 87,
+        "predicted": 90,
         "true": 85,
-        "error": 2
+        "error": 5
       },
       "review_load": {
-        "open_items": 451,
-        "share_of_candidate_pairs": 0.0197
+        "open_items": 463,
+        "share_of_candidate_pairs": 0.02
       },
       "extraction": null
     },
@@ -44,34 +44,34 @@
       "dataset": "dev-messy",
       "system": "matcher",
       "mode": "oracle",
-      "git_sha": "d62c36f",
+      "git_sha": "1d2e8cd",
       "counts": {
         "reports": 1590,
         "mentions": 1772,
         "true_people": 500,
-        "cases": 834
+        "cases": 817
       },
-      "wrong_merges": 8,
-      "wrong_merge_pairs": 23,
-      "missed_duplicate_pairs": 986,
+      "wrong_merges": 2,
+      "wrong_merge_pairs": 3,
+      "missed_duplicate_pairs": 919,
       "pairwise": {
-        "precision": 0.9875,
-        "recall": 0.6481,
-        "f1": 0.7826
+        "precision": 0.9984,
+        "recall": 0.672,
+        "f1": 0.8033
       },
       "bcubed": {
-        "precision": 0.9933,
-        "recall": 0.7439,
-        "f1": 0.8507
+        "precision": 0.9987,
+        "recall": 0.762,
+        "f1": 0.8644
       },
       "still_missing": {
-        "predicted": 421,
+        "predicted": 403,
         "true": 85,
-        "error": 336
+        "error": 318
       },
       "review_load": {
-        "open_items": 1228,
-        "share_of_candidate_pairs": 0.0617
+        "open_items": 1297,
+        "share_of_candidate_pairs": 0.0644
       },
       "extraction": null
     },
@@ -80,34 +80,34 @@
       "dataset": "dev-very-messy",
       "system": "matcher",
       "mode": "oracle",
-      "git_sha": "d62c36f",
+      "git_sha": "1d2e8cd",
       "counts": {
         "reports": 1590,
         "mentions": 1772,
         "true_people": 500,
-        "cases": 1064
+        "cases": 1029
       },
-      "wrong_merges": 5,
-      "wrong_merge_pairs": 14,
-      "missed_duplicate_pairs": 1513,
+      "wrong_merges": 4,
+      "wrong_merge_pairs": 11,
+      "missed_duplicate_pairs": 1416,
       "pairwise": {
-        "precision": 0.9893,
-        "recall": 0.46,
-        "f1": 0.628
+        "precision": 0.9921,
+        "recall": 0.4946,
+        "f1": 0.6602
       },
       "bcubed": {
-        "precision": 0.9958,
-        "recall": 0.6053,
-        "f1": 0.753
+        "precision": 0.9967,
+        "recall": 0.6293,
+        "f1": 0.7715
       },
       "still_missing": {
-        "predicted": 650,
+        "predicted": 615,
         "true": 85,
-        "error": 565
+        "error": 530
       },
       "review_load": {
-        "open_items": 1989,
-        "share_of_candidate_pairs": 0.1068
+        "open_items": 2048,
+        "share_of_candidate_pairs": 0.1087
       },
       "extraction": null
     }
