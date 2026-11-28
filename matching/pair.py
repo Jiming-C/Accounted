@@ -48,7 +48,6 @@ from .normalize import (
     soundex,
     fuzzy_family_match,
     fuzzy_tokens_match,
-    _one_edit_apart,
     fuzzy_street_match,
 )
 
@@ -162,16 +161,6 @@ def _first_name_typo(a: str, b: str) -> bool:
     return not _gendered_pair(a, b)
 
 
-def _short_first_name_typo(a: str, b: str) -> bool:
-    """
-    True when a 3- or 4-letter first name is one edit from the other
-    ("alan" / "aoan", "lori" / "lri", "megan" / "megn"). Short names collide
-    more often (jon / jan), so this scores lower than a long-name typo and
-    needs other evidence to merge.
-    """
-    if not a or not b or a == b or not 3 <= min(len(a), len(b)) <= 4:
-        return False
-    return _one_edit_apart(a, b) and not _gendered_pair(a, b)
 
 
 def _name_score(
@@ -206,12 +195,6 @@ def _name_score(
             return (
                 _W_NAME_FUZZY,
                 f"Fuzzy first name match ({nm_a.first!r} ~ {nm_b.first!r}, "
-                f"family={nm_a.family}).",
-            )
-        elif _short_first_name_typo(nm_a.first, nm_b.first):
-            return (
-                _W_NAME_INITIAL_FAMILY,
-                f"Short first names one letter apart ({nm_a.first!r} ~ {nm_b.first!r}, "
                 f"family={nm_a.family}).",
             )
         else:

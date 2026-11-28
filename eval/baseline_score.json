@@ -8,7 +8,7 @@
       "dataset": "dev-clean",
       "system": "matcher",
       "mode": "oracle",
-      "git_sha": "6328d06",
+      "git_sha": "1d2e8cd",
       "counts": {
         "reports": 1590,
         "mentions": 1772,
@@ -44,34 +44,34 @@
       "dataset": "dev-messy",
       "system": "matcher",
       "mode": "oracle",
-      "git_sha": "6328d06",
+      "git_sha": "1d2e8cd",
       "counts": {
         "reports": 1590,
         "mentions": 1772,
         "true_people": 500,
-        "cases": 812
+        "cases": 817
       },
       "wrong_merges": 2,
       "wrong_merge_pairs": 3,
-      "missed_duplicate_pairs": 901,
+      "missed_duplicate_pairs": 919,
       "pairwise": {
         "precision": 0.9984,
-        "recall": 0.6784,
-        "f1": 0.8079
+        "recall": 0.672,
+        "f1": 0.8033
       },
       "bcubed": {
         "precision": 0.9987,
-        "recall": 0.7658,
-        "f1": 0.8669
+        "recall": 0.762,
+        "f1": 0.8644
       },
       "still_missing": {
-        "predicted": 398,
+        "predicted": 403,
         "true": 85,
-        "error": 313
+        "error": 318
       },
       "review_load": {
-        "open_items": 1294,
-        "share_of_candidate_pairs": 0.0643
+        "open_items": 1297,
+        "share_of_candidate_pairs": 0.0644
       },
       "extraction": null
     },
@@ -80,30 +80,30 @@
       "dataset": "dev-very-messy",
       "system": "matcher",
       "mode": "oracle",
-      "git_sha": "6328d06",
+      "git_sha": "1d2e8cd",
       "counts": {
         "reports": 1590,
         "mentions": 1772,
         "true_people": 500,
-        "cases": 1021
+        "cases": 1029
       },
       "wrong_merges": 4,
       "wrong_merge_pairs": 11,
-      "missed_duplicate_pairs": 1390,
+      "missed_duplicate_pairs": 1416,
       "pairwise": {
-        "precision": 0.9923,
-        "recall": 0.5039,
-        "f1": 0.6684
+        "precision": 0.9921,
+        "recall": 0.4946,
+        "f1": 0.6602
       },
       "bcubed": {
         "precision": 0.9967,
-        "recall": 0.635,
-        "f1": 0.7757
+        "recall": 0.6293,
+        "f1": 0.7715
       },
       "still_missing": {
-        "predicted": 607,
+        "predicted": 615,
         "true": 85,
-        "error": 522
+        "error": 530
       },
       "review_load": {
         "open_items": 2048,
