@@ -42,7 +42,7 @@ def _setup(clusters, band, mentions, answers):
     """band: list of (a, b, score). answers: (a, b) -> decision."""
     index = {m["mention_id"]: m for m in mentions}
     review = [
-        {"pair": (a, b), "result": {"decision": "review", "score": s, "reasons": ["matcher note"], "hard_block": False}}
+        {"pair": (a, b), "result": {"decision": "review", "score": s, "reasons": ["matcher note"], "hard_block": False, "corroborated": True}}
         for a, b, s in band
     ]
     questions = tb.choose_questions(review, clusters, index)
@@ -134,11 +134,32 @@ def test_merge_pairs_held_back_by_a_hard_block_are_not_asked():
     assert tb.choose_questions(review, [["r-1#1"], ["r-2#1"]], {m["mention_id"]: m for m in mentions}) == []
 
 
+def test_pairs_linked_by_the_name_alone_are_not_asked():
+    """Two Brian Browns with nothing else stated: the model can only guess (#91, dev-clean)."""
+    mentions = [_m("r-1#1", name="Brian Brown", claim="found_safe"), _m("r-2#1", name="Brian Brown", claim="found_safe")]
+    review = [{"pair": ("r-1#1", "r-2#1"), "result": {"decision": "review", "score": 0.40, "reasons": [], "corroborated": False}}]
+    assert tb.choose_questions(review, [["r-1#1"], ["r-2#1"]], {m["mention_id"]: m for m in mentions}) == []
+
+
+def test_a_corroborated_pair_is_asked_over_a_stronger_name_only_one():
+    mentions = [_m(f"r-{i}#1", name="Ana Cruz") for i in range(1, 4)]
+    review = [
+        {"pair": ("r-1#1", "r-3#1"), "result": {"decision": "review", "score": 0.45, "reasons": [], "corroborated": False}},
+        {"pair": ("r-2#1", "r-3#1"), "result": {"decision": "review", "score": 0.30, "reasons": [], "corroborated": True}},
+    ]
+    qs = tb.choose_questions(review, [["r-1#1", "r-2#1"], ["r-3#1"]], {m["mention_id"]: m for m in mentions})
+    assert [q.pair for q in qs] == [("r-2#1", "r-3#1")]
+
+
+def test_found_safe_is_not_evidence_either_way_in_the_prompt():
+    assert "found safe is an update about a" in tb.SYSTEM.replace("\n", " ")
+
+
 def test_one_question_per_pair_of_cases():
     mentions = [_m(f"r-{i}#1", name="Ana Cruz") for i in range(1, 4)]
     review = [
-        {"pair": ("r-1#1", "r-3#1"), "result": {"decision": "review", "score": 0.30, "reasons": []}},
-        {"pair": ("r-2#1", "r-3#1"), "result": {"decision": "review", "score": 0.45, "reasons": []}},
+        {"pair": ("r-1#1", "r-3#1"), "result": {"decision": "review", "score": 0.30, "reasons": [], "corroborated": True}},
+        {"pair": ("r-2#1", "r-3#1"), "result": {"decision": "review", "score": 0.45, "reasons": [], "corroborated": True}},
     ]
     qs = tb.choose_questions(review, [["r-1#1", "r-2#1"], ["r-3#1"]], {m["mention_id"]: m for m in mentions})
     assert [q.pair for q in qs] == [("r-2#1", "r-3#1")]
