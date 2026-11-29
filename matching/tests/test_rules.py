@@ -512,8 +512,23 @@ class TestFirstNameTypos:
         assert r["decision"] != "merge"
         assert any("Different first names" in x for x in r["reasons"])
 
-    def test_short_names_need_an_exact_match(self):
+    def test_short_names_need_more_than_an_address(self):
         r = decide_pair(_mention("Jon Reed", address_text="5 Oak St"), _mention("Jan Reed", address_text="5 Oak St"))
+        assert r["decision"] != "merge"
+
+    @pytest.mark.parametrize("a, b", [("Daniel", "Daniela"), ("Juan", "Juana"), ("Gabriel", "Gabriela"), ("Adrian", "Adriana")])
+    def test_an_added_final_vowel_is_a_different_person(self, a, b):
+        r = decide_pair(_mention(f"{a} Ruiz", address_text="22 Elm Ct"), _mention(f"{b} Ruiz", address_text="22 Elm Ct"))
+        assert r["decision"] != "merge"
+        assert any("Different first names" in x for x in r["reasons"])
+
+    @pytest.mark.parametrize("a, b", [("Mark", "Mary"), ("Eric", "Erin"), ("Jon", "Joan"), ("Tim", "Tom"), ("Sam", "Pam")])
+    def test_a_household_with_short_names_stays_apart(self, a, b):
+        """A couple or siblings: same family name, address, landline and similar age (Sida, #101)."""
+        r = decide_pair(
+            _mention(f"{a} Hale", age_min=40, age_max=49, address_text="5 Oak St, Elmhaven", person_phone="301-555-0111"),
+            _mention(f"{b} Hale", age_min=42, age_max=42, address_text="5 Oak St, Elmhaven", person_phone="301-555-0111"),
+        )
         assert r["decision"] != "merge"
 
     def test_the_penalty_shows_in_the_reasons(self):
