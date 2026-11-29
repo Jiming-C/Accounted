@@ -6,17 +6,19 @@ LLM tie-break for the review band (#81).
 The matcher sends pairs it can't decide (score 0.25 to 0.50) to the review
 queue. This asks a model about them, one question per pair of cases:
 
-  same       -> merge the two cases, but only if none of the cases the "same"
-                answers would join disagree: a hard block, ages 5+ years
-                apart, two house numbers, or a "different" answer
-                (AGENTS.md section 7; the same test as cluster.py)
-  different  -> keep apart: the pair leaves the review queue
-  unsure     -> stays in the review queue, with the model's reason
+It is advisory only: the answers never merge cases or take anything out of
+the review queue. A person decides every pair. The model's answer sets the
+review card's suggested action and adds its reason:
 
-Pairs linked by the name alone are never asked; they stay in review.
+  same       -> suggested "merge" (or "keep_apart" with a note when the two
+                cases disagree: hard block, ages 5+ apart, two house numbers)
+  different  -> suggested "keep_apart"
+  unsure     -> suggestion unchanged
+
+Pairs linked by the name alone are never asked.
 
 Anything that isn't a clean same or different (bad JSON, an error) counts as
-unsure, so a failure never merges anything. Pairs the matcher scored as a
+unsure. Pairs the matcher scored as a
 merge but a hard block stopped are never asked.
 
 The model sees each mention's stated fields and the matcher's reasons. It
@@ -41,7 +43,6 @@ from typing import Any, Optional
 from itertools import combinations
 
 from .cluster import _UnionFind, _disagree
-from .pair import decide_pair
 
 PROMPT_VERSION = "tiebreak-v3"
 
@@ -297,113 +298,88 @@ def apply(
     model_name: str,
 ) -> Outcome:
     """
-    Apply the answers to the clusters from the matcher's first pass.
+    Advisory only: the answers never change the cases or the review queue.
+    Every asked pair stays in review, and a person decides it. The model's
+    answer sets the card's suggested action and adds one reason:
 
-    A "same" joins two cases only when no hard block and no "different" answer
-    lies between them. A pair of final cases leaves the review queue only when
-    every answer between them is "different". Everything else stays in review,
-    with the model's answer added to its reasons.
+      same       -> suggested "merge", unless the two cases disagree (a hard
+                    block, ages 5+ years apart, two house numbers), then
+                    "keep_apart" with a note saying so
+      different  -> suggested "keep_apart"
+      unsure     -> suggestion unchanged
+
+    On dev-messy a 2B model that was allowed to merge took wrong merges from
+    2 to 10, and its "different" answers dropped 26 real matches from the
+    queue (#91). As a suggestion, a wrong answer costs a reviewer a second
+    look instead of a wrong case.
     """
-    all_ids = [m for c in clusters for m in c]
-    uf = _UnionFind(all_ids)
-    for c in clusters:
-        for m in c[1:]:
-            uf.union(c[0], m)
-
-    different = [q.pair for q in questions if answers.get(q.pair, Answer("unsure", "")).decision == "different"]
-    merge_notes: dict[str, list[str]] = {}
-    refused: dict[tuple[str, str], str] = {}
+    case_of = {mid: i for i, c in enumerate(clusters) for mid in c}
     stats = {"asked": len(questions), "same": 0, "different": 0, "unsure": 0,
-             "merged": 0, "refused_hard_block": 0, "refused_disagree": 0}
+             "suggest_merge": 0, "suggest_keep_apart": 0, "same_but_disagree": 0}
+    notes: dict[tuple[str, str], tuple[Optional[str], str]] = {}
+
+    # "Same" answers that link cases which disagree with each other (two
+    # Trevor Barrys 13 years apart, both "same" as one name-only post) would
+    # suggest merging into two different people. Those get no suggestion.
+    same_pairs = [q.pair for q in questions
+                  if q.pair in answers and answers[q.pair].decision == "same"]
+    groups = _UnionFind(sorted({case_of[x] for pair in same_pairs for x in pair}))
+    for a, b in same_pairs:
+        groups.union(case_of[a], case_of[b])
+    cases_in: dict[int, list[int]] = {}
+    for c in sorted(groups._parent):
+        cases_in.setdefault(groups.find(c), []).append(c)
+    said_different = {frozenset((case_of[q.pair[0]], case_of[q.pair[1]])) for q in questions
+                      if q.pair in answers and answers[q.pair].decision == "different"}
+    conflicted: set[int] = set()
+    for g, cs in cases_in.items():
+        if len(cs) > 2 and any(
+            frozenset((ca, cb)) in said_different
+            or any(_disagree(mention_index[x], mention_index[y])
+                   for x in clusters[ca] for y in clusters[cb])
+            for ca, cb in combinations(cs, 2)
+        ):
+            conflicted.add(g)
 
     for q in questions:
-        stats[answers[q.pair].decision if q.pair in answers else "unsure"] += 1
+        ans = answers.get(q.pair) or Answer("unsure", "no answer")
+        stats[ans.decision] += 1
+        a, b = q.pair
+        if ans.decision == "same" and groups.find(case_of[a]) in conflicted:
+            notes[q.pair] = (None, (
+                f"Model ({model_name}) said same: {ans.reason} It also said same for another "
+                "case that disagrees with one of these, so it gives no suggestion."
+            ))
+            stats["same_but_disagree"] += 1
+        elif ans.decision == "same":
+            case_a, case_b = clusters[case_of[a]], clusters[case_of[b]]
+            if any(_disagree(mention_index[x], mention_index[y]) for x in case_a for y in case_b):
+                notes[q.pair] = ("keep_apart", (
+                    f"Model ({model_name}) said same: {ans.reason} But the two cases disagree "
+                    "(hard block, age or house number), so keep apart is suggested."
+                ))
+                stats["same_but_disagree"] += 1
+                stats["suggest_keep_apart"] += 1
+            else:
+                notes[q.pair] = ("merge", f"Model ({model_name}) suggests same: {ans.reason}")
+                stats["suggest_merge"] += 1
+        elif ans.decision == "different":
+            notes[q.pair] = ("keep_apart", f"Model ({model_name}) suggests different: {ans.reason}")
+            stats["suggest_keep_apart"] += 1
+        else:
+            notes[q.pair] = (None, f"Model ({model_name}) unsure: {ans.reason}")
 
-    # Group the "same" answers by the cases they would join. A group merges
-    # only when no two of its cases disagree: a hard block, ages 5+ years
-    # apart, two house numbers (cluster._disagree), or a "different" answer.
-    # Otherwise none of it merges, so a model that says "same" to two
-    # namesakes can't pick one of them by answer order.
-    same_qs = [q for q in questions if q.pair in answers and answers[q.pair].decision == "same"]
-    members: dict[str, list[str]] = {}
-    for mid in all_ids:
-        members.setdefault(uf.find(mid), []).append(mid)
-    groups = _UnionFind(sorted({uf.find(x) for q in same_qs for x in q.pair}))
-    for q in same_qs:
-        groups.union(uf.find(q.pair[0]), uf.find(q.pair[1]))
-    by_group: dict[str, list[Question]] = {}
-    for q in same_qs:
-        if uf.find(q.pair[0]) != uf.find(q.pair[1]):
-            by_group.setdefault(groups.find(uf.find(q.pair[0])), []).append(q)
-    cases_in: dict[str, list[str]] = {}
-    for r in sorted(groups._parent):
-        cases_in.setdefault(groups.find(r), []).append(r)
-    said_different = {frozenset((uf.find(x), uf.find(y))) for x, y in different}
-
-    for g, qs in by_group.items():
-        case_pairs = list(combinations(cases_in[g], 2))
-        hard = any(
-            decide_pair(mention_index[x], mention_index[y])["hard_block"]
-            for ca, cb in case_pairs for x in members[ca] for y in members[cb]
-        )
-        disagree = hard or any(frozenset(cp) in said_different for cp in case_pairs) or any(
-            _disagree(mention_index[x], mention_index[y])
-            for ca, cb in case_pairs for x in members[ca] for y in members[cb]
-        )
-        if disagree:
-            note = (
-                "Model said same, but a hard block lies between the cases it would join."
-                if hard else
-                "Model said same, but the cases it would join disagree "
-                "(age, house number, or another answer)."
-            )
-            for q in qs:
-                refused[q.pair] = note
-            stats["refused_hard_block" if hard else "refused_disagree"] += len(qs)
-            continue
-        # Strongest pairs first, so the history doesn't depend on case numbering.
-        for q in sorted(qs, key=lambda q: (-q.result["score"], q.pair)):
-            a, b = q.pair
-            if uf.find(a) == uf.find(b):
-                continue
-            uf.union(a, b)
-            stats["merged"] += 1
-            merge_notes.setdefault(a, []).append(
-                f"model tie-break ({model_name}) merged {a} and {b} "
-                f"at score {q.result['score']:.2f}: {answers[q.pair].reason}"
-            )
-
-    groups = uf.groups()
-    new_clusters = [sorted(m) for m in groups.values()]
-
-    # Answers between each pair of final cases.
-    by_final: dict[frozenset, list[str]] = {}
-    for q in questions:
-        ra, rb = uf.find(q.pair[0]), uf.find(q.pair[1])
-        if ra != rb:
-            d = answers[q.pair].decision if q.pair in answers else "unsure"
-            if q.pair in refused:
-                d = "refused"
-            by_final.setdefault(frozenset((ra, rb)), []).append(d)
-    note_for = {q.pair: q for q in questions}
-
-    remaining: list[dict[str, Any]] = []
+    annotated: list[dict[str, Any]] = []
     for rp in review_pairs:
-        a, b = rp["pair"]
-        ra, rb = uf.find(a), uf.find(b)
-        if ra == rb:
-            continue
-        decisions = by_final.get(frozenset((ra, rb)), [])
-        if rp["result"].get("decision") == "review" and decisions and all(d == "different" for d in decisions):
-            continue   # keep apart: every answer between these cases says different
         result = rp["result"]
-        if rp["pair"] in note_for:
-            ans = answers.get(rp["pair"])
-            extra = refused.get(rp["pair"]) or (
-                f"Model ({model_name}) {ans.decision}: {ans.reason}" if ans else None
-            )
-            if extra:
-                result = {**result, "reasons": list(result.get("reasons", [])) + [extra]}
-        remaining.append({"pair": rp["pair"], "result": result})
+        if rp["pair"] in notes:
+            suggested, reason = notes[rp["pair"]]
+            result = {**result, "reasons": list(result.get("reasons", [])) + [reason]}
+            if suggested:
+                result["suggested"] = suggested
+            result["model_answered"] = True
+        annotated.append({"pair": rp["pair"], "result": result})
 
-    return Outcome(clusters=new_clusters, review_pairs=remaining, merge_notes=merge_notes, stats=stats)
+    return Outcome(
+        clusters=[list(c) for c in clusters], review_pairs=annotated, merge_notes={}, stats=stats
+    )

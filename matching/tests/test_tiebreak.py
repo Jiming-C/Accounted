@@ -52,51 +52,37 @@ def _setup(clusters, band, mentions, answers):
 
 # -- apply ------------------------------------------------------------------
 
-def test_same_merges_the_two_cases():
+def _card(out, pair):
+    [rp] = [rp for rp in out.review_pairs if rp["pair"] == pair]
+    return rp["result"]
+
+
+def test_same_suggests_merge_and_merges_nothing():
     mentions = [_m("r-1#1", name="Helen Weaver", age_min=17, age_max=17), _m("r-2#1", name="Weaver")]
-    out, _ = _setup([["r-1#1"], ["r-2#1"]], [("r-1#1", "r-2#1", 0.3)], mentions, {("r-1#1", "r-2#1"): "same"})
-    assert sorted(map(sorted, out.clusters)) == [["r-1#1", "r-2#1"]]
-    assert out.review_pairs == []
-    assert out.stats["merged"] == 1
-    assert "model tie-break (fake)" in out.merge_notes["r-1#1"][0]
+    out, review = _setup([["r-1#1"], ["r-2#1"]], [("r-1#1", "r-2#1", 0.3)], mentions, {("r-1#1", "r-2#1"): "same"})
+    assert sorted(map(sorted, out.clusters)) == [["r-1#1"], ["r-2#1"]]
+    card = _card(out, ("r-1#1", "r-2#1"))
+    assert card["suggested"] == "merge"
+    assert card["reasons"][-1] == "Model (fake) suggests same: said same"
+    assert out.merge_notes == {}
 
 
-def test_same_never_crosses_a_hard_block():
-    # r-3#1 is already with r-1#1; it is 40 years from r-2#1, a hard block.
+def test_same_across_a_disagreement_suggests_keep_apart():
+    # r-3#1 is already with r-1#1; it is 42 years from r-2#1, a hard block.
     mentions = [
         _m("r-1#1", name="Robert Ramirez"),
         _m("r-2#1", name="Robert Ramirez", age_min=30, age_max=30),
         _m("r-3#1", name="Robert Ramirez", age_min=72, age_max=72),
     ]
-    out, _ = _setup(
-        [["r-1#1", "r-3#1"], ["r-2#1"]],
-        [("r-1#1", "r-2#1", 0.4)],
-        mentions,
-        {("r-1#1", "r-2#1"): "same"},
-    )
+    out, _ = _setup([["r-1#1", "r-3#1"], ["r-2#1"]], [("r-1#1", "r-2#1", 0.4)], mentions, {("r-1#1", "r-2#1"): "same"})
+    card = _card(out, ("r-1#1", "r-2#1"))
+    assert card["suggested"] == "keep_apart"
+    assert "disagree" in card["reasons"][-1]
     assert sorted(map(sorted, out.clusters)) == [["r-1#1", "r-3#1"], ["r-2#1"]]
-    assert out.stats["refused_hard_block"] == 1
-    [left] = out.review_pairs
-    assert "hard block" in left["result"]["reasons"][-1]
 
 
-def test_same_never_joins_cases_another_answer_calls_different():
-    mentions = [_m("r-1#1", name="Ana Cruz"), _m("r-2#1", name="Ana Cruz"), _m("r-3#1", name="Ana Cruz")]
-    out, _ = _setup(
-        [["r-1#1"], ["r-2#1"], ["r-3#1"]],
-        [("r-2#1", "r-3#1", 0.45), ("r-1#1", "r-2#1", 0.40), ("r-1#1", "r-3#1", 0.30)],
-        mentions,
-        {("r-2#1", "r-3#1"): "same", ("r-1#1", "r-2#1"): "same", ("r-1#1", "r-3#1"): "different"},
-    )
-    # The answers contradict each other, so neither "same" merges; both stay in review.
-    # r-1 and r-3 were only ever called different, so that pair leaves review.
-    assert sorted(map(sorted, out.clusters)) == [["r-1#1"], ["r-2#1"], ["r-3#1"]]
-    assert out.stats["refused_disagree"] == 2
-    assert {rp["pair"] for rp in out.review_pairs} == {("r-2#1", "r-3#1"), ("r-1#1", "r-2#1")}
-
-
-def test_same_to_two_namesakes_merges_neither():
-    """A name-only post the model calls the same as two Trevor Barrys 13 years apart (no hard block)."""
+def test_same_for_two_namesakes_gives_no_suggestion():
+    """A post called the same as two Trevor Barrys 13 years apart (no hard block)."""
     mentions = [
         _m("r-1#1", name="Trevor Barry", age_min=23, age_max=23),
         _m("r-2#1", name="Trevor Barry", age_min=10, age_max=10),
@@ -109,16 +95,31 @@ def test_same_to_two_namesakes_merges_neither():
         mentions,
         {("r-1#1", "r-9#1"): "same", ("r-2#1", "r-9#1"): "same"},
     )
-    assert sorted(map(sorted, out.clusters)) == [["r-1#1"], ["r-2#1"], ["r-9#1"]]
-    assert out.stats["merged"] == 0 and out.stats["refused_disagree"] == 2
-    assert all("disagree" in rp["result"]["reasons"][-1] for rp in out.review_pairs)
+    for pair in [("r-1#1", "r-9#1"), ("r-2#1", "r-9#1")]:
+        card = _card(out, pair)
+        assert "suggested" not in card
+        assert "another case" in card["reasons"][-1]
+    assert out.stats["same_but_disagree"] == 2
 
 
-def test_different_takes_the_pair_out_of_review():
+def test_contradictory_answers_give_no_merge_suggestion():
+    mentions = [_m("r-1#1", name="Ana Cruz"), _m("r-2#1", name="Ana Cruz"), _m("r-3#1", name="Ana Cruz")]
+    out, _ = _setup(
+        [["r-1#1"], ["r-2#1"], ["r-3#1"]],
+        [("r-2#1", "r-3#1", 0.45), ("r-1#1", "r-2#1", 0.40), ("r-1#1", "r-3#1", 0.30)],
+        mentions,
+        {("r-2#1", "r-3#1"): "same", ("r-1#1", "r-2#1"): "same", ("r-1#1", "r-3#1"): "different"},
+    )
+    assert "suggested" not in _card(out, ("r-2#1", "r-3#1"))
+    assert "suggested" not in _card(out, ("r-1#1", "r-2#1"))
+    assert _card(out, ("r-1#1", "r-3#1"))["suggested"] == "keep_apart"
+
+
+def test_different_suggests_keep_apart_and_stays_in_review():
     mentions = [_m("r-1#1", name="Ana Cruz"), _m("r-2#1", name="Ana Cruz")]
     out, _ = _setup([["r-1#1"], ["r-2#1"]], [("r-1#1", "r-2#1", 0.3)], mentions, {("r-1#1", "r-2#1"): "different"})
+    assert _card(out, ("r-1#1", "r-2#1"))["suggested"] == "keep_apart"
     assert sorted(map(sorted, out.clusters)) == [["r-1#1"], ["r-2#1"]]
-    assert out.review_pairs == []
 
 
 def test_unsure_stays_in_review_with_the_models_reason():
@@ -298,3 +299,19 @@ def test_notes_and_model_reason_are_capped():
     p = tb.build_prompt(_m("r-1#1", name="Ana"), _m("r-2#1", name="Ana"), {"score": 0.3, "reasons": [long]})
     assert "y" * 121 not in p
     assert len(tb.parse(_reply("unsure", long)).reason) == 200
+
+
+@pytest.mark.parametrize("reply", ["same", "different"])
+def test_advisory_run_changes_only_suggestions_and_reasons(tmp_path, reply):
+    run(dataset_dir=HAND, mode="oracle", out_dir=tmp_path / "plain")
+    client = FakeClient(lambda s, u, sc: _reply(reply, "test"), name=reply)
+    run(dataset_dir=HAND, mode="oracle", out_dir=tmp_path / "tb", tiebreak=client)
+    assert client.calls
+    groups = lambda d: sorted(sorted(c["mention_ids"]) for c in _cases(d))
+    assert groups(tmp_path / "tb" / "hand") == groups(tmp_path / "plain" / "hand")
+    plain, tb_items = _items(tmp_path / "plain" / "hand"), _items(tmp_path / "tb" / "hand")
+    assert len(tb_items) == len(plain)
+    answered = [it for it in tb_items if any(f"Model ({reply})" in r for r in it["reasons"])]
+    assert answered
+    if reply == "different":
+        assert all(it["suggested"] == "keep_apart" for it in answered)

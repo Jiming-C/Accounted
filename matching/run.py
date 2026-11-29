@@ -226,8 +226,9 @@ def run(
         s = outcome.stats
         print(
             f"Tie-break answers: {s['same']} same, {s['different']} different, {s['unsure']} unsure "
-            f"({cached} from cache). Merged {s['merged']}; refused {s['refused_hard_block']} "
-            f"on a hard block and {s['refused_disagree']} on disagreeing answers."
+            f"({cached} from cache). Suggested merge on {s['suggest_merge']} and keep apart on "
+            f"{s['suggest_keep_apart']} ({s['same_but_disagree']} 'same' answers between cases that "
+            "disagree). Advisory only: nothing was merged or taken out of review."
         )
         if getattr(client, "tokens_used", None):
             print(f"Tie-break tokens used: {client.tokens_used:,}")

@@ -66,11 +66,16 @@ def build_review_queue(
         case_ids = tuple(sorted(x for x in [case_a, case_b] if x))
         key = frozenset(case_ids)
 
+        # The pair the model answered wins, so its suggestion reaches the card;
+        # otherwise the strongest-scoring pair.
+        rank = (bool(result.get("model_answered")), result.get("score", 0.0))
         current = best_per_case_pair.get(key)
-        if current is None or result.get("score", 0.0) > current["score"]:
+        if current is None or rank > current["rank"]:
             best_per_case_pair[key] = {
+                "rank": rank,
                 "score": result.get("score", 0.0),
                 "reasons": result.get("reasons", []),
+                "suggested": result.get("suggested", "merge"),
                 "mention_ids": [mid_a, mid_b],
                 "case_ids": list(case_ids),
             }
@@ -84,7 +89,7 @@ def build_review_queue(
             "score": data["score"],
             "reasons": data["reasons"],
             "hard_block": False,
-            "suggested": "merge",
+            "suggested": data["suggested"],
             "status": "open",
             "decision": None,
         })
