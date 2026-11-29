@@ -102,6 +102,29 @@ def test_same_for_two_namesakes_gives_no_suggestion():
     assert out.stats["same_but_disagree"] == 2
 
 
+def test_siblings_linked_through_a_family_name_get_no_suggestion():
+    """Juan and Pablo Llamas, both 6, one home, and a post that only says "Llamas" (Wie, #91)."""
+    mentions = [
+        _m("r-1#1", name="Juan Llamas", age_min=6, age_max=6, address_text="412 Oak St"),
+        _m("r-2#1", name="Pablo Llamas", age_min=6, age_max=6, address_text="412 Oak St"),
+        _m("r-9#1", name="Llamas", address_text="412 Oak St"),
+    ]
+    out, _ = _setup(
+        [["r-1#1"], ["r-2#1"], ["r-9#1"]],
+        [("r-1#1", "r-9#1", 0.40), ("r-2#1", "r-9#1", 0.40)],
+        mentions,
+        {("r-1#1", "r-9#1"): "same", ("r-2#1", "r-9#1"): "same"},
+    )
+    for pair in [("r-1#1", "r-9#1"), ("r-2#1", "r-9#1")]:
+        assert "suggested" not in _card(out, pair)
+
+
+def test_a_nickname_is_not_a_disagreement():
+    mentions = [_m("r-1#1", name="Robert Ramirez", age_min=72, age_max=72), _m("r-2#1", name="Bobby Ramirez")]
+    out, _ = _setup([["r-1#1"], ["r-2#1"]], [("r-1#1", "r-2#1", 0.45)], mentions, {("r-1#1", "r-2#1"): "same"})
+    assert _card(out, ("r-1#1", "r-2#1"))["suggested"] == "merge"
+
+
 def test_contradictory_answers_give_no_merge_suggestion():
     mentions = [_m("r-1#1", name="Ana Cruz"), _m("r-2#1", name="Ana Cruz"), _m("r-3#1", name="Ana Cruz")]
     out, _ = _setup(

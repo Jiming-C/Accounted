@@ -43,6 +43,8 @@ from typing import Any, Optional
 from itertools import combinations
 
 from .cluster import _UnionFind, _disagree
+from .normalize import _same_nickname_group, normalize_name
+from .pair import _first_name_typo, _is_real_first_name
 
 PROMPT_VERSION = "tiebreak-v3"
 
@@ -289,6 +291,22 @@ def ask(
     return answers
 
 
+def _cases_disagree(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    """
+    cluster._disagree (hard block, ages 5+ apart, two house numbers), plus two
+    different real first names: Juan and Pablo Llamas, siblings at one home,
+    are two people. Nicknames and one-letter typos are not. Used only for the
+    suggestion, so it never changes the matcher's cases.
+    """
+    if _disagree(a, b):
+        return True
+    fa = normalize_name((a.get("stated", a)).get("name") or "")
+    fb = normalize_name((b.get("stated", b)).get("name") or "")
+    return (_is_real_first_name(fa) and _is_real_first_name(fb) and fa.first != fb.first
+            and not _same_nickname_group(fa.first, fb.first)
+            and not _first_name_typo(fa.first, fb.first))
+
+
 def apply(
     clusters: list[list[str]],
     review_pairs: list[dict[str, Any]],
@@ -335,7 +353,7 @@ def apply(
     for g, cs in cases_in.items():
         if len(cs) > 2 and any(
             frozenset((ca, cb)) in said_different
-            or any(_disagree(mention_index[x], mention_index[y])
+            or any(_cases_disagree(mention_index[x], mention_index[y])
                    for x in clusters[ca] for y in clusters[cb])
             for ca, cb in combinations(cs, 2)
         ):
@@ -353,10 +371,10 @@ def apply(
             stats["same_but_disagree"] += 1
         elif ans.decision == "same":
             case_a, case_b = clusters[case_of[a]], clusters[case_of[b]]
-            if any(_disagree(mention_index[x], mention_index[y]) for x in case_a for y in case_b):
+            if any(_cases_disagree(mention_index[x], mention_index[y]) for x in case_a for y in case_b):
                 notes[q.pair] = ("keep_apart", (
                     f"Model ({model_name}) said same: {ans.reason} But the two cases disagree "
-                    "(hard block, age or house number), so keep apart is suggested."
+                    "(hard block, age, house number or first name), so keep apart is suggested."
                 ))
                 stats["same_but_disagree"] += 1
                 stats["suggest_keep_apart"] += 1
