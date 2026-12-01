@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 import time
 from collections import Counter
@@ -15,6 +16,13 @@ from extract.fallback import fallback_parts
 from extract.llm import Client, QuotaExceeded, make_client
 from extract.prompt import LLM_SCHEMA, prompt_id, system_prompt, user_prompt
 from extract.schema import age_range, grounded, map_needs, validate_record
+
+# issue #108: the matcher read "the X boy" as first name "the", family "boy";
+# 30 of 33 end_to_end wrong pairs on dev-messy came from this pattern.
+_BOY_GIRL_RE = re.compile(
+    r"^\s*(?:the[ \t]+)?(?!(the|a|an|mr\.?|mrs\.?|ms\.?|miss)([ \t]|$))([^\W\d_](?:[^\W\d_]|['\u2019.-])*)[ \t]+(boy|girl)\s*$",
+    re.IGNORECASE | re.UNICODE,
+)
 
 _PERSON_CUES = (
     "her number", "his number", "her phone", "his phone", "her cell", "his cell",
@@ -243,6 +251,13 @@ def extract_report(raw: dict, client: Optional[Client], cache: "JsonlCache", n_e
             val = m.get(field)
             if isinstance(val, str) and val.strip() == "":
                 m[field] = None
+        m_name = m.get("name")
+        if isinstance(m_name, str):
+            _bg = _BOY_GIRL_RE.match(m_name)
+            if _bg:
+                m["name"] = _bg.group(3)
+                if m.get("sex") == "unknown":
+                    m["sex"] = "male" if _bg.group(4).lower() == "boy" else "female"
         orig_aliases = m.get("aliases", [])
         m["aliases"] = [a for a in orig_aliases if isinstance(a, str) and a.strip() != ""]
         mentions_norm.append(m)

@@ -550,3 +550,144 @@ def test_norm_empty_alias_dropped() -> None:
     record = extract_report(_RAW_MIA, FakeClient(fn), JsonlCache(None))
 
     assert record["mentions"][0]["aliases"] == ["Mia"]
+
+
+# ---------------------------------------------------------------------------
+# issue #108: "boy/girl" name normalization (step 2b)
+# ---------------------------------------------------------------------------
+
+_RAW_BOY_GIRL = {
+    "report_id": "r-bg-001",
+    "channel": "hotline",
+    "received_at": "2026-09-12T05:30:00-05:00",
+    "raw_text": "Have you seen the Palmer boy? Also Ana's Herrera girl was with him.",
+    "channel_fields": None,
+}
+
+
+def _bg_fn(name: str, sex: str):
+    """Return a FakeClient fn that yields one mention with the given name and sex."""
+    def fn(system: str, user: str, schema: dict) -> str:
+        return json.dumps({
+            "reporter": {"name": None, "relationship": "unknown", "knows_person": False, "phone": None},
+            "mentions": [{
+                "name": name,
+                "aliases": [],
+                "age_text": None,
+                "sex": sex,
+                "person_phone": None,
+                "address_text": None,
+                "last_seen_text": None,
+                "needs": [],
+                "claim": "missing",
+                "description": None,
+            }],
+        })
+    return fn
+
+
+def test_boy_girl_the_palmer_boy_sex_unknown() -> None:
+    """'the Palmer boy' with sex 'unknown' → name 'Palmer', sex 'male'."""
+    record = extract_report(_RAW_BOY_GIRL, FakeClient(_bg_fn("the Palmer boy", "unknown")), JsonlCache(None))
+    m = record["mentions"][0]
+    assert m["name"] == "Palmer"
+    assert m["sex"] == "male"
+    assert not any("ungrounded" in f for f in record["extraction"]["flags"])
+
+
+def test_boy_girl_herrera_girl_sex_female() -> None:
+    """'Herrera girl' with sex already 'female' → name 'Herrera', sex stays 'female'."""
+    record = extract_report(_RAW_BOY_GIRL, FakeClient(_bg_fn("Herrera girl", "female")), JsonlCache(None))
+    m = record["mentions"][0]
+    assert m["name"] == "Herrera"
+    assert m["sex"] == "female"
+    assert not any("ungrounded" in f for f in record["extraction"]["flags"])
+
+
+def test_boy_girl_capital_the_palmer_boy() -> None:
+    """'The Palmer Boy' (capitals) → name 'Palmer'."""
+    record = extract_report(_RAW_BOY_GIRL, FakeClient(_bg_fn("The Palmer Boy", "unknown")), JsonlCache(None))
+    assert record["mentions"][0]["name"] == "Palmer"
+
+
+def test_boy_girl_no_the_palmer_boy_sex_male() -> None:
+    """'Palmer boy' with sex 'male' → name 'Palmer', sex stays 'male'."""
+    record = extract_report(_RAW_BOY_GIRL, FakeClient(_bg_fn("Palmer boy", "male")), JsonlCache(None))
+    m = record["mentions"][0]
+    assert m["name"] == "Palmer"
+    assert m["sex"] == "male"
+
+
+def test_boy_girl_the_palmer_kids_unchanged() -> None:
+    """'the Palmer kids' does not match the pattern → not rewritten by the boy/girl rule."""
+    _raw = {
+        "report_id": "r-bg-kids",
+        "channel": "hotline",
+        "received_at": "2026-09-12T05:30:00-05:00",
+        "raw_text": "Has anyone seen the Palmer kids?",
+        "channel_fields": None,
+    }
+    record = extract_report(_raw, FakeClient(_bg_fn("the Palmer kids", "unknown")), JsonlCache(None))
+    m = record["mentions"][0]
+    assert m["name"] == "the Palmer kids"
+    assert m["sex"] == "unknown"
+    assert not any("ungrounded" in f for f in record["extraction"]["flags"])
+
+
+def test_boy_girl_the_herrera_girl_sex_unknown() -> None:
+    """'the Herrera girl' with sex 'unknown' → name 'Herrera', sex 'female'."""
+    record = extract_report(_RAW_BOY_GIRL, FakeClient(_bg_fn("the Herrera girl", "unknown")), JsonlCache(None))
+    m = record["mentions"][0]
+    assert m["name"] == "Herrera"
+    assert m["sex"] == "female"
+
+
+def test_boy_girl_the_palmer_boy_sex_female_unchanged() -> None:
+    """'the Palmer boy' with sex 'female' → name 'Palmer', sex stays 'female' (not overwritten)."""
+    record = extract_report(_RAW_BOY_GIRL, FakeClient(_bg_fn("the Palmer boy", "female")), JsonlCache(None))
+    m = record["mentions"][0]
+    assert m["name"] == "Palmer"
+    assert m["sex"] == "female"
+
+
+def test_boy_girl_bare_the_boy_unchanged() -> None:
+    """'the boy' and 'a boy' are not rewritten because captured word is an article."""
+    _raw = {
+        "report_id": "r-bg-bare",
+        "channel": "hotline",
+        "received_at": "2026-09-12T05:30:00-05:00",
+        "raw_text": "Have you seen the boy or a boy near the park?",
+        "channel_fields": None,
+    }
+    for bare_name in ("the boy", "a boy"):
+        record = extract_report(_raw, FakeClient(_bg_fn(bare_name, "unknown")), JsonlCache(None))
+        assert record["mentions"][0]["name"] == bare_name, f"expected unchanged for {bare_name!r}"
+
+
+def test_boy_girl_pena_unicode() -> None:
+    """'the Peña boy' → name 'Peña' (accented name must be captured)."""
+    _raw = {
+        "report_id": "r-bg-pena",
+        "channel": "hotline",
+        "received_at": "2026-09-12T05:30:00-05:00",
+        "raw_text": "Looking for the Peña boy last seen Monday.",
+        "channel_fields": None,
+    }
+    record = extract_report(_raw, FakeClient(_bg_fn("the Peña boy", "unknown")), JsonlCache(None))
+    assert record["mentions"][0]["name"] == "Peña"
+
+
+def test_boy_girl_grounding_uses_rewritten_name() -> None:
+    """Grounding sees the rewritten name: raw contains 'Palmer boy'; model returns 'the Palmer boy'
+    → name becomes 'Palmer' and no ungrounded flag is set."""
+    _raw = {
+        "report_id": "r-bg-ground",
+        "channel": "hotline",
+        "received_at": "2026-09-12T05:30:00-05:00",
+        "raw_text": "Palmer boy, 9, missing near the creek.",
+        "channel_fields": None,
+    }
+    record = extract_report(_raw, FakeClient(_bg_fn("the Palmer boy", "unknown")), JsonlCache(None))
+    m = record["mentions"][0]
+    assert m["name"] == "Palmer"
+    assert not any("ungrounded" in f for f in record["extraction"]["flags"])
