@@ -59,8 +59,17 @@ def score(
     review_queue: dict | None = None,
     dataset_name: str | None = None,
     candidate_pairs: int | None = None,
+    mention_id_map: dict[str, str | None] | None = None,
 ) -> dict:
-    """Compute all metrics and return a scoreboard dict."""
+    """Compute metrics, optionally aligning extracted IDs for end_to_end.
+
+    The map uses extracted IDs as keys, answer-key IDs as values, and None
+    for spurious mentions. Without a map, API callers must already use
+    answer-key IDs. The CLI always obtains a map for end_to_end scoring.
+    Alignment changes evaluation clusters only, never the supplied cases.
+    """
+    if mode != "end_to_end" and mention_id_map is not None:
+        raise ValueError("Mention ID maps only apply to end_to_end scoring")
 
     # Build mention -> person_id mapping from answer key
     mention_to_person: dict[str, str] = {}
@@ -118,6 +127,35 @@ def score(
             raise ValueError(
                 "Mention coverage error(s): " + "; ".join(errors)
             )
+
+    if mode == "end_to_end":
+        # Unknown IDs in the legacy, already-aligned API are spurious. When
+        # a map is supplied, even an ID identical to a gold ID can be spurious.
+        id_map = mention_id_map if mention_id_map is not None else {
+            mid: mid if mid in answer_key_mentions else None
+            for mid in predicted_mid_set
+        }
+        for mid in predicted_mid_set:
+            if mid not in id_map:
+                raise ValueError(f"Mention {mid!r} is missing from the ID map")
+            target = id_map[mid]
+            if target is not None and (
+                not isinstance(target, str) or target not in answer_key_mentions
+            ):
+                raise ValueError(f"Mention {mid!r} maps to unknown answer-key ID {target!r}")
+
+        mapped_ids = [id_map[mid] for mid in all_predicted_mids if id_map[mid] is not None]
+        if len(mapped_ids) != len(set(mapped_ids)):
+            raise ValueError("Multiple predicted mentions map to the same answer-key mention")
+        missed_mentions = sorted(answer_key_mentions - set(mapped_ids))
+        spurious_mentions = sorted(mid for mid in predicted_mid_set if id_map[mid] is None)
+        predicted_clusters = [
+            frozenset(id_map[mid] for mid in cluster if id_map[mid] is not None)
+            for cluster in predicted_clusters
+        ]
+        # A spurious-only case has no scored mentions, but remains a real
+        # output case for counts, still_missing and the human review load.
+        predicted_clusters = [cluster for cluster in predicted_clusters if cluster]
 
     # Build true clusters: mention_id -> person_id grouping
     from collections import defaultdict
@@ -312,8 +350,8 @@ def score(
             "share_of_candidate_pairs": share_of_candidate_pairs,
         },
         "extraction": {
-            "missed_mentions": missed_mentions if mode == "end_to_end" else None,
-            "spurious_mentions": spurious_mentions if mode == "end_to_end" else None,
+            "missed_mentions": len(missed_mentions),
+            "spurious_mentions": len(spurious_mentions),
         } if mode == "end_to_end" else None,
     }
     return result
@@ -343,6 +381,10 @@ def _print_table(sb: dict) -> None:
     sm = sb["still_missing"]
     print(f"  Still missing     : predicted={sm['predicted']}  "
           f"true={sm['true']}  error={sm['error']}")
+    if sb["extraction"] is not None:
+        ex = sb["extraction"]
+        print(f"  Extraction        : missed={ex['missed_mentions']}  "
+              f"spurious={ex['spurious_mentions']}")
     print()
 
 
@@ -383,7 +425,19 @@ def main(argv: list[str] | None = None) -> None:
         help="Base output directory (default: out/). "
              "Output: <out>/<dataset>/scoreboard.<system>.<mode>.json",
     )
+    alignment = parser.add_mutually_exclusive_group()
+    alignment.add_argument(
+        "--id-map", type=Path,
+        help="end_to_end: extracted-ID to answer-key-ID JSON from extract.measure --id-map.",
+    )
+    alignment.add_argument(
+        "--records", type=Path,
+        help="end_to_end: extracted records to align with extract.measure.mention_id_map "
+             "(default: <out-dir>/<dataset>/records.jsonl).",
+    )
     args = parser.parse_args(argv)
+    if args.mode != "end_to_end" and (args.id_map is not None or args.records is not None):
+        parser.error("--id-map and --records only apply to --mode end_to_end")
 
     dataset_dir = Path(args.dataset)
     answer_key_path = dataset_dir / "answer_key.json"
@@ -407,6 +461,23 @@ def main(argv: list[str] | None = None) -> None:
 
     dataset_name = answer_key.get("dataset") or dataset_dir.name
 
+    id_map = None
+    if args.mode == "end_to_end":
+        if args.id_map is not None:
+            with args.id_map.open() as f:
+                id_map = json.load(f)
+            if not isinstance(id_map, dict):
+                parser.error("--id-map must contain a JSON object")
+        else:
+            records_path = args.records or Path(args.out_dir or "out") / dataset_name / "records.jsonl"
+            if not records_path.exists():
+                parser.error(f"end_to_end needs --id-map or extracted records; {records_path} not found")
+            from extract.measure import mention_id_map as align_mention_ids
+
+            with records_path.open() as f:
+                records = [json.loads(line) for line in f if line.strip()]
+            id_map = align_mention_ids(records, answer_key)
+
     sb = score(
         cases_data=cases_data,
         answer_key=answer_key,
@@ -415,6 +486,7 @@ def main(argv: list[str] | None = None) -> None:
         review_queue=review_queue,
         dataset_name=dataset_name,
         candidate_pairs=args.candidate_pairs,
+        mention_id_map=id_map,
     )
 
     _print_table(sb)
