@@ -4,6 +4,8 @@ matching/run.py
 Entry point:
     python -m matching.run --dataset generator/data/<dataset> --mode oracle
     python -m matching.run --dataset generator/data/<dataset> --mode end_to_end
+    python -m matching.run --dataset generator/data/<dataset> --tiebreak-dry-run
+    python -m matching.run --dataset generator/data/<dataset> --tiebreak watsonx:ibm/granite-4-h-small
 
 Oracle mode: reads answer_key.json for mention stated-fields,
              reads reports.jsonl for channel and received_at.
@@ -14,6 +16,11 @@ End-to-end mode: reads only the extracted records, out/<dataset>/records.jsonl
              answer_key.json or map_table.json, so it runs on the blind set.
              Case and review mention IDs are the records' own mention IDs,
              so every source the dashboard shows resolves to a record.
+
+Tie-break (off by default): asks a model about review-band pairs, one question
+             per pair of cases (matching/tiebreak.py). --tiebreak-dry-run
+             counts the questions and tokens without calling anything.
+             Answers are cached in out/<dataset>/cache/.
 
 Writes:
     out/<dataset>/cases.json
@@ -26,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -149,12 +157,19 @@ def run(
     mode: str,
     out_dir: Path,
     records_path: Path | None = None,
+    tiebreak: Any = None,
+    tiebreak_dry_run: bool = False,
 ) -> int:
     """
     Run the matcher on a dataset.
 
     mode is "oracle" (answer-key stated fields) or "end_to_end" (extracted
     records; records_path defaults to out_dir/<dataset>/records.jsonl).
+
+    tiebreak is a client spec ("watsonx:<model>", "ollama:<model>") or a client
+    object; None leaves the review band to people. tiebreak_dry_run prints the
+    question and token count and writes nothing. Raises extract.llm.QuotaExceeded
+    if the provider's quota runs out; answers so far stay cached.
 
     Returns the candidate pair count.
     """
@@ -184,6 +199,40 @@ def run(
     # Build pair_scores for confidence computation
     mention_index = {m["mention_id"]: m for m in mentions}
 
+    # Tie-break: ask a model about the review band (off unless asked for)
+    merge_notes = None
+    if tiebreak is not None or tiebreak_dry_run:
+        from . import tiebreak as tb
+
+        questions = tb.choose_questions(review_pairs, clusters, mention_index)
+        est = tb.estimate(questions)
+        print(f"Tie-break: {est['calls']} questions, about {est['est_tokens']:,} tokens")
+        if tiebreak_dry_run:
+            return pair_count
+
+        if isinstance(tiebreak, str):
+            from extract.llm import make_client
+            client = make_client(tiebreak)
+            if client is None:
+                raise ValueError("--tiebreak needs a model client, not 'fallback'")
+        else:
+            client = tiebreak
+        safe = client.name.replace(":", "_").replace("/", "_")
+        cache = tb.AnswerCache(out_dir / dataset_name / "cache" / f"tiebreak.{safe}.jsonl")
+        answers = tb.ask(questions, client, cache)
+        outcome = tb.apply(clusters, review_pairs, questions, answers, mention_index, client.name)
+        clusters, review_pairs, merge_notes = outcome.clusters, outcome.review_pairs, outcome.merge_notes
+        cached = sum(a.cached for a in answers.values())
+        s = outcome.stats
+        print(
+            f"Tie-break answers: {s['same']} same, {s['different']} different, {s['unsure']} unsure "
+            f"({cached} from cache). Suggested merge on {s['suggest_merge']} and keep apart on "
+            f"{s['suggest_keep_apart']} ({s['same_but_disagree']} 'same' answers between cases that "
+            "disagree). Advisory only: nothing was merged or taken out of review."
+        )
+        if getattr(client, "tokens_used", None):
+            print(f"Tie-break tokens used: {client.tokens_used:,}")
+
     # Collect scores from pair decisions (recompute for all pairs in final clusters)
     pair_scores: dict[tuple[str, str], float] = {}
     for mid_a, mid_b in candidate_pairs:
@@ -202,6 +251,7 @@ def run(
         claims_map=claims_map,
         received_at_map=received_at_map,
         dataset=dataset_name,
+        merge_notes=merge_notes,
     )
 
     # Build review_queue.json
@@ -248,6 +298,15 @@ def main(argv: list[str] | None = None) -> None:
              "(default: <out-dir>/<dataset>/records.jsonl).",
     )
     parser.add_argument(
+        "--tiebreak", default=None, metavar="CLIENT",
+        help="Ask a model about review-band pairs, e.g. watsonx:ibm/granite-4-h-small "
+             "or ollama:<model>. Off by default.",
+    )
+    parser.add_argument(
+        "--tiebreak-dry-run", action="store_true",
+        help="Count tie-break questions and tokens, call nothing, write nothing.",
+    )
+    parser.add_argument(
         "--out-dir", default="out",
         help="Base output directory (default: out/).",
     )
@@ -258,12 +317,27 @@ def main(argv: list[str] | None = None) -> None:
     if args.records and args.mode != "end_to_end":
         parser.error("--records only applies to --mode end_to_end")
 
-    pair_count = run(
-        dataset_dir=dataset_dir,
-        mode=args.mode,
-        out_dir=out_dir,
-        records_path=Path(args.records) if args.records else None,
-    )
+    from extract.llm import QuotaExceeded
+
+    try:
+        pair_count = run(
+            dataset_dir=dataset_dir,
+            mode=args.mode,
+            out_dir=out_dir,
+            records_path=Path(args.records) if args.records else None,
+            tiebreak=args.tiebreak,
+            tiebreak_dry_run=args.tiebreak_dry_run,
+        )
+    except QuotaExceeded as exc:
+        done = getattr(exc, "answered", "?")
+        total = getattr(exc, "total", "?")
+        print(
+            f"Stopped: the model's token quota ran out after {done} of {total} tie-break "
+            "questions. Nothing was written. Answers so far are cached, so rerunning "
+            "later only asks the rest.",
+            file=sys.stderr,
+        )
+        sys.exit(2)
     print(f"\nTotal candidate pairs: {pair_count}")
 
 
