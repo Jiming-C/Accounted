@@ -1,0 +1,39 @@
+{
+  "contract_version": "1.0",
+  "dataset": "dev-very-messy",
+  "system": "matcher",
+  "mode": "end_to_end",
+  "git_sha": "412d6d7",
+  "counts": {
+    "reports": 1590,
+    "mentions": 1772,
+    "true_people": 500,
+    "cases": 1102
+  },
+  "wrong_merges": 6,
+  "wrong_merge_pairs": 24,
+  "missed_duplicate_pairs": 1553,
+  "pairwise": {
+    "precision": 0.9811,
+    "recall": 0.4458,
+    "f1": 0.613
+  },
+  "bcubed": {
+    "precision": 0.9941,
+    "recall": 0.5953,
+    "f1": 0.7447
+  },
+  "still_missing": {
+    "predicted": 716,
+    "true": 85,
+    "error": 631
+  },
+  "review_load": {
+    "open_items": 1883,
+    "share_of_candidate_pairs": 0.1031
+  },
+  "extraction": {
+    "missed_mentions": 9,
+    "spurious_mentions": 38
+  }
+}
