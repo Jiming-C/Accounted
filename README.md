@@ -10,7 +10,7 @@ All people in this repo's data are fictional.
 
 ## Teammate setup
 
-1. Finish the IBM SkillsBuild prerequisite course and save your certificate.
+1. Finish the IBM SkillsBuild prerequisite course and add your certificate to the [team's certificates folder](https://drive.google.com/drive/folders/1qzT4thBSL-Rh5DshnGrtWdmp68iBrocL), named `SkillsBuild-certificate-First-Last.pdf`. Anyone with the link can edit the folder, so keep it inside the team.
 2. Install IBM Bob and the [GitHub CLI](https://cli.github.com), then run `gh auth login`.
 3. Clone this repo and open it in Bob. Bob picks up the team rules in `.bob/rules/` and the board skill in `.bob/skills/`.
 4. Run `tools/board whoami` to check the board works. On Windows, use Git Bash or WSL.

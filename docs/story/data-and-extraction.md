@@ -1,6 +1,6 @@
 # Data and extraction: notes for the slides, video and project page
 
-Source material for #31 and #32. Pick the parts that fit the slot. Numbers are from the dev sets on main and the first watsonx runs on #21. Final numbers come from the blind set after Dec 5.
+Source material for #31 and #32. Pick the parts that fit the slot. Numbers are from the dev sets on main, the full local extraction run (#103) and the first watsonx run, both on #21. Final numbers come from the blind set after Dec 5.
 
 ## The one-line version
 
@@ -44,25 +44,40 @@ The person who writes the generator also writes the extractor, so we added rules
 3. **Code decides whose a phone is.** Reports often give the caller's number, not the missing person's. A wrong person phone can wrongly block or force a merge, so when one phone is given to both, the words before it decide ("her number" vs "call me"). When unsure, it's left out.
 4. **Nothing is dropped silently.** On a failure the extractor retries once, then falls back to rules and flags the record. If the provider's quota runs out, the run stops and says so, rather than handing back useless output.
 
-## Results so far (first 100 dev-messy reports, Granite on watsonx.ai, about 2 s per report)
+## Results so far (all 1,590 dev-messy reports, Granite 3.3 2B on a laptop)
 
-| Field | Exact match | Contained match |
-|---|---|---|
-| Name | 0.89 | 0.99 |
-| Address | 0.88 | 0.95 |
-| Last seen | 0.05 | 0.86 |
-| Age range | 0.95 | |
-| Person phone | 0.98 | |
-| Needs | 1.00 | |
-| Status (missing / needs rescue / safe) | 0.93 | |
+The full run used a 2-billion-parameter Granite model through Ollama, on a laptop with no network calls: 7.2 s per report, about 3 hours for the whole set. Every report went through the model; none needed the fallback parser. Of 1,772 people mentioned, 2 were missed and 37 extra mentions were produced.
+
+| Field | Exact match | Contained match | Granite 4 small on watsonx, first 100 |
+|---|---|---|---|
+| Name | 0.91 | 0.99 | 0.99 (contained) |
+| Age range | 0.90 | | 0.95 |
+| Person phone | 0.94 | | 0.98 |
+| Address | 0.71 | 0.85 | 0.95 (contained) |
+| Last seen | 0.63 | 0.84 | 0.86 (contained) |
+| Needs | 0.98 | | 1.00 |
+| Status (missing / needs rescue / safe) | 0.93 | | 0.93 |
 
 "Contained" means one answer contains the other. The model often writes "the Weaver girl" where the key has "Weaver"; that isn't wrong. We report both, the usual strict vs partial split in extraction scoring.
 
-**The one real problem we found and fixed:** the model put the reporter's phone in the missing person's field in 10 of 107 mentions. After a prompt change and a code guard it's 3, with no correct phones lost. Needs read 0.60 until we found the answer-key bug above; against the corrected key it's 1.00.
+The small local model is close to the larger hosted one on name, needs and status, and a few points lower on age and phone. Address is the clearest gap. The watsonx column covers only 100 reports (the free trial ran out), so the comparison is rough.
+
+**The checks earn their keep.** On the full run the grounding check cleared 390 values the report never said, mostly needs (181) and reporter names (127): the model inventing things, stopped before matching sees them. The phone guard settled 274 phones given to both the person and the reporter; in 243 the words before it ("her number", "Phone:") said it was the person's.
+
+**The one real extraction problem we found and fixed:** on watsonx the model put the reporter's phone in the missing person's field in 10 of 107 mentions. After a prompt change and a code guard it's 3, with no correct phones lost. Needs read 0.60 until we found the answer-key bug above; against the corrected key it's 1.00.
+
+## Checking the matcher against the answer key
+
+Because the answer key says who each report is really about, every matcher change can be traced back to the cases it gets wrong. Two examples where that changed a decision:
+
+- **Short names one letter apart.** A rule that treated "Alan" / "Aoan" as a typo also treated Mark / Mary, Eric / Erin and Jon / Joan as one person. With the same family name, the same address and a similar age (a married couple, or siblings) they merged. The dev sets happened to have no such household, so the scoreboard didn't show it; a probe did. The rule was dropped, and those pairs are now tests.
+- **An LLM tie-break for undecided pairs.** A local 2B model was asked about pairs the rules couldn't decide. Checked against the key, its "same" was right 37 times out of 70, and all 9 wrong merges were a family name alone ("Edwards") plus a full name at the same house: another member of the household. Its "different" also took 48 real matches out of the review queue, where nobody would see them. So the model is now advisory only: it suggests Merge or Keep apart on the review card, and a person decides.
+
+The common thread: households. Same family name and same address is the strongest-looking evidence there is, and it's exactly what two different people in one family share.
 
 ## How we used IBM Bob here
 
-Bob wrote all of the generator and extractor code, in small, test-first steps: 33 logged steps in `docs/bob-log/sidalicharles.md`. A typical loop:
+Bob wrote all of the generator and extractor code, in small, test-first steps: 34 logged steps in `docs/bob-log/sidalicharles.md`. A typical loop:
 - we wrote a precise prompt with exact function signatures and line numbers
 - Bob wrote code and tests
 - we checked the output against the contracts and the answer key, and fed any problem back as the next prompt.
@@ -77,3 +92,5 @@ Lessons:
 - "The extractor isn't allowed to invent anything: every value must appear in the report."
 - "Our worst error is merging two different people, so the data deliberately includes same-name people and Sr./Jr. pairs."
 - "The final numbers come from a blind set nobody tuned on."
+- "It runs on a laptop: a 2B Granite model reads every report, offline, in about 7 seconds."
+- "The AI suggests, a person decides: the model never merges two reports on its own."

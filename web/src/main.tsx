@@ -1,5 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import "@fontsource-variable/inter";
+import "@fontsource/jetbrains-mono/latin-400.css";
 import "leaflet/dist/leaflet.css";
 import "./styles.css";
 import App from "./App";

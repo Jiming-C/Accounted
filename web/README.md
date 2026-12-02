@@ -2,9 +2,10 @@
 
 React and Leaflet app for the Accounted case list. Owner: @color19.
 
-It shows the still-missing counter, the case list (with search and filters), a
-street-level map, and a case view where every field links to the reports it came
-from. "Replay the reports" plays the reports back in the order they arrived, so you
+It shows a summary strip (reports in, the count if every report were a new person,
+people after matching, still missing), the case list (with search and filters), a
+street-level map, a 3D view of the river valley, and a case view where every field
+links to the reports it came from. "Replay the reports" plays the reports back in the order they arrived, so you
 can watch the counter settle on the real number while a count of every report as a
 different person keeps climbing. The Scoreboard tab compares the matcher with the
 three baselines.
@@ -28,8 +29,24 @@ npm test          # unit tests (vitest)
 npm run build     # type-check and build into web/dist/
 ```
 
-The map tiles come from OpenStreetMap, so the map background needs internet.
-Everything else works offline.
+The 2D map background is USGS aerial imagery, so it needs internet. Everything else
+works offline.
+
+## 3D tab
+
+The 3D tab drapes the cases over the real Guadalupe River valley in Kerr County,
+Texas. The towns and people stay fictional. Download the terrain once from the repo
+root:
+
+```bash
+node web/scripts/terrain-data.mjs
+```
+
+It writes `web/public/terrain/` (gitignored, about 10 MB): USGS 3DEP elevation as a
+terrarium PNG, USDA NAIP imagery from The National Map, and NHD rivers and lakes.
+The browser turns the elevation into a mesh in a web worker, coarse first and then
+full detail, so the page never freezes. Without the files the tab says how to get
+them.
 
 ## Data
 
@@ -60,9 +77,10 @@ When the pipeline produces real output, the app will read `out/<dataset>/cases.j
 
 ## Rules the code follows
 
-- **Still missing** counts every case that isn't `confirmed_safe`. A "found safe"
-  report only moves a case to `pending_confirmation`, and it stays on the count
-  until a person confirms it.
+- **Still missing** counts `missing` plus `needs_rescue`, the same rule as
+  `still_missing.predicted` in the scoreboard contract. A "found safe" report only
+  moves a case to `pending_confirmation`; those are counted apart, and the case
+  stays open until a person confirms it.
 - **Replay** rebuilds each case from the reports that have arrived so far. A field
   with none of its reports in yet shows "Not reported". A case moves to confirmed
   safe only once the reviewer's entry in its history has happened.
