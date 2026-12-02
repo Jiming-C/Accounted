@@ -16,7 +16,7 @@ Accounted reads reports from every channel, works out which ones are about the s
 
 ## Why this problem
 
-- **Texas Hill Country floods, July 2025.** Officials first put the number unaccounted for at more than 170. About two weeks later, Kerr County said 3 people were still missing. Travis County cut its own count from 10 to 4 after finding the same people on two lists. ([AP via KSAT](https://www.ksat.com/news/national/2025/07/10/texas-officials-are-trying-to-figure-out-whos-really-missing-from-the-floods/), [CBS News](https://www.cbsnews.com/amp/texas/news/texas-flood-victims-number-missing-drops-camp-mystic-guadalupe-river))
+- **Texas Hill Country floods, July 2025.** More than 160 people were believed missing along the Guadalupe River. About two weeks later the list was down to 3, and most of the others had been safe. Earlier that month, officials in Kerr County found some people had been counted twice. ([AP via KSAT](https://www.ksat.com/news/national/2025/07/10/texas-officials-are-trying-to-figure-out-whos-really-missing-from-the-floods/), [AP via NBC DFW](https://www.nbcdfw.com/news/local/texas-news/hundreds-were-reported-missing-after-texas-floods-most-were-found-safe/3890862/))
 - **Hurricane Helene, 2024.** Volunteers in western North Carolina ran help lists in spreadsheets ([WVLT](https://www.wvlt.tv/2024/11/26/spreadsheets-spreading-hope-western-north-carolina/)). People called the state's 211 line with names they had only read on social media and couldn't confirm ([Spectrum News](https://spectrumlocalnews.com/nc/mountain/news/2024/09/30/hundreds-of-people-are-missing-after-flooding-from-helene--here-s-how-to-request-help)).
 - **Hurricane Harvey, 2017.** CrowdSource Rescue connected volunteers to tens of thousands of people, and its team checked each request by hand ([Route Fifty](https://www.route-fifty.com/public-safety/2018/09/crowdsourced-rescue-hurricane-rescue/151448/)).
 
@@ -93,7 +93,7 @@ Bob can draft your reply from your merged PRs. You post it. If a milestone is be
 
 | Time | What's on screen |
 |---|---|
-| 0:00 to 0:20 | The Texas count: over 170 unaccounted for, down to 3, some people on two lists. Calm tone, no flood footage |
+| 0:00 to 0:20 | The Texas count: more than 160 believed missing, down to 3, some people counted twice. Calm tone, no flood footage |
 | 0:20 to 0:45 | The problem: four channels, one man reported four times |
 | 0:45 to 1:45 | Live run: 1,500 reports in, the counter drops to the real number. Open Helen Weaver's case (6 reports) and click a fact to see its source. Show the two Maria Eatons, 12 and 72, kept apart. Clear one review item. A "found safe" post moves a case to pending |
 | 1:45 to 2:20 | The scoreboard on the blind test set against the two baselines, end to end first |
