@@ -16,6 +16,8 @@ Each folder follows `contracts/` v1: `reports.jsonl`, `answer_key.json`, `map_ta
 
 Channels: social 648, sheet 426, hotline 300, 211 216.
 
+Town coordinates in `map_table.json` follow the Guadalupe River valley in Kerr County, each town with its own size and road direction (#127). They're only for the dashboard map; nothing in matching or scoring reads them.
+
 ## What's in it
 
 - 1 to 6 reports per person from family, friends, neighbors, coworkers, volunteers and strangers repeating a post.
