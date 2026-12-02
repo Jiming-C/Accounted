@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Accounted">
+  <!-- An A with the banner's light as its crossbar. Shown in a circle, so keep the corners empty. -->
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffc799" stop-opacity=".8"/>
+      <stop offset=".35" stop-color="#ff9d6e" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#ff7a59" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="#0d0f1a"/>
+  <circle cx="200" cy="262" r="126" fill="url(#glow)"/>
+  <path d="M104 296L200 92L296 296" fill="none" stroke="#f2e8d0" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="200" cy="262" r="32" fill="#ffc799"/>
+</svg>
