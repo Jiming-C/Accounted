@@ -1,5 +1,7 @@
 # Accounted
 
+![Six reports about Jennifer Jones, each written differently, join into one person on a map of a valley at night. Accounted: one trustworthy list of who's still missing after a disaster.](docs/banner/banner.png)
+
 One trustworthy list of who's still missing after a disaster.
 
 Accounted reads missing-person reports from hotline notes, volunteer spreadsheets, social posts and 211 callback logs, works out which ones are about the same person, and keeps one list of cases with a source for every fact. When it isn't sure two reports match, it asks a person instead of guessing.
