@@ -255,8 +255,8 @@ def test_end_to_end_fills_missed_and_spurious(answer_key: dict) -> None:
     )
 
     assert sb["extraction"] is not None
-    assert "r-000008#1" in sb["extraction"]["missed_mentions"]
-    assert "r-UNKNOWN#99" in sb["extraction"]["spurious_mentions"]
+    assert sb["extraction"]["missed_mentions"] == 1
+    assert sb["extraction"]["spurious_mentions"] == 1
 
 
 # ---------------------------------------------------------------------------
