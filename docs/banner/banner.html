@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+Source for banner.png (1920 x 600, the size the challenge page asks for).
+
+To change it: edit this file, run "npm install" in web/ once for the font, open
+this page in Chrome and capture it at 1920 x 600 (DevTools device toolbar, then
+"Capture screenshot").
+
+ground.jpg is the dashboard's own 3D night view with the labels and lights
+hidden. Elevation: USGS 3DEP. Imagery: USDA NAIP via USGS The National Map.
+Water: USGS National Hydrography Dataset. The dot is where the dashboard puts
+the case. The person is fictional: six dev-messy reports, matcher case c-0399.
+-->
+<html lang="en"><head><meta charset="utf-8"><title>Accounted banner</title>
+<style>
+@font-face{font-family:Inter;src:url(../../web/node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2) format("woff2");font-weight:100 900}
+:root{--bg:#07080d;--ink:#f2e8d0;--ink-2:rgba(242,232,208,.82);--light:#ffc799;--hot:#ff7a59}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:600px;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:Inter,system-ui,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;position:relative}
+.ground{position:absolute;inset:0;width:1920px;height:600px;filter:brightness(1.75) contrast(1.06)}
+.shade{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(7,8,13,.93) 0,rgba(7,8,13,.86) 34%,rgba(7,8,13,.58) 58%,rgba(7,8,13,.1) 76%,rgba(7,8,13,0) 100%),
+  linear-gradient(0deg,rgba(7,8,13,.55) 0,rgba(7,8,13,0) 26%)}
+h1{position:absolute;left:97px;top:172px;font-size:136px;line-height:1;font-weight:600;letter-spacing:-.046em}
+.say{position:absolute;left:100px;top:334px;width:600px;font-size:38px;line-height:1.28;font-weight:400;letter-spacing:-.015em;color:var(--ink-2)}
+.report{position:absolute;left:812px;font-size:28px;line-height:36px;letter-spacing:-.01em;white-space:nowrap;color:var(--ink)}
+svg{position:absolute;inset:0}
+.who{position:absolute;font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.who span{display:block;margin-top:4px;font-size:28px;font-weight:400;letter-spacing:-.01em;color:var(--light)}
+.note{position:absolute;right:88px;bottom:40px;font-size:22px;color:rgba(242,232,208,.72)}
+</style></head><body>
+<img class="ground" src="ground.jpg" alt="">
+<div class="shade"></div>
+<h1>Accounted</h1>
+<p class="say">One trustworthy list of who’s still missing after a disaster.</p>
+<svg width="1920" height="600" viewBox="0 0 1920 600" fill="none"></svg>
+<div id="reports"></div>
+<div class="who">Jennifer Jones, 45<span>6 reports, 1 person</span></div>
+<p class="note">Jennifer is made up, like everyone in our data.</p>
+<script>
+const L = { x: 1508, y: 335 };
+// Her six reports in dev-messy, case c-0399, in the order they came in.
+const R = [
+  "Jen Jones, 45, Dustin Turnpike",
+  "Jennifer Jones, 45ish",
+  "Jennifer Jones age 48",
+  "Jennifer Jones, trapped",
+  "Jenny Jones (about 45), not answering",
+  "Jennifer Jones, 45, needs rescue",
+];
+const top0 = 106, step = 74;
+const box = document.getElementById("reports");
+const els = R.map((t, i) => {
+  const p = document.createElement("p");
+  p.className = "report"; p.textContent = t; p.style.top = top0 + i * step + "px";
+  box.append(p); return p;
+});
+document.fonts.load("400 28px Inter").then(() => {
+  const svg = document.querySelector("svg");
+  let s = `<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="1000" y1="0" x2="${L.x}" y2="0">
+    <stop offset="0" stop-color="#f2e8d0" stop-opacity=".22"/><stop offset="1" stop-color="#ffc799" stop-opacity=".95"/></linearGradient>
+    <radialGradient id="h"><stop offset="0" stop-color="#ffc799" stop-opacity=".75"/><stop offset=".25" stop-color="#ff9d6e" stop-opacity=".3"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="${L.x}" cy="${L.y}" rx="170" ry="88" fill="url(#h)"/>`;
+  els.forEach((e, i) => {
+    const r = e.getBoundingClientRect(), x = r.right + 16, y = r.top + 19;
+    const fan = 1306, pull = (L.x - fan) * 0.62;
+    s += `<path d="M${x} ${y}H${fan}C${fan + pull} ${y} ${L.x - pull * 0.8} ${L.y} ${L.x} ${L.y}" stroke="url(#g)" stroke-width="2"/>`;
+  });
+  s += `<circle cx="${L.x}" cy="${L.y}" r="11" fill="#fff3df"/>`;
+  svg.innerHTML = s;
+  const w = document.querySelector(".who");
+  w.style.left = L.x + 34 + "px"; w.style.top = L.y - 38 + "px";
+  document.body.dataset.ready = "1";
+});
+</script></body></html>
