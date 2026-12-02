@@ -35,7 +35,7 @@ We couldn't find a hackathon project, product or paper that merges duplicate per
 
 ## How it works
 
-1. **Import.** Hotline notes, volunteer spreadsheets (CSV), social posts and 211 callback logs.
+1. **Import.** Hotline notes, volunteer spreadsheet rows, social posts and 211 callback logs, all in our own report file (`reports.jsonl`). Importing a county's own spreadsheets isn't built yet.
 2. **Extract.** An LLM turns each report into the report record in `contracts/`. Each record is checked against the schema. Anything that fails goes to a fallback parser and gets flagged.
 3. **Normalize.** Nicknames (Bobby to Robert), accents (Ramírez to Ramirez), phone formats, age ranges, addresses.
 4. **Find candidates.** Only compare reports that share a sound-alike name key, a phone number or a nearby address.
@@ -98,7 +98,7 @@ Bob can draft your reply from your merged PRs. You post it. If a milestone is be
 | 0:45 to 1:45 | Live run: 1,500 reports in, the counter drops to the real number. Open Helen Weaver's case (6 reports) and click a fact to see its source. Show the two Maria Eatons, 12 and 72, kept apart. Clear one review item. A "found safe" post moves a case to pending |
 | 1:45 to 2:20 | The scoreboard on the blind test set against the two baselines, end to end first |
 | 2:20 to 2:45 | How we built it with IBM Bob, from the Bob logs |
-| 2:45 to 3:00 | What a county needs: CSV import, any model it trusts (hosted, or local when the internet is down), a person approves every decision |
+| 2:45 to 3:00 | What a county needs. Works today: any model it trusts (hosted, or local when the internet is down), and a person settles every unsure pair and confirms every "found safe". Still to build: importing a county's own spreadsheets, a shorter review queue, a trial with real responders |
 
 ## How we line up with judging
 
@@ -107,7 +107,7 @@ Bob can draft your reply from your merged PRs. You post it. If a milestone is be
 | Technical Execution | Rules plus an LLM with hard blocks, a blind-set scoreboard against two baselines, and Bob logs |
 | Innovation | The first tool we could find that merges duplicate person reports across channels |
 | Challenge Fit and Real-World Impact | Documented failures in Texas, North Carolina and Houston, plus a practitioner's review |
-| Feasibility and Implementation | CSV import, a pluggable model (hosted now, local supported for outages), a person approves every decision |
+| Feasibility and Implementation | A pluggable model (hosted now, local supported for outages), a person settles every unsure pair and confirms every "found safe", and a plain list of what's still to build |
 
 Prizes: Grand Prize $10,000, Runner-up $3,000, Best AI for Good $1,000.
 
