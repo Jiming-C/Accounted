@@ -13,6 +13,7 @@ Returns
   "hard_block" : bool,
   "reasons"    : [str, ...],      # plain-English explanations
   "score"      : float,           # 0.0 .. 1.0
+  "suggest_merge": bool,          # which button the review card highlights
 }
 
 Thresholds
@@ -391,6 +392,7 @@ def decide_pair(
             "hard_block": True,
             "reasons": reasons,
             "score": 0.0,
+            "suggest_merge": False,
         }
 
     # ------------------------------------------------------------------
@@ -420,6 +422,7 @@ def decide_pair(
             "hard_block": True,
             "reasons": reasons,
             "score": 0.0,
+            "suggest_merge": False,
         }
 
     # ------------------------------------------------------------------
@@ -561,6 +564,16 @@ def decide_pair(
                 f"Town mismatch ({addr_a.town!r} vs {addr_b.town!r})."
             )
 
+    # What the review card highlights if a person has to decide. Suggest a
+    # merge only when the whole name matches (exact, nickname, one typo, or
+    # initial + family) and the stated ages don't disagree. A shared family
+    # name, a sound-alike or an address alone is more often two people. This
+    # never changes the decision below.
+    suggest_merge = (
+        name_score >= _W_NAME_INITIAL_FAMILY
+        and ages_overlap(a_min, a_max, b_min, b_max)
+    )
+
     # Clamp score to [0, 1]
     score = max(0.0, min(1.0, score))
 
@@ -589,4 +602,5 @@ def decide_pair(
         "reasons": reasons,
         "score": round(score, 4),
         "corroborated": corroborated,
+        "suggest_merge": suggest_merge,
     }

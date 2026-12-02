@@ -241,9 +241,15 @@ def _apply_name_only_links(
         )
         if conflict:
             for a, b, r in group_links:
+                # The name fits more than one case, so it can't back a merge with either.
                 review_pairs.append({
                     "pair": (a, b),
-                    "result": {**r, "decision": "review", "reasons": list(r["reasons"]) + [NAME_ONLY_NOTE]},
+                    "result": {
+                        **r,
+                        "decision": "review",
+                        "reasons": list(r["reasons"]) + [NAME_ONLY_NOTE],
+                        "suggest_merge": False,
+                    },
                 })
             continue
         for a, b, r in sorted(group_links, key=lambda link: (-link[2]["score"], link[0], link[1])):
