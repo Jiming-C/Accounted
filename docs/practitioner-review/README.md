@@ -2,7 +2,7 @@
 
 UMD's Office of Emergency Management offered to read our generated reports and tell us what looks unrealistic (#18, #30). We promised 20 samples by Wed Nov 18 (#39) and asked for feedback by Tue Dec 1.
 
-We have not been given permission to quote them yet. Don't quote them anywhere until #30 says so.
+They said yes to being quoted (recorded on #30, Dec 2). Use their exact words only. The quote and how to credit them go on #30 first, and the slides, video and project page copy from there. If it isn't on #30, don't use it.
 
 ## What we send
 
