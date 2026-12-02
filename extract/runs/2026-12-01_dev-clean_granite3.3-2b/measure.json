@@ -1,0 +1,491 @@
+{
+  "mentions": {
+    "true": 1772,
+    "predicted": 1781,
+    "aligned": 1771,
+    "missed": 1,
+    "spurious": 10
+  },
+  "fields": {
+    "name": {
+      "accuracy": 0.9977,
+      "recall_nonnull": 0.9977,
+      "contained_nonnull": 0.9983,
+      "n": 1771
+    },
+    "age": {
+      "accuracy": 0.9001,
+      "recall_nonnull": 0.9509,
+      "contained_nonnull": null,
+      "n": 1771
+    },
+    "age_text": {
+      "accuracy": 0.8995,
+      "recall_nonnull": 0.9509,
+      "contained_nonnull": 0.9523,
+      "n": 1771
+    },
+    "person_phone": {
+      "accuracy": 0.9113,
+      "recall_nonnull": 0.8848,
+      "contained_nonnull": null,
+      "n": 1771
+    },
+    "address_text": {
+      "accuracy": 0.699,
+      "recall_nonnull": 0.7515,
+      "contained_nonnull": 0.9941,
+      "n": 1771
+    },
+    "last_seen_text": {
+      "accuracy": 0.6217,
+      "recall_nonnull": 0.2519,
+      "contained_nonnull": 0.8208,
+      "n": 1771
+    },
+    "needs": {
+      "accuracy": 0.9639,
+      "recall_nonnull": 0.8525,
+      "contained_nonnull": null,
+      "n": 1771
+    },
+    "claim": {
+      "accuracy": 0.9503,
+      "recall_nonnull": 0.9503,
+      "contained_nonnull": null,
+      "n": 1771
+    }
+  },
+  "reporter": {
+    "name": {
+      "accuracy": 0.7931,
+      "recall_nonnull": 0.8003,
+      "n": 1590
+    },
+    "relationship": {
+      "accuracy": 0.5906,
+      "recall_nonnull": 0.5906,
+      "n": 1590
+    },
+    "knows_person": {
+      "accuracy": 0.7239,
+      "recall_nonnull": 0.7239,
+      "n": 1590
+    },
+    "phone": {
+      "accuracy": 0.7925,
+      "recall_nonnull": 0.7865,
+      "n": 1590
+    }
+  },
+  "reports_without_record": 0,
+  "by_method": {
+    "llm": {
+      "mentions": {
+        "true": 1772,
+        "predicted": 1781,
+        "aligned": 1771,
+        "missed": 1,
+        "spurious": 10
+      },
+      "fields": {
+        "name": {
+          "accuracy": 0.9977,
+          "recall_nonnull": 0.9977,
+          "contained_nonnull": 0.9983,
+          "n": 1771
+        },
+        "age": {
+          "accuracy": 0.9001,
+          "recall_nonnull": 0.9509,
+          "contained_nonnull": null,
+          "n": 1771
+        },
+        "age_text": {
+          "accuracy": 0.8995,
+          "recall_nonnull": 0.9509,
+          "contained_nonnull": 0.9523,
+          "n": 1771
+        },
+        "person_phone": {
+          "accuracy": 0.9113,
+          "recall_nonnull": 0.8848,
+          "contained_nonnull": null,
+          "n": 1771
+        },
+        "address_text": {
+          "accuracy": 0.699,
+          "recall_nonnull": 0.7515,
+          "contained_nonnull": 0.9941,
+          "n": 1771
+        },
+        "last_seen_text": {
+          "accuracy": 0.6217,
+          "recall_nonnull": 0.2519,
+          "contained_nonnull": 0.8208,
+          "n": 1771
+        },
+        "needs": {
+          "accuracy": 0.9639,
+          "recall_nonnull": 0.8525,
+          "contained_nonnull": null,
+          "n": 1771
+        },
+        "claim": {
+          "accuracy": 0.9503,
+          "recall_nonnull": 0.9503,
+          "contained_nonnull": null,
+          "n": 1771
+        }
+      },
+      "reporter": {
+        "name": {
+          "accuracy": 0.7931,
+          "recall_nonnull": 0.8003,
+          "n": 1590
+        },
+        "relationship": {
+          "accuracy": 0.5906,
+          "recall_nonnull": 0.5906,
+          "n": 1590
+        },
+        "knows_person": {
+          "accuracy": 0.7239,
+          "recall_nonnull": 0.7239,
+          "n": 1590
+        },
+        "phone": {
+          "accuracy": 0.7925,
+          "recall_nonnull": 0.7865,
+          "n": 1590
+        }
+      }
+    }
+  },
+  "by_channel": {
+    "social": {
+      "mentions": {
+        "true": 717,
+        "predicted": 722,
+        "aligned": 717,
+        "missed": 0,
+        "spurious": 5
+      },
+      "fields": {
+        "name": {
+          "accuracy": 0.9972,
+          "recall_nonnull": 0.9972,
+          "contained_nonnull": 0.9972,
+          "n": 717
+        },
+        "age": {
+          "accuracy": 0.8061,
+          "recall_nonnull": 0.9364,
+          "contained_nonnull": null,
+          "n": 717
+        },
+        "age_text": {
+          "accuracy": 0.8047,
+          "recall_nonnull": 0.9364,
+          "contained_nonnull": 0.9381,
+          "n": 717
+        },
+        "person_phone": {
+          "accuracy": 0.9121,
+          "recall_nonnull": 0.9398,
+          "contained_nonnull": null,
+          "n": 717
+        },
+        "address_text": {
+          "accuracy": 0.4868,
+          "recall_nonnull": 0.5945,
+          "contained_nonnull": 0.9966,
+          "n": 717
+        },
+        "last_seen_text": {
+          "accuracy": 0.6095,
+          "recall_nonnull": 0.0067,
+          "contained_nonnull": 0.8591,
+          "n": 717
+        },
+        "needs": {
+          "accuracy": 0.9372,
+          "recall_nonnull": 0.8468,
+          "contained_nonnull": null,
+          "n": 717
+        },
+        "claim": {
+          "accuracy": 0.9233,
+          "recall_nonnull": 0.9233,
+          "contained_nonnull": null,
+          "n": 717
+        }
+      },
+      "reporter": {
+        "name": {
+          "accuracy": 0.8704,
+          "recall_nonnull": null,
+          "n": 648
+        },
+        "relationship": {
+          "accuracy": 0.6898,
+          "recall_nonnull": 0.6898,
+          "n": 648
+        },
+        "knows_person": {
+          "accuracy": 0.7238,
+          "recall_nonnull": 0.7238,
+          "n": 648
+        },
+        "phone": {
+          "accuracy": 0.8519,
+          "recall_nonnull": 0.8736,
+          "n": 648
+        }
+      }
+    },
+    "hotline": {
+      "mentions": {
+        "true": 335,
+        "predicted": 340,
+        "aligned": 335,
+        "missed": 0,
+        "spurious": 5
+      },
+      "fields": {
+        "name": {
+          "accuracy": 0.994,
+          "recall_nonnull": 0.994,
+          "contained_nonnull": 0.997,
+          "n": 335
+        },
+        "age": {
+          "accuracy": 0.9104,
+          "recall_nonnull": 0.8913,
+          "contained_nonnull": null,
+          "n": 335
+        },
+        "age_text": {
+          "accuracy": 0.9104,
+          "recall_nonnull": 0.8913,
+          "contained_nonnull": 0.8949,
+          "n": 335
+        },
+        "person_phone": {
+          "accuracy": 0.9881,
+          "recall_nonnull": 0.9944,
+          "contained_nonnull": null,
+          "n": 335
+        },
+        "address_text": {
+          "accuracy": 0.6806,
+          "recall_nonnull": 0.6848,
+          "contained_nonnull": 0.9746,
+          "n": 335
+        },
+        "last_seen_text": {
+          "accuracy": 0.5493,
+          "recall_nonnull": 0.0,
+          "contained_nonnull": 0.8971,
+          "n": 335
+        },
+        "needs": {
+          "accuracy": 0.9701,
+          "recall_nonnull": 0.8644,
+          "contained_nonnull": null,
+          "n": 335
+        },
+        "claim": {
+          "accuracy": 0.9612,
+          "recall_nonnull": 0.9612,
+          "contained_nonnull": null,
+          "n": 335
+        }
+      },
+      "reporter": {
+        "name": {
+          "accuracy": 0.57,
+          "recall_nonnull": 0.5771,
+          "n": 300
+        },
+        "relationship": {
+          "accuracy": 0.77,
+          "recall_nonnull": 0.77,
+          "n": 300
+        },
+        "knows_person": {
+          "accuracy": 0.9667,
+          "recall_nonnull": 0.9667,
+          "n": 300
+        },
+        "phone": {
+          "accuracy": 0.92,
+          "recall_nonnull": 0.9098,
+          "n": 300
+        }
+      }
+    },
+    "sheet": {
+      "mentions": {
+        "true": 474,
+        "predicted": 473,
+        "aligned": 473,
+        "missed": 1,
+        "spurious": 0
+      },
+      "fields": {
+        "name": {
+          "accuracy": 1.0,
+          "recall_nonnull": 1.0,
+          "contained_nonnull": 1.0,
+          "n": 473
+        },
+        "age": {
+          "accuracy": 1.0,
+          "recall_nonnull": 1.0,
+          "contained_nonnull": null,
+          "n": 473
+        },
+        "age_text": {
+          "accuracy": 1.0,
+          "recall_nonnull": 1.0,
+          "contained_nonnull": 1.0,
+          "n": 473
+        },
+        "person_phone": {
+          "accuracy": 0.814,
+          "recall_nonnull": 0.7076,
+          "contained_nonnull": null,
+          "n": 473
+        },
+        "address_text": {
+          "accuracy": 1.0,
+          "recall_nonnull": 1.0,
+          "contained_nonnull": 1.0,
+          "n": 473
+        },
+        "last_seen_text": {
+          "accuracy": 0.9535,
+          "recall_nonnull": 0.812,
+          "contained_nonnull": 0.8889,
+          "n": 473
+        },
+        "needs": {
+          "accuracy": 0.9958,
+          "recall_nonnull": 0.8889,
+          "contained_nonnull": null,
+          "n": 473
+        },
+        "claim": {
+          "accuracy": 0.9894,
+          "recall_nonnull": 0.9894,
+          "contained_nonnull": null,
+          "n": 473
+        }
+      },
+      "reporter": {
+        "name": {
+          "accuracy": 1.0,
+          "recall_nonnull": 1.0,
+          "n": 426
+        },
+        "relationship": {
+          "accuracy": 0.2981,
+          "recall_nonnull": 0.2981,
+          "n": 426
+        },
+        "knows_person": {
+          "accuracy": 0.4296,
+          "recall_nonnull": 0.4296,
+          "n": 426
+        },
+        "phone": {
+          "accuracy": 0.5728,
+          "recall_nonnull": 0.4752,
+          "n": 426
+        }
+      }
+    },
+    "211": {
+      "mentions": {
+        "true": 246,
+        "predicted": 246,
+        "aligned": 246,
+        "missed": 0,
+        "spurious": 0
+      },
+      "fields": {
+        "name": {
+          "accuracy": 1.0,
+          "recall_nonnull": 1.0,
+          "contained_nonnull": 1.0,
+          "n": 246
+        },
+        "age": {
+          "accuracy": 0.9675,
+          "recall_nonnull": 0.9596,
+          "contained_nonnull": null,
+          "n": 246
+        },
+        "age_text": {
+          "accuracy": 0.9675,
+          "recall_nonnull": 0.9596,
+          "contained_nonnull": 0.9596,
+          "n": 246
+        },
+        "person_phone": {
+          "accuracy": 0.9919,
+          "recall_nonnull": 0.9915,
+          "contained_nonnull": null,
+          "n": 246
+        },
+        "address_text": {
+          "accuracy": 0.7642,
+          "recall_nonnull": 0.7121,
+          "contained_nonnull": 1.0,
+          "n": 246
+        },
+        "last_seen_text": {
+          "accuracy": 0.1179,
+          "recall_nonnull": 0.0196,
+          "contained_nonnull": 0.451,
+          "n": 246
+        },
+        "needs": {
+          "accuracy": 0.9715,
+          "recall_nonnull": 0.8421,
+          "contained_nonnull": null,
+          "n": 246
+        },
+        "claim": {
+          "accuracy": 0.939,
+          "recall_nonnull": 0.939,
+          "contained_nonnull": null,
+          "n": 246
+        }
+      },
+      "reporter": {
+        "name": {
+          "accuracy": 0.463,
+          "recall_nonnull": 0.6579,
+          "n": 216
+        },
+        "relationship": {
+          "accuracy": 0.6204,
+          "recall_nonnull": 0.6204,
+          "n": 216
+        },
+        "knows_person": {
+          "accuracy": 0.9676,
+          "recall_nonnull": 0.9676,
+          "n": 216
+        },
+        "phone": {
+          "accuracy": 0.8704,
+          "recall_nonnull": 1.0,
+          "n": 216
+        }
+      }
+    }
+  }
+}
