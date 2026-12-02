@@ -61,7 +61,9 @@ We couldn't find a hackathon project, product or paper that merges duplicate per
 | Review load | Share of pairs sent to a person | Small enough for one volunteer |
 | Extraction accuracy | Per-field accuracy for name, age, place, phone, status | Reported per field |
 
-**Baselines:** exact name match, fuzzy name match, and an LLM judging every pair with no rules. Everything runs at three noise levels: clean, messy, very messy.
+**Baselines:** exact name match and fuzzy name match. Everything runs at three noise levels: clean, messy, very messy.
+
+**Two ways to score:** end to end (the matcher and the baselines read the records our extractor made, like the real product) and oracle (they read the answer key's stated fields, so extraction can't be at fault). We lead with end to end.
 
 ## The five weeks
 
@@ -93,8 +95,8 @@ Bob can draft your reply from your merged PRs. You post it. If a milestone is be
 |---|---|
 | 0:00 to 0:20 | The Texas count: over 170 unaccounted for, down to 3, some people on two lists. Calm tone, no flood footage |
 | 0:20 to 0:45 | The problem: four channels, one man reported four times |
-| 0:45 to 1:45 | Live run: 1,500 reports in, the counter drops to the real number. Open Bobby Ramírez's case and click a fact to see its source. Show the two Maria Garcias kept apart. Clear one review item. A "found safe" post moves a case to pending |
-| 1:45 to 2:20 | The scoreboard on the blind test set against the three baselines |
+| 0:45 to 1:45 | Live run: 1,500 reports in, the counter drops to the real number. Open Helen Weaver's case (6 reports) and click a fact to see its source. Show the two Maria Eatons, 12 and 72, kept apart. Clear one review item. A "found safe" post moves a case to pending |
+| 1:45 to 2:20 | The scoreboard on the blind test set against the two baselines, end to end first |
 | 2:20 to 2:45 | How we built it with IBM Bob, from the Bob logs |
 | 2:45 to 3:00 | What a county needs: CSV import, any model it trusts (hosted, or local when the internet is down), a person approves every decision |
 
@@ -102,7 +104,7 @@ Bob can draft your reply from your merged PRs. You post it. If a milestone is be
 
 | Criterion | What we show |
 |---|---|
-| Technical Execution | Rules plus an LLM with hard blocks, a blind-set scoreboard against three baselines, and Bob logs |
+| Technical Execution | Rules plus an LLM with hard blocks, a blind-set scoreboard against two baselines, and Bob logs |
 | Innovation | The first tool we could find that merges duplicate person reports across channels |
 | Challenge Fit and Real-World Impact | Documented failures in Texas, North Carolina and Houston, plus a practitioner's review |
 | Feasibility and Implementation | CSV import, a pluggable model (hosted now, local supported for outages), a person approves every decision |
