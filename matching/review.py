@@ -45,6 +45,13 @@ def build_review_queue(
         for mid in case["mention_ids"]:
             mid_to_case[mid] = case["case_id"]
 
+    # Case pairs with a hard-blocked mention pair between them. The card may
+    # show a different, better-looking pair, but it must not suggest a merge.
+    blocked_case_pairs = {
+        frozenset(mid_to_case.get(mid, "") for mid in bp["pair"]) - {""}
+        for bp in blocked_pairs
+    }
+
     items: list[dict[str, Any]] = []
     counter = 1
 
@@ -71,11 +78,13 @@ def build_review_queue(
             best_per_case_pair[key] = {
                 "score": result.get("score", 0.0),
                 "reasons": result.get("reasons", []),
+                "suggest_merge": result.get("suggest_merge", False),
                 "mention_ids": [mid_a, mid_b],
                 "case_ids": list(case_ids),
             }
 
-    for data in best_per_case_pair.values():
+    for key, data in best_per_case_pair.items():
+        suggest_merge = data["suggest_merge"] and key not in blocked_case_pairs
         items.append({
             "review_id": f"rv-{counter:04d}",
             "kind": "possible_match",
@@ -84,7 +93,7 @@ def build_review_queue(
             "score": data["score"],
             "reasons": data["reasons"],
             "hard_block": False,
-            "suggested": "merge",
+            "suggested": "merge" if suggest_merge else "keep_apart",
             "status": "open",
             "decision": None,
         })
