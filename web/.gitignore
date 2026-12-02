@@ -2,3 +2,4 @@ dist/
 *.tsbuildinfo
 .vite/
 public/real/
+public/terrain/

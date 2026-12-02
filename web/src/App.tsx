@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { Suspense, lazy, useMemo, useState } from "react";
 import CaseDetail from "./components/CaseDetail";
 import CaseList from "./components/CaseList";
 import CaseMap from "./components/CaseMap";
@@ -12,15 +12,18 @@ import { formatTime } from "./labels";
 import { buildTimeline, casesAt, countSeparately, cutoffAt } from "./replay";
 import type { ReviewItem, Scoreboard } from "./types";
 
+// deck.gl is large, so the 3D view loads only when its tab is opened.
+const CaseTerrain = lazy(() => import("./components/CaseTerrain"));
+
 interface Props {
   dataset: Dataset;
   scoreboards: Scoreboard[];
   sampleScores: boolean;
 }
 
-type Tab = "cases" | "review" | "scoreboard";
+type Tab = "cases" | "terrain" | "review" | "scoreboard";
 
-const TAB_LABEL: Record<Tab, string> = { cases: "Cases", review: "Review", scoreboard: "Scoreboard" };
+const TAB_LABEL: Record<Tab, string> = { cases: "Cases", terrain: "3D", review: "Review", scoreboard: "Scoreboard" };
 
 export default function App({ dataset, scoreboards, sampleScores }: Props) {
   const [tab, setTab] = useState<Tab>("cases");
@@ -50,15 +53,17 @@ export default function App({ dataset, scoreboards, sampleScores }: Props) {
     if (action === "merge" && selectedId === item.case_ids[1]) setSelectedId(item.case_ids[0]);
   }
 
+  const caseViews = tab === "cases" || tab === "terrain";
+
   return (
-    <div className={`shell${tab !== "cases" ? " wide" : ""}`}>
-      <aside className="rail">
+    <div className="app">
+      <header className="topbar">
         <div className="brand">
           <span className="brand-dot" aria-hidden />
-          <span>Accounted</span>
+          Accounted
         </div>
         <nav className="tabs" aria-label="Views">
-          {(["cases", "review", "scoreboard"] as Tab[]).map((t) => (
+          {(["cases", "terrain", "review", "scoreboard"] as Tab[]).map((t) => (
             <button
               key={t}
               className={tab === t ? "tab active" : "tab"}
@@ -66,82 +71,105 @@ export default function App({ dataset, scoreboards, sampleScores }: Props) {
               onClick={() => setTab(t)}
             >
               {TAB_LABEL[t]}
-              {t === "review" && ` (${openReviews})`}
+              {t === "review" && openReviews > 0 && <span className="count">{openReviews}</span>}
             </button>
           ))}
         </nav>
-        {tab === "cases" && (
-          <CaseList
-            cases={shown}
-            total={cases.length}
-            filter={filter}
-            onFilter={setFilter}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-          />
-        )}
-        <p className="rail-foot">
-          Dataset <code>{dataset.name}</code>
-          <br />
-          Updated {formatTime(dataset.generatedAt)}
-          <br />
-          {dataset.records.length} reports
+        <p className="dataset">
+          <code>{dataset.name}</code>
+          <span>
+            {dataset.records.length.toLocaleString("en-US")} reports · updated {formatTime(dataset.generatedAt)}
+          </span>
         </p>
-      </aside>
+      </header>
 
-      {tab === "scoreboard" ? (
-        <main className="stage">
-          <ScoreboardView boards={scoreboards} sample={sampleScores} />
-        </main>
-      ) : tab === "review" ? (
-        <main className="stage">
-          <ReviewView
-            items={live.queue}
-            cases={live.cases}
-            originalCases={dataset.cases}
-            isLive={step === null}
-            onDecide={decide}
-            onOpenCase={(id) => {
-              setSelectedId(id);
-              setTab("cases");
-            }}
-            onGoLive={() => {
-              setPlaying(false);
-              setStep(null);
-            }}
-          />
-        </main>
-      ) : (
-        <>
-          <main className="stage">
-            <StillMissing cases={cases} countedSeparately={countSeparately(timeline, cutoff)} />
-            <CaseMap
+      <div className={`shell shell-${tab}`}>
+        {caseViews && (
+          <aside className="rail pane">
+            <CaseList
               cases={shown}
-              streets={dataset.mapTable.streets}
+              total={cases.length}
+              filter={filter}
+              onFilter={setFilter}
               selectedId={selectedId}
               onSelect={setSelectedId}
             />
-            <ReplayBar
-              records={timeline.records}
-              step={step}
-              playing={playing}
-              onStep={setStep}
-              onPlaying={setPlaying}
+          </aside>
+        )}
+
+        {tab === "scoreboard" ? (
+          <main className="stage pane">
+            <ScoreboardView boards={scoreboards} sample={sampleScores} />
+          </main>
+        ) : tab === "review" ? (
+          <main className="stage pane">
+            <ReviewView
+              items={live.queue}
+              cases={live.cases}
+              originalCases={dataset.cases}
+              isLive={step === null}
+              onDecide={decide}
+              onOpenCase={(id) => {
+                setSelectedId(id);
+                setTab("cases");
+              }}
+              onGoLive={() => {
+                setPlaying(false);
+                setStep(null);
+              }}
             />
           </main>
-          <aside className="inspector">
-            {selected ? (
-              <CaseDetail key={selected.case_id} item={selected} index={index} />
-            ) : (
-              <p className="muted">
-                {selectedId && step !== null
-                  ? "No report about this person has come in yet at this point in the replay."
-                  : "Pick a case from the list."}
-              </p>
+        ) : (
+          <>
+            <main className="stage pane">
+              <StillMissing
+                cases={cases}
+                countedSeparately={countSeparately(timeline, cutoff)}
+                reports={step ?? timeline.records.length}
+                totalReports={timeline.records.length}
+              />
+              {tab === "terrain" ? (
+                <Suspense fallback={<div className="map-frame terrain-frame" />}>
+                  <CaseTerrain
+                    cases={shown}
+                    streets={dataset.mapTable.streets}
+                    selected={selected}
+                    onSelect={setSelectedId}
+                    onOpenCase={() => setTab("cases")}
+                  />
+                </Suspense>
+              ) : (
+                <CaseMap
+                  cases={shown}
+                  streets={dataset.mapTable.streets}
+                  selectedId={selectedId}
+                  onSelect={setSelectedId}
+                />
+              )}
+              <ReplayBar
+                records={timeline.records}
+                step={step}
+                playing={playing}
+                onStep={setStep}
+                onPlaying={setPlaying}
+              />
+            </main>
+            {tab === "cases" && (
+              <aside className="inspector pane">
+                {selected ? (
+                  <CaseDetail key={selected.case_id} item={selected} index={index} />
+                ) : (
+                  <p className="muted">
+                    {selectedId && step !== null
+                      ? "No report about this person has come in yet at this point in the replay."
+                      : "Pick a case from the list."}
+                  </p>
+                )}
+              </aside>
             )}
-          </aside>
-        </>
-      )}
+          </>
+        )}
+      </div>
     </div>
   );
 }

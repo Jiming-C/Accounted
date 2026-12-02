@@ -65,28 +65,30 @@ export default function CaseDetail({ item, index }: Props) {
         <span className="meter-value">{Math.round(item.confidence * 100)}%</span>
       </div>
 
-      <table className="fields">
-        <tbody>
-          {rows(item).map((r) => (
-            <tr key={r.label}>
-              <th scope="row">{r.label}</th>
-              <td>{r.value ?? <span className="muted">Not reported</span>}</td>
-              <td className="chips">
-                {r.sources.map((s) => (
-                  <button
-                    key={s}
-                    className={`chip${focus === s ? " active" : ""}`}
-                    onClick={() => setFocus(focus === s ? null : s)}
-                    title="Show the report this came from"
-                  >
-                    {s}
-                  </button>
-                ))}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <dl className="fields">
+        {rows(item).map((r) => (
+          <div key={r.label} className="field">
+            <dt>{r.label}</dt>
+            <dd>
+              {r.value ?? <span className="muted">Not reported</span>}
+              {r.sources.length > 0 && (
+                <span className="chips" aria-label="Source reports">
+                  {r.sources.map((s) => (
+                    <button
+                      key={s}
+                      className={`chip${focus === s ? " active" : ""}`}
+                      onClick={() => setFocus(focus === s ? null : s)}
+                      title="Show the report this came from"
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </span>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
 
       {item.conflicts.length > 0 && (
         <section>
