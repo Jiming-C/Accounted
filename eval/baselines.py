@@ -1,8 +1,23 @@
 """
 eval/baselines.py
 
-Oracle-mode baselines that read an answer key and produce a cases.json
-that validates against contracts/case.schema.json.
+Baselines to compare the matcher against. Both produce a cases.json that
+validates against contracts/case.schema.json.
+
+    python -m eval.baselines --dataset generator/data/<dataset> \\
+        --system baseline-exact-name --out <cases.json>
+    python -m eval.baselines --dataset generator/data/<dataset> \\
+        --system baseline-exact-name --mode end_to_end \\
+        --records <records.jsonl> --out <cases.json>
+
+Modes (same as matching.run)
+----------------------------
+oracle
+    Reads the stated fields in answer_key.json. Never reads person_id.
+
+end_to_end
+    Reads only the extracted records, so it sees exactly what the matcher
+    sees. Never opens answer_key.json. Case mention IDs are the records' own.
 
 Baselines
 ---------
@@ -12,8 +27,7 @@ baseline-exact-name
 baseline-fuzzy-name
     Names with difflib.SequenceMatcher ratio ≥ 0.85 → same case (union-find).
 
-baseline-llm-pairs
-    Not implemented until the model is chosen in #21.
+In both, a mention with no name is its own case. Two blanks aren't a match.
 """
 
 from __future__ import annotations
@@ -83,6 +97,11 @@ def case_status(
     return "missing"
 
 
+def _normal_name(mention: dict) -> str:
+    """Lowercased, accent-stripped name, or "" when the mention has none."""
+    return _strip_accents(mention["stated"].get("name") or "").strip()
+
+
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -125,6 +144,7 @@ def _build_case(
     dataset: str,
     claims_map: dict[str, str],
     received_at_map: dict[str, str],
+    history_detail: str = "oracle baseline",
 ) -> dict:
     """
     Build a case dict that validates against contracts/case.schema.json.
@@ -211,7 +231,7 @@ def _build_case(
                 "at": _now_iso(),
                 "action": "create",
                 "by": "system",
-                "detail": f"oracle baseline",
+                "detail": history_detail,
             }
         ],
     }
@@ -268,6 +288,7 @@ def _build_mention_maps(
 def baseline_exact_name(
     answer_key: dict,
     reports_jsonl_path: Path | None = None,
+    history_detail: str = "oracle baseline",
 ) -> dict:
     """
     Group mentions by lowercased, accent-stripped name.
@@ -281,17 +302,19 @@ def baseline_exact_name(
 
     # Group by normalised name
     from collections import defaultdict
-    name_groups: dict[str, list[str]] = defaultdict(list)
+    name_groups: dict[tuple[str, str], list[str]] = defaultdict(list)
     for m in mentions:
         mid = _mention_id(m["report_id"], m["n"])
-        name = _strip_accents(m["stated"].get("name", ""))
-        name_groups[name].append(mid)
+        name = _normal_name(m)
+        # No name: key on the mention ID too, so it stays alone.
+        name_groups[(name, "" if name else mid)].append(mid)
 
     cases = []
-    for idx, (norm_name, mids) in enumerate(sorted(name_groups.items()), start=1):
+    for idx, (_, mids) in enumerate(sorted(name_groups.items()), start=1):
         case_id = f"c-{idx:04d}"
         cases.append(_build_case(
-            case_id, mids, mentions_by_id, dataset, claims_map, received_at_map
+            case_id, mids, mentions_by_id, dataset, claims_map, received_at_map,
+            history_detail,
         ))
 
     return {
@@ -305,6 +328,7 @@ def baseline_exact_name(
 def baseline_fuzzy_name(
     answer_key: dict,
     reports_jsonl_path: Path | None = None,
+    history_detail: str = "oracle baseline",
 ) -> dict:
     """
     Merge mentions whose lowercased+accent-stripped names have
@@ -323,15 +347,17 @@ def baseline_fuzzy_name(
     for m in mentions:
         mid = _mention_id(m["report_id"], m["n"])
         mid_list.append(mid)
-        mid_to_norm_name[mid] = _strip_accents(m["stated"].get("name", ""))
+        mid_to_norm_name[mid] = _normal_name(m)
 
     uf = _UnionFind(mid_list)
 
-    # O(n^2) but n is small for oracle baselines
+    # O(n^2) but n is small (about 1,800 mentions per dataset)
     for i in range(len(mid_list)):
         for j in range(i + 1, len(mid_list)):
             a, b = mid_list[i], mid_list[j]
             na, nb = mid_to_norm_name[a], mid_to_norm_name[b]
+            if not na or not nb:
+                continue
             ratio = SequenceMatcher(None, na, nb).ratio()
             if ratio >= 0.85:
                 uf.union(a, b)
@@ -342,7 +368,8 @@ def baseline_fuzzy_name(
     for idx, mids in enumerate(sorted(groups.values(), key=lambda g: min(g)), start=1):
         case_id = f"c-{idx:04d}"
         cases.append(_build_case(
-            case_id, sorted(mids), mentions_by_id, dataset, claims_map, received_at_map
+            case_id, sorted(mids), mentions_by_id, dataset, claims_map, received_at_map,
+            history_detail,
         ))
 
     return {
@@ -353,10 +380,28 @@ def baseline_fuzzy_name(
     }
 
 
-def baseline_llm_pairs(answer_key: dict) -> dict:  # noqa: ARG001
-    raise NotImplementedError(
-        "baseline-llm-pairs: model not yet chosen. See issue #21."
-    )
+def load_records_as_mentions(records_path: Path, dataset: str) -> dict:
+    """
+    Load extracted records (contracts/report_record.schema.json) in the shape
+    the baselines read: {"dataset", "mentions": [{"report_id", "n", "stated"}]}.
+
+    The extractor writes null where a report doesn't say, so a null name
+    becomes "" and null needs become []. Mention IDs survive the round trip.
+    """
+    mentions: list[dict[str, Any]] = []
+    with open(records_path) as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            for m in json.loads(line).get("mentions", []):
+                report_id, n = m["mention_id"].rsplit("#", 1)
+                stated = {k: v for k, v in m.items() if k != "mention_id"}
+                stated["name"] = stated.get("name") or ""
+                stated["needs"] = stated.get("needs") or []
+                stated["claim"] = stated.get("claim") or "unknown"
+                mentions.append({"report_id": report_id, "n": n, "stated": stated})
+    return {"dataset": dataset, "mentions": mentions}
 
 
 # ---------------------------------------------------------------------------
@@ -366,39 +411,54 @@ def baseline_llm_pairs(answer_key: dict) -> dict:  # noqa: ARG001
 _BASELINES = {
     "baseline-exact-name": baseline_exact_name,
     "baseline-fuzzy-name": baseline_fuzzy_name,
-    "baseline-llm-pairs": baseline_llm_pairs,
 }
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
-        description="Run an oracle baseline on a dataset."
+        description="Run a baseline on a dataset."
     )
     parser.add_argument(
         "--dataset", required=True,
-        help="Path to dataset directory (must contain answer_key.json).",
+        help="Path to dataset directory (oracle needs its answer_key.json).",
     )
     parser.add_argument(
         "--system", required=True, choices=list(_BASELINES),
         help="Which baseline to run.",
     )
     parser.add_argument(
+        "--mode", default="oracle", choices=["oracle", "end_to_end"],
+        help="oracle: answer-key stated fields. end_to_end: extracted records.",
+    )
+    parser.add_argument(
+        "--records", type=Path, default=None,
+        help="end_to_end only: records.jsonl to read "
+             "(default: out/<dataset>/records.jsonl).",
+    )
+    parser.add_argument(
         "--out",
         help="Path to write the cases.json (default: stdout).",
     )
     args = parser.parse_args(argv)
+    if args.records is not None and args.mode != "end_to_end":
+        parser.error("--records only applies to --mode end_to_end")
 
     dataset_dir = Path(args.dataset)
-    with open(dataset_dir / "answer_key.json") as f:
-        answer_key = json.load(f)
-
-    reports_jsonl_path = dataset_dir / "reports.jsonl"
-
-    fn = _BASELINES[args.system]
-    if fn is baseline_llm_pairs:
-        cases_data = fn(answer_key)
+    if args.mode == "end_to_end":
+        # Records carry report_id and received_at on each line, so they stand
+        # in for reports.jsonl too.
+        timestamps_path = args.records or Path("out") / dataset_dir.name / "records.jsonl"
+        if not timestamps_path.exists():
+            parser.error(f"end_to_end needs extracted records; {timestamps_path} not found")
+        source = load_records_as_mentions(timestamps_path, dataset_dir.name)
     else:
-        cases_data = fn(answer_key, reports_jsonl_path)
+        timestamps_path = dataset_dir / "reports.jsonl"
+        with open(dataset_dir / "answer_key.json") as f:
+            source = json.load(f)
+
+    cases_data = _BASELINES[args.system](
+        source, timestamps_path, history_detail=f"{args.mode} baseline"
+    )
 
     if args.out:
         out_path = Path(args.out)
