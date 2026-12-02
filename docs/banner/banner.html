@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-Source for banner.png (1920 x 600, the size the challenge page asks for).
+Source for banner.png (1920 x 600, the size the challenge page asks for). The
+page crops the sides, so keep all text between x = 190 and x = 1730.
 
 To change it: edit this file, run "npm install" in web/ once for the font, open
 this page in Chrome and capture it at 1920 x 600 (DevTools device toolbar, then
@@ -22,13 +23,13 @@ body{width:1920px;height:600px;overflow:hidden;background:var(--bg);color:var(--
 .shade{position:absolute;inset:0;background:
   linear-gradient(90deg,rgba(7,8,13,.93) 0,rgba(7,8,13,.86) 34%,rgba(7,8,13,.58) 58%,rgba(7,8,13,.1) 76%,rgba(7,8,13,0) 100%),
   linear-gradient(0deg,rgba(7,8,13,.55) 0,rgba(7,8,13,0) 26%)}
-h1{position:absolute;left:97px;top:172px;font-size:136px;line-height:1;font-weight:600;letter-spacing:-.046em}
-.say{position:absolute;left:100px;top:334px;width:600px;font-size:38px;line-height:1.28;font-weight:400;letter-spacing:-.015em;color:var(--ink-2)}
-.report{position:absolute;left:812px;font-size:28px;line-height:36px;letter-spacing:-.01em;white-space:nowrap;color:var(--ink)}
+h1{position:absolute;left:187px;top:184px;font-size:118px;line-height:1;font-weight:600;letter-spacing:-.046em}
+.say{position:absolute;left:190px;top:326px;width:540px;font-size:35px;line-height:1.28;font-weight:400;letter-spacing:-.015em;color:var(--ink-2)}
+.report{position:absolute;left:792px;font-size:28px;line-height:36px;letter-spacing:-.01em;white-space:nowrap;color:var(--ink)}
 svg{position:absolute;inset:0}
 .who{position:absolute;font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
 .who span{display:block;margin-top:4px;font-size:28px;font-weight:400;letter-spacing:-.01em;color:var(--light)}
-.note{position:absolute;right:88px;bottom:40px;font-size:22px;color:rgba(242,232,208,.72)}
+.note{position:absolute;right:222px;bottom:40px;font-size:22px;color:rgba(242,232,208,.72)}
 </style></head><body>
 <img class="ground" src="ground.jpg" alt="">
 <div class="shade"></div>
@@ -39,14 +40,14 @@ svg{position:absolute;inset:0}
 <div class="who">Jennifer Jones, 45<span>6 reports, 1 person</span></div>
 <p class="note">Jennifer is made up, like everyone in our data.</p>
 <script>
-const L = { x: 1508, y: 335 };
+const L = { x: 1388, y: 336 };
 // Her six reports in dev-messy, case c-0399, in the order they came in.
 const R = [
   "Jen Jones, 45, Dustin Turnpike",
   "Jennifer Jones, 45ish",
   "Jennifer Jones age 48",
   "Jennifer Jones, trapped",
-  "Jenny Jones (about 45), not answering",
+  "Jenny Jones (about 45)",
   "Jennifer Jones, 45, needs rescue",
 ];
 const top0 = 106, step = 74;
@@ -58,13 +59,13 @@ const els = R.map((t, i) => {
 });
 document.fonts.load("400 28px Inter").then(() => {
   const svg = document.querySelector("svg");
-  let s = `<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="1000" y1="0" x2="${L.x}" y2="0">
+  let s = `<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="960" y1="0" x2="${L.x}" y2="0">
     <stop offset="0" stop-color="#f2e8d0" stop-opacity=".22"/><stop offset="1" stop-color="#ffc799" stop-opacity=".95"/></linearGradient>
     <radialGradient id="h"><stop offset="0" stop-color="#ffc799" stop-opacity=".75"/><stop offset=".25" stop-color="#ff9d6e" stop-opacity=".3"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></radialGradient></defs>
     <ellipse cx="${L.x}" cy="${L.y}" rx="170" ry="88" fill="url(#h)"/>`;
   els.forEach((e, i) => {
     const r = e.getBoundingClientRect(), x = r.right + 16, y = r.top + 19;
-    const fan = 1306, pull = (L.x - fan) * 0.62;
+    const fan = 1214, pull = (L.x - fan) * 0.62;
     s += `<path d="M${x} ${y}H${fan}C${fan + pull} ${y} ${L.x - pull * 0.8} ${L.y} ${L.x} ${L.y}" stroke="url(#g)" stroke-width="2"/>`;
   });
   s += `<circle cx="${L.x}" cy="${L.y}" r="11" fill="#fff3df"/>`;
