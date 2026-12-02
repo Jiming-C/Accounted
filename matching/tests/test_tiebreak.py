@@ -2,11 +2,11 @@
 matching/tests/test_tiebreak.py
 
 The LLM tie-break (#81) with a fake model. The rules under test:
-  - a "same" never crosses a hard block, even through other mentions
-  - a "same" never joins cases another answer says are different people
-  - only "different" from every answer takes a pair out of review
-  - anything else (unsure, bad JSON, a failed call) stays in review
-  - merge-score pairs parked by a hard block are never asked
+  - no answer merges cases or takes a pair out of review
+  - a "same" across cases that disagree never becomes a merge suggestion
+  - anything unclear (unsure, bad JSON, a failed call) changes no suggestion
+  - pairs with only a name in common, or only a family name on one side, and
+    merge-score pairs parked by a hard block are never asked
   - a quota stop raises, and the answers so far are cached
 """
 
@@ -58,7 +58,7 @@ def _card(out, pair):
 
 
 def test_same_suggests_merge_and_merges_nothing():
-    mentions = [_m("r-1#1", name="Helen Weaver", age_min=17, age_max=17), _m("r-2#1", name="Weaver")]
+    mentions = [_m("r-1#1", name="Helen Weaver", age_min=17, age_max=17), _m("r-2#1", name="Helen Weever")]
     out, review = _setup([["r-1#1"], ["r-2#1"]], [("r-1#1", "r-2#1", 0.3)], mentions, {("r-1#1", "r-2#1"): "same"})
     assert sorted(map(sorted, out.clusters)) == [["r-1#1"], ["r-2#1"]]
     card = _card(out, ("r-1#1", "r-2#1"))
@@ -102,8 +102,8 @@ def test_same_for_two_namesakes_gives_no_suggestion():
     assert out.stats["same_but_disagree"] == 2
 
 
-def test_siblings_linked_through_a_family_name_get_no_suggestion():
-    """Juan and Pablo Llamas, both 6, one home, and a post that only says "Llamas" (Wie, #91)."""
+def test_a_family_name_alone_is_never_asked_about():
+    """Juan and Pablo Llamas, both 6, one home, and a post that only says "Llamas" (Wie and Sida, #91)."""
     mentions = [
         _m("r-1#1", name="Juan Llamas", age_min=6, age_max=6, address_text="412 Oak St"),
         _m("r-2#1", name="Pablo Llamas", age_min=6, age_max=6, address_text="412 Oak St"),
@@ -113,10 +113,22 @@ def test_siblings_linked_through_a_family_name_get_no_suggestion():
         [["r-1#1"], ["r-2#1"], ["r-9#1"]],
         [("r-1#1", "r-9#1", 0.40), ("r-2#1", "r-9#1", 0.40)],
         mentions,
-        {("r-1#1", "r-9#1"): "same", ("r-2#1", "r-9#1"): "same"},
+        {},  # _setup would raise a KeyError if either pair were asked
     )
+    assert sum(out.stats.values()) == 0
     for pair in [("r-1#1", "r-9#1"), ("r-2#1", "r-9#1")]:
-        assert "suggested" not in _card(out, pair)
+        card = _card(out, pair)
+        assert "suggested" not in card
+        assert card["reasons"] == ["matcher note"]  # still in review, untouched
+
+
+def test_two_siblings_called_the_same_are_suggested_keep_apart():
+    mentions = [
+        _m("r-1#1", name="Juan Llamas", age_min=6, age_max=6, address_text="412 Oak St"),
+        _m("r-2#1", name="Pablo Llamas", age_min=6, age_max=6, address_text="412 Oak St"),
+    ]
+    out, _ = _setup([["r-1#1"], ["r-2#1"]], [("r-1#1", "r-2#1", 0.40)], mentions, {("r-1#1", "r-2#1"): "same"})
+    assert _card(out, ("r-1#1", "r-2#1"))["suggested"] == "keep_apart"
 
 
 def test_a_nickname_is_not_a_disagreement():

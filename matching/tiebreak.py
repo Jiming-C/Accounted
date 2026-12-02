@@ -15,7 +15,8 @@ review card's suggested action and adds its reason:
   different  -> suggested "keep_apart"
   unsure     -> suggestion unchanged
 
-Pairs linked by the name alone are never asked.
+Pairs linked by the name alone are never asked, and neither are pairs where
+one side gives only a family name.
 
 Anything that isn't a clean same or different (bad JSON, an error) counts as
 unsure. Pairs the matcher scored as a
@@ -28,8 +29,7 @@ Report text can come from public posts, so a field could carry text aimed at
 the model. The fields go in as a JSON object the system prompt calls data,
 the free-text description is left out, and each value and matcher note is
 capped at _MAX_CHARS. The model's reason is capped at _MAX_REASON before it
-is stored. A "same" still can't cross a hard block, and every model merge is
-written into the case history.
+is stored. Whatever it answers, no case changes until a person decides.
 """
 
 from __future__ import annotations
@@ -173,7 +173,15 @@ def choose_questions(
     answer is a guess either way. They stay in review for a person. On
     dev-clean a 2B model merged two different Brian Browns this way and
     called all five real matches different (#91).
+
+    A mention with only a family name ("the Weaver girl") isn't asked either.
+    Everyone in the household fits it, and a 2B model says same: all 9 wrong
+    merges in the dev-messy trial were this (Sida, #91).
     """
+    def family_only(mid: str) -> bool:
+        stated = mention_index[mid].get("stated", {})
+        return normalize_name(stated.get("name") or "").is_family_only
+
     case_of = {mid: i for i, c in enumerate(clusters) for mid in c}
     best: dict[tuple[int, int], dict[str, Any]] = {}
     for rp in review_pairs:
@@ -183,7 +191,7 @@ def choose_questions(
             continue
         a, b = rp["pair"]
         ca, cb = case_of[a], case_of[b]
-        if ca == cb:
+        if ca == cb or family_only(a) or family_only(b):
             continue
         key = (min(ca, cb), max(ca, cb))
         if key not in best or rp["result"]["score"] > best[key]["result"]["score"]:
