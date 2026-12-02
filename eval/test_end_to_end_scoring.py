@@ -85,6 +85,8 @@ def test_spurious_mentions_do_not_change_pair_or_bcubed_metrics(sample):
 
 def test_missing_mentions_stay_in_recall_denominator_and_counts_are_integers(sample):
     key, records, cases = sample
+    # The extractor never found r-2#1, so it's in neither the records nor the cases.
+    records.pop()
     cases["cases"][0]["mention_ids"] = ["r-1#1", "invented#1"]
     mapping = mention_id_map(records, key)
     mapping["invented#1"] = None
@@ -123,6 +125,28 @@ def test_invalid_alignment_maps_are_not_silently_scored(sample, problem, match):
     else:
         mapping["r-1#1"] = mapping["r-1#2"]
     with pytest.raises(ValueError, match=match):
+        evaluate(key, cases, mapping)
+
+
+def test_leaving_a_bad_case_out_is_refused_not_scored_as_clean(sample):
+    key, records, cases = sample
+    mapping = mention_id_map(records, key)
+    cases["cases"] = [
+        {"case_id": "wrong", "status": "missing", "mention_ids": ["r-1#1", "r-1#2"]},
+        {"case_id": "fine", "status": "missing", "mention_ids": ["r-2#1"]},
+    ]
+    assert evaluate(key, cases, mapping)["wrong_merges"] == 1
+
+    cases["cases"].pop(0)
+    with pytest.raises(ValueError, match="2 extracted mention.*no case.*r-1#1"):
+        evaluate(key, cases, mapping)
+
+
+def test_a_dropped_spurious_mention_is_refused_too(sample):
+    key, records, cases = sample
+    mapping = mention_id_map(records, key)
+    mapping["invented#1"] = None
+    with pytest.raises(ValueError, match="1 extracted mention.*no case.*invented#1"):
         evaluate(key, cases, mapping)
 
 

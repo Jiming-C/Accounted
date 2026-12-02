@@ -67,6 +67,10 @@ def score(
     for spurious mentions. Without a map, API callers must already use
     answer-key IDs. The CLI always obtains a map for end_to_end scoring.
     Alignment changes evaluation clusters only, never the supplied cases.
+
+    Every extracted mention in the map must be in a case, the same way oracle
+    mode needs every answer-key mention. Otherwise leaving bad cases out of
+    the file would score as fewer wrong merges.
     """
     if mode != "end_to_end" and mention_id_map is not None:
         raise ValueError("Mention ID maps only apply to end_to_end scoring")
@@ -135,6 +139,12 @@ def score(
             mid: mid if mid in answer_key_mentions else None
             for mid in predicted_mid_set
         }
+        dropped = sorted(set(id_map) - predicted_mid_set)
+        if dropped:
+            raise ValueError(
+                f"Incomplete cases file: {len(dropped)} extracted mention(s) "
+                f"are in no case: {dropped[:5]}"
+            )
         for mid in predicted_mid_set:
             if mid not in id_map:
                 raise ValueError(f"Mention {mid!r} is missing from the ID map")
