@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { displayName, sourcesFor } from "../data";
 import { CHANNEL_LABEL, NEED_LABEL, STATUS_LABEL, formatTime, titleCase } from "../labels";
 import type { AddressValue, Case, ReportRecord } from "../types";
@@ -49,6 +49,16 @@ function conflictValue(field: string, value: unknown): string {
 export default function CaseDetail({ item, index }: Props) {
   const [focus, setFocus] = useState<string | null>(null);
   const sources = sourcesFor(item.mention_ids, index);
+  const list = useRef<HTMLOListElement>(null);
+
+  // The source list sits below the fields, usually out of view.
+  useEffect(() => {
+    if (!focus) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.current
+      ?.querySelector(".focused")
+      ?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }, [focus]);
 
   return (
     <article className="detail">
@@ -108,7 +118,7 @@ export default function CaseDetail({ item, index }: Props) {
         <h3>
           {sources.length} source {sources.length === 1 ? "report" : "reports"}
         </h3>
-        <ol className="sources">
+        <ol className="sources" ref={list}>
           {sources.map(({ mentionId, record }) => (
             <li key={mentionId} className={focus === mentionId ? "focused" : undefined}>
               <p className="source-meta">
