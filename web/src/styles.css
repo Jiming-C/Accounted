@@ -85,6 +85,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 @media (min-width: 1180px) and (max-width: 1439px) {
   .shell { grid-template-columns: 260px minmax(0, 1fr) 340px; }
   .shell-terrain { grid-template-columns: 260px minmax(0, 1fr); }
+  .shell-review, .shell-scoreboard { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 1179px) {
   .shell, .shell-terrain { grid-template-columns: 280px minmax(0, 1fr); }
