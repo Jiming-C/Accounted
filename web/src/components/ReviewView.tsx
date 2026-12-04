@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { displayName } from "../data";
+import { displayName, reviewOrder } from "../data";
 import type { Decision } from "../decisions";
 import { DECISION_LABEL, STATUS_LABEL, formatTime, titleCase } from "../labels";
 import type { Case, ReviewItem } from "../types";
@@ -63,7 +63,7 @@ export default function ReviewView({ items, cases, originalCases, isLive, onDeci
   const byId = new Map(cases.map((c) => [c.case_id, c]));
   const originals = new Map(originalCases.map((c) => [c.case_id, c]));
   const [shown, setShown] = useState(PAGE);
-  const open = items.filter((i) => i.status === "open");
+  const open = reviewOrder(items.filter((i) => i.status === "open"));
   const decided = items.filter((i) => i.status === "resolved");
 
   return (
