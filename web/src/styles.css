@@ -245,8 +245,8 @@ button.primary:hover { background: #fff6e3; }
 .plain { margin: 0; padding-left: 16px; color: var(--ink-2); line-height: 1.6; }
 .plain li { margin: 2px 0; }
 .sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.sources li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
-.sources li.focused { border-color: rgba(255, 199, 153, 0.55); }
+.sources li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; scroll-margin: 16px; }
+.sources li.focused { border-color: rgba(255, 199, 153, 0.55); background: rgba(255, 199, 153, 0.07); }
 .source-meta { margin: 0 0 6px; font-size: 11px; color: var(--muted); line-height: 1.6; }
 blockquote { margin: 0; white-space: pre-wrap; color: var(--ink-2); line-height: 1.6; font-size: 12px; }
 .boot { padding: 56px 40px; color: var(--muted); }
