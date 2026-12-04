@@ -133,6 +133,17 @@ export function reviewOrder(items: ReviewItem[]): ReviewItem[] {
   return [...items].sort((a, b) => Number(b.hard_block) - Number(a.hard_block));
 }
 
+// A report that gives only a name can be matched on the name alone, which
+// caps the case's confidence (the matcher keeps its weakest pair).
+export function nameOnlySources(c: Case): string[] {
+  const f = c.fields;
+  const named = new Set([...f.name.sources, ...f.aliases.sources]);
+  const other = new Set(
+    [f.age, f.person_phone, f.address, f.last_seen, f.needs].flatMap((x) => x.sources),
+  );
+  return c.mention_ids.filter((m) => named.has(m) && !other.has(m));
+}
+
 export function displayName(c: Case): string {
   return c.fields.name.value ?? c.fields.aliases.value?.[0] ?? "Unknown name";
 }

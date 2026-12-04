@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { displayName, sourcesFor } from "../data";
+import { displayName, nameOnlySources, sourcesFor } from "../data";
 import { CHANNEL_LABEL, NEED_LABEL, STATUS_LABEL, formatTime, titleCase } from "../labels";
 import type { AddressValue, Case, ReportRecord } from "../types";
 
@@ -50,6 +50,7 @@ export default function CaseDetail({ item, index }: Props) {
   const [focus, setFocus] = useState<string | null>(null);
   const sources = sourcesFor(item.mention_ids, index);
   const list = useRef<HTMLOListElement>(null);
+  const nameOnly = item.confidence < 1 ? nameOnlySources(item) : [];
 
   // The source list sits below the fields, usually out of view.
   useEffect(() => {
@@ -74,6 +75,22 @@ export default function CaseDetail({ item, index }: Props) {
         <span className="meter-label">Confidence</span>
         <span className="meter-value">{Math.round(item.confidence * 100)}%</span>
       </div>
+      {nameOnly.length > 0 && (
+        <p className="meter-note">
+          {nameOnly.map((s) => (
+            <button
+              key={s}
+              className={`chip${focus === s ? " active" : ""}`}
+              onClick={() => setFocus(focus === s ? null : s)}
+              title="Show the report this came from"
+            >
+              {s}
+            </button>
+          ))}{" "}
+          {nameOnly.length === 1 ? "only gives a name, so it is" : "only give a name, so they are"} matched on the name
+          alone.
+        </p>
+      )}
 
       <dl className="fields">
         {rows(item).map((r) => (
