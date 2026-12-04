@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyDecisions, type Decision } from "./decisions";
+import { applyDecisions, describeDecision, undoDecision, type Decision } from "./decisions";
 import { buildTimeline } from "./replay";
 import type { Case, CaseStatus, ReportRecord, ReviewItem } from "./types";
 
@@ -143,5 +143,39 @@ describe("applyDecisions", () => {
     const before = JSON.stringify({ cs, queue });
     applyDecisions(cs, queue, [decide("rv-1", "merge")], timeline);
     expect(JSON.stringify({ cs, queue })).toBe(before);
+  });
+});
+
+describe("undo", () => {
+  const cs = [
+    makeCase("c-1", "m1", "missing", "Ana", 9),
+    makeCase("c-2", "m2", "missing", "Ana", 9),
+    makeCase("c-3", "m3", "pending_confirmation", "Ana", 40),
+  ];
+  const confirm: ReviewItem = { ...pair("rv-3", "c-3", "c-3"), kind: "confirm_safe", case_ids: ["c-3"], suggested: "confirm_safe" };
+  const queue = [pair("rv-1", "c-1", "c-2"), pair("rv-2", "c-2", "c-3"), confirm];
+  const all = [decide("rv-1", "merge"), decide("rv-2", "keep_apart"), decide("rv-3", "confirm_safe")];
+
+  it("undoing every decision, in any order, restores the cases and queue exactly", () => {
+    const start = applyDecisions(cs, queue, [], timeline);
+    let ds = all;
+    for (const id of ["rv-2", "rv-1", "rv-3"]) ds = undoDecision(ds, id);
+    expect(ds).toEqual([]);
+    expect(applyDecisions(cs, queue, ds, timeline)).toEqual(start);
+  });
+
+  it("undoing a merge brings the case back and re-applies later decisions to it", () => {
+    const out = applyDecisions(cs, queue, undoDecision(all, "rv-1"), timeline);
+    expect(out.cases.map((c) => c.case_id).sort()).toEqual(["c-1", "c-2", "c-3"]);
+    expect(out.cases.find((c) => c.case_id === "c-1")!.mention_ids).toEqual(["m1"]);
+    expect(out.queue.find((i) => i.review_id === "rv-1")).toMatchObject({ status: "open", decision: null });
+    expect(out.cases.find((c) => c.case_id === "c-2")!.history.slice(-1)[0].detail).toContain("kept apart from c-3");
+    expect(out).toEqual(applyDecisions(cs, queue, [all[1], all[2]], timeline));
+  });
+
+  it("names the cases in the confirmation text", () => {
+    expect(describeDecision(queue[0], "keep_apart", cs)).toBe("Kept Ana (c-1) and Ana (c-2) apart");
+    expect(describeDecision(queue[0], "merge", cs)).toBe("Merged Ana (c-1) and Ana (c-2)");
+    expect(describeDecision(confirm, "confirm_safe", cs)).toBe("Confirmed Ana (c-3) safe");
   });
 });
