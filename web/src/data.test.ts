@@ -5,6 +5,7 @@ import {
   filterCases,
   locate,
   mentionIndex,
+  nameOnlySources,
   parseRecords,
   reviewOrder,
   sourcesFor,
@@ -123,5 +124,27 @@ describe("reviewOrder", () => {
     ];
     expect(reviewOrder(items).map((i) => i.review_id)).toEqual(["b", "d", "a", "c"]);
     expect(items.map((i) => i.review_id)).toEqual(["a", "b", "c", "d"]);
+  });
+});
+
+describe("nameOnlySources", () => {
+  it("returns reports that support the name and nothing else", () => {
+    const base = fixtureDataset.cases[0];
+    const empty = { value: null, sources: [] as string[] };
+    const c: Case = {
+      ...base,
+      mention_ids: ["m1", "m2", "m3"],
+      fields: {
+        ...base.fields,
+        name: { value: "A", sources: ["m1", "m2", "m3"] },
+        aliases: { value: [], sources: [] },
+        age: { value: 17, sources: ["m1", "m2"] },
+        person_phone: { ...empty },
+        address: { ...empty },
+        last_seen: { value: null, sources: ["m2"] },
+        needs: { value: [], sources: [] },
+      },
+    };
+    expect(nameOnlySources(c)).toEqual(["m3"]);
   });
 });

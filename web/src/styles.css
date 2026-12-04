@@ -231,6 +231,8 @@ button.primary:hover { background: #fff6e3; }
 .meter-label, .meter-value { position: relative; }
 .meter-label { color: var(--ink-2); }
 .meter-value { font-variant-numeric: tabular-nums; }
+.meter-note { margin: -6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.meter-note .chip { margin-right: 2px; }
 .fields { margin: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .field { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px; padding: 8px 12px; background: var(--surface); }
 .field dt { color: var(--muted); }
