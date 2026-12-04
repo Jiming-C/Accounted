@@ -6,6 +6,7 @@ import {
   locate,
   mentionIndex,
   parseRecords,
+  reviewOrder,
   sourcesFor,
 } from "./data";
 import { fixtureDataset } from "./fixtures";
@@ -108,5 +109,19 @@ describe("filterCases", () => {
     expect(ids({ status: "needs_rescue" })).toEqual(["c-0003", "c-0004"]);
     expect(ids({ need: "oxygen" })).toEqual(["c-0003"]);
     expect(ids({ text: "maria", need: "oxygen" })).toEqual(["c-0003"]);
+  });
+});
+
+describe("reviewOrder", () => {
+  it("lists hard blocks first and keeps the file order otherwise", () => {
+    const base = fixtureDataset.reviewQueue.items[0];
+    const items = [
+      { ...base, review_id: "a", hard_block: false },
+      { ...base, review_id: "b", hard_block: true },
+      { ...base, review_id: "c", hard_block: false },
+      { ...base, review_id: "d", hard_block: true },
+    ];
+    expect(reviewOrder(items).map((i) => i.review_id)).toEqual(["b", "d", "a", "c"]);
+    expect(items.map((i) => i.review_id)).toEqual(["a", "b", "c", "d"]);
   });
 });

@@ -5,6 +5,7 @@ import type {
   MapTable,
   Need,
   ReportRecord,
+  ReviewItem,
   ReviewQueueFile,
   StreetEntry,
 } from "./types";
@@ -124,6 +125,12 @@ export function spread(id: string, lat: number, lon: number): [number, number] {
   const angle = ((h >>> 0) % 360) * (Math.PI / 180);
   const r = 0.0011 * Math.sqrt(((h >>> 9) % 1000) / 1000);
   return [lat + r * Math.sin(angle), lon + r * Math.cos(angle)];
+}
+
+// A hard block is a pair the matcher refused to merge, such as a child and a
+// grandparent with one name: quick to confirm and the most costly to get wrong.
+export function reviewOrder(items: ReviewItem[]): ReviewItem[] {
+  return [...items].sort((a, b) => Number(b.hard_block) - Number(a.hard_block));
 }
 
 export function displayName(c: Case): string {
