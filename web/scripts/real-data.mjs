@@ -4,7 +4,7 @@
 //
 //   python -m matching.run --dataset generator/data/dev-messy --mode oracle
 //   node web/scripts/real-data.mjs dev-messy
-import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -60,7 +60,7 @@ copyFileSync(join(data, "map_table.json"), join(dest, "map_table.json"));
 const queue = join(out, "review_queue.json");
 if (existsSync(queue)) copyFileSync(queue, join(dest, "review_queue.json"));
 else writeFileSync(join(dest, "review_queue.json"), JSON.stringify({ contract_version: "1.0", dataset, generated_at: new Date().toISOString(), items: [] }));
-const board = join(out, "scoreboard.matcher.oracle.json");
-if (existsSync(board)) copyFileSync(board, join(dest, "scoreboard.json"));
+const boards = readdirSync(out).filter((f) => /^scoreboard\.[a-z-]+\.(oracle|end_to_end)\.json$/.test(f));
+for (const f of boards) copyFileSync(join(out, f), join(dest, f));
 
-console.log(`Wrote ${records.length} reports to web/public/real/${dataset}/. Open http://localhost:5173/?data=${dataset}`);
+console.log(`Wrote ${records.length} reports and ${boards.length} scoreboards to web/public/real/${dataset}/. Open http://localhost:5173/?data=${dataset}`);
