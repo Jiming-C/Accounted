@@ -1,4 +1,4 @@
-import { fold } from "./data";
+import { displayName, fold } from "./data";
 import { latestClaimStatus, type Timeline } from "./replay";
 import type { Case, CaseStatus, Conflict, ReviewItem, Sourced } from "./types";
 
@@ -97,7 +97,23 @@ function mergeCases(a: Case, b: Case, d: Decision, tl: Timeline): Case {
   };
 }
 
-// Decisions are replayed from the original cases, so undo can later remove one.
+// Decisions are replayed from the original cases, so undoing one is just
+// dropping it; the rest re-apply on their own.
+export function undoDecision(decisions: Decision[], reviewId: string): Decision[] {
+  return decisions.filter((d) => d.review_id !== reviewId);
+}
+
+export function describeDecision(item: ReviewItem, action: Decision["action"], cases: Case[]): string {
+  const [a, b] = item.case_ids.map((id) => {
+    const c = cases.find((x) => x.case_id === id);
+    return c ? `${displayName(c)} (${id})` : id;
+  });
+  if (action === "confirm_safe") return `Confirmed ${a} safe`;
+  if (action === "merge") return `Merged ${a} and ${b}`;
+  return `Kept ${a} and ${b} apart`;
+}
+
+// Decisions are replayed from the original cases, so undo can remove one.
 // A pair kept apart stays apart through later merges of either side.
 export function applyDecisions(
   cases: Case[],

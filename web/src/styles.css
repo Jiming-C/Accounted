@@ -294,6 +294,15 @@ blockquote { margin: 0; white-space: pre-wrap; color: var(--ink-2); line-height:
 .decide span { font-size: 10px; opacity: 0.68; }
 .review-decided summary { cursor: pointer; color: var(--ink-2); }
 .review-decided ul { margin-top: 10px; color: var(--ink-2); }
+.review-decided .undo { margin-left: 8px; }
+.review button.link:disabled { opacity: 0.38; cursor: not-allowed; }
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 2000;
+  display: flex; align-items: center; gap: 16px; max-width: min(640px, calc(100vw - 32px));
+  padding: 10px 16px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); font-size: 13px;
+}
+.toast button.link { border: 0; background: none; padding: 0; color: var(--ink); font-weight: 600; cursor: pointer; text-decoration: underline; }
 @media (max-width: 640px) { .review-cases { grid-template-columns: minmax(0, 1fr); } }
 .decide.more { justify-self: start; }
 

@@ -1,4 +1,4 @@
-import { Suspense, lazy, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import CaseDetail from "./components/CaseDetail";
 import CaseList from "./components/CaseList";
 import CaseMap from "./components/CaseMap";
@@ -7,7 +7,7 @@ import ReviewView from "./components/ReviewView";
 import ScoreboardView from "./components/ScoreboardView";
 import StillMissing from "./components/StillMissing";
 import { NO_FILTER, filterCases, mentionIndex, type Dataset } from "./data";
-import { applyDecisions, type Decision } from "./decisions";
+import { applyDecisions, describeDecision, undoDecision, type Decision } from "./decisions";
 import { formatTime } from "./labels";
 import { buildTimeline, casesAt, countSeparately, cutoffAt } from "./replay";
 import type { ReviewItem, Scoreboard } from "./types";
@@ -32,6 +32,7 @@ export default function App({ dataset, scoreboards, sampleScores }: Props) {
   const [step, setStep] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
   const [decisions, setDecisions] = useState<Decision[]>([]);
+  const [toast, setToast] = useState<{ reviewId: string; text: string } | null>(null);
 
   const index = useMemo(() => mentionIndex(dataset.records), [dataset.records]);
   const timeline = useMemo(() => buildTimeline(dataset.records), [dataset.records]);
@@ -51,7 +52,19 @@ export default function App({ dataset, scoreboards, sampleScores }: Props) {
   function decide(item: ReviewItem, action: Decision["action"]) {
     setDecisions((ds) => [...ds, { review_id: item.review_id, action, at: new Date().toISOString() }]);
     if (action === "merge" && selectedId === item.case_ids[1]) setSelectedId(item.case_ids[0]);
+    setToast({ reviewId: item.review_id, text: describeDecision(item, action, live.cases) });
   }
+
+  function undo(reviewId: string) {
+    setDecisions((ds) => undoDecision(ds, reviewId));
+    setToast((t) => (t?.reviewId === reviewId ? null : t));
+  }
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 8000);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
 
   const caseViews = tab === "cases" || tab === "terrain";
 
@@ -109,6 +122,7 @@ export default function App({ dataset, scoreboards, sampleScores }: Props) {
               originalCases={dataset.cases}
               isLive={step === null}
               onDecide={decide}
+              onUndo={undo}
               onOpenCase={(id) => {
                 setSelectedId(id);
                 setTab("cases");
@@ -170,6 +184,15 @@ export default function App({ dataset, scoreboards, sampleScores }: Props) {
           </>
         )}
       </div>
+
+      {toast && (
+        <div className="toast" role="status">
+          <span>{toast.text}</span>
+          <button className="link" onClick={() => undo(toast.reviewId)}>
+            Undo
+          </button>
+        </div>
+      )}
     </div>
   );
 }

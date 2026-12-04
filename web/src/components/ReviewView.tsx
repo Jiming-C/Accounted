@@ -10,6 +10,7 @@ interface Props {
   originalCases: Case[];
   isLive: boolean;
   onDecide: (item: ReviewItem, action: Decision["action"]) => void;
+  onUndo: (reviewId: string) => void;
   onOpenCase: (caseId: string) => void;
   onGoLive: () => void;
 }
@@ -59,7 +60,7 @@ function ActionButton({
 
 const PAGE = 20;
 
-export default function ReviewView({ items, cases, originalCases, isLive, onDecide, onOpenCase, onGoLive }: Props) {
+export default function ReviewView({ items, cases, originalCases, isLive, onDecide, onUndo, onOpenCase, onGoLive }: Props) {
   const byId = new Map(cases.map((c) => [c.case_id, c]));
   const originals = new Map(originalCases.map((c) => [c.case_id, c]));
   const [shown, setShown] = useState(PAGE);
@@ -140,6 +141,11 @@ export default function ReviewView({ items, cases, originalCases, isLive, onDeci
                   })
                   .join(" and ")}
                 {item.decision && <span className="muted"> · {formatTime(item.decision.at)}</span>}
+                {item.decision && item.decision.action !== "already_merged" && (
+                  <button className="link undo" disabled={!isLive} onClick={() => onUndo(item.review_id)}>
+                    Undo
+                  </button>
+                )}
               </li>
             ))}
           </ul>
