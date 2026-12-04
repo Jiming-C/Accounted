@@ -26,6 +26,8 @@ const MODE_LABEL: Record<Scoreboard["mode"], string> = {
 };
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
+// F1 sits near 100% for every system; whole percents would hide the gaps.
+const f1 = (x: number) => `${(x * 100).toFixed(1)}%`;
 const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 
 export default function ScoreboardView({ boards, sample }: Props) {
@@ -99,8 +101,8 @@ export default function ScoreboardView({ boards, sample }: Props) {
                 <th scope="row">{SYSTEM_LABEL[b.system]}</th>
                 <td className={b.wrong_merges > 0 ? "bad" : "good"}>{b.wrong_merges}</td>
                 <td>{b.missed_duplicate_pairs}</td>
-                <td>{pct(b.pairwise.f1)}</td>
-                <td>{pct(b.bcubed.f1)}</td>
+                <td>{f1(b.pairwise.f1)}</td>
+                <td>{f1(b.bcubed.f1)}</td>
                 <td className={b.still_missing.error < 0 ? "bad" : undefined}>
                   {signed(b.still_missing.error)}
                   <span className="muted small">

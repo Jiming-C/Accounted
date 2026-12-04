@@ -27,7 +27,7 @@ export default function StillMissing({ cases, countedSeparately, reports, totalR
       <div className="metric">
         <span className="metric-label">Counted naively</span>
         <strong className="naive">{fmt(countedSeparately)}</strong>
-        <span className="metric-sub">One per report</span>
+        <span className="metric-sub">Every name in every report</span>
       </div>
       <div className="metric">
         <span className="metric-label">People after matching</span>
