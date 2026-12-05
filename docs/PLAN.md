@@ -31,7 +31,14 @@ Accounted reads reports from every channel, works out which ones are about the s
 | Hackathon rescue apps (SOSnow, AidAtlas AI, ResQra, AeroRescue and others) | Sort requests by urgency and pin them on a map | Treat each report as a different person |
 | Research (QCRI) | LLMs that spot requests for help in social posts | Sorts posts, doesn't merge them |
 
-We couldn't find a hackathon project, product or paper that merges duplicate person reports across channels. That's our opening.
+Two tools come close to what we do:
+
+| Tool | What it does | What's different about ours |
+|---|---|---|
+| [NYC's victim system, UVIS](https://www.nyc.gov/html/ocme/downloads/pdf/Special%20Operations/UVIS%20Information%20Guide_20090917.pdf) | Shows "like" reports together so they can be combined into one missing person | We start from raw hotline notes and posts, and we publish how often we get a merge wrong |
+| [Nepal Disaster Missing Persons Hub](https://github.com/utshabkharel-hash/Missing-person-List-), started in August 2026 | Suggests duplicates by name, place, age and phone. A person makes every merge | We join the clear matches automatically, send the rest to a person, and test it against an answer key |
+
+So don't say nobody else does this. Our opening is doing all of it together: read raw reports from four channels, join the clear matches, ask a person about the rest, and publish the error rate. Sources are in `docs/story/problem-size.md`.
 
 ## How it works
 
@@ -105,7 +112,7 @@ Bob can draft your reply from your merged PRs. You post it. If a milestone is be
 | Criterion | What we show |
 |---|---|
 | Technical Execution | Rules plus an LLM with hard blocks, a blind-set scoreboard against two baselines, and Bob logs |
-| Innovation | The first tool we could find that merges duplicate person reports across channels |
+| Innovation | Reads raw reports from four channels, joins the clear matches itself, asks a person about the rest, and publishes how often it gets one wrong |
 | Challenge Fit and Real-World Impact | Documented failures in Texas, North Carolina and Houston, plus a practitioner's review |
 | Feasibility and Implementation | A pluggable model (hosted now, local supported for outages), a person settles every unsure pair and confirms every "found safe", and a plain list of what's still to build |
 
