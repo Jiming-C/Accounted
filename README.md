@@ -90,14 +90,28 @@ These are dev-set numbers on fictional data. The blind test set isn't in this re
 
 ### Run Granite yourself (optional)
 
-Needs [Ollama](https://ollama.com) and a 1.5 GB model download.
+The same extractor runs Granite two ways. Pick one.
+
+**On IBM watsonx.ai** (Granite 4 H Small, about 2-3 seconds per report). You need a watsonx.ai project in the Dallas region; an IBM Cloud trial works. Put three values in `.env` at the repo root (it's gitignored):
+
+```
+WATSONX_URL=https://us-south.ml.cloud.ibm.com
+WATSONX_PROJECT_ID=<project id>
+WATSONX_APIKEY=<api key>
+```
+
+```bash
+python -m extract.run --dataset generator/data/dev-messy --client watsonx:ibm/granite-4-h-small --limit 20 --out out/try/records.jsonl
+```
+
+**Offline on a laptop** (Granite 3.3 2B through [Ollama](https://ollama.com), a 1.5 GB download, no internet needed after that):
 
 ```bash
 ollama pull granite3.3:2b
 python -m extract.run --dataset generator/data/dev-messy --client ollama:granite3.3:2b --limit 20 --out out/try/records.jsonl
 ```
 
-Each line of `out/try/records.jsonl` is one report turned into fields, with a flag on any value the checks cleared. `extract/README.md` covers IBM watsonx.ai, the other way to run it.
+Each line of `out/try/records.jsonl` is one report turned into fields, with a flag on any value the checks cleared. `extract/README.md` has the full watsonx setup, including where to find the project ID and API key.
 
 ## How it works
 
