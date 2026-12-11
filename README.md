@@ -6,6 +6,8 @@ One trustworthy list of who's still missing after a disaster.
 
 After a flood or a fire, the same missing person gets reported again and again: a hotline note, a volunteer's spreadsheet row, a "PLEASE SHARE" post, a 211 callback log. Each one spells the name, age and address a little differently. Accounted reads all of them, works out which reports are about the same person, and keeps one list of cases with a source for every fact. When it isn't sure two reports match, it asks a person instead of guessing.
 
+**Try it now, no install:** [accounted-orpin.vercel.app](https://accounted-orpin.vercel.app/?data=dev-clean) opens the dashboard on our clean dev set. 1,590 made-up reports become 505 cases, and you can open each case's source reports, the review queue, and a scoreboard against two name-matching baselines. To run everything yourself, see [Run it](#run-it).
+
 Built for the IBM AI Builders Challenge (North America, AI for Good track). Every person, phone number and street in this repo is fictional.
 
 ## Run it
